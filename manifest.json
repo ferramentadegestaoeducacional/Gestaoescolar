@@ -1,0 +1,23 @@
+{
+  "name": "Painel de Relatórios – Gestão Educacional",
+  "short_name": "Painel Censo",
+  "description": "Painel de Relatórios e Conferência do Censo Escolar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071D41",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/g21CjQD7/icone.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/g21CjQD7/icone.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
