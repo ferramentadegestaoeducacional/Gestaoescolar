@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<!-- ARQUIVO:app@2026-12-15.3 --><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sistema de Conferência Idade × Etapa – Censo Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--azul:#1351B4;--marinho:#071D41;--bg:#F8FAFC;--cd:#fff;--ln:#E2E8F0;--tx:#1E293B;--mu:#475569;--ac:#1351B4;--onac:#fff;--r:#991B1B;--a:#92400E;--g:#166534;--fc:#C2850C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--cd:#111A2E;--ln:#25324A;--tx:#E2E8F0;--mu:#A3B1C6;--ac:#7FA9F0;--onac:#071D41;--r:#FCA5A5;--a:#FCD34D;--g:#86EFAC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--cd:#111A2E;--ln:#25324A;--tx:#E2E8F0;--mu:#A3B1C6;--ac:#7FA9F0;--onac:#071D41;--r:#FCA5A5;--a:#FCD34D;--g:#86EFAC;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,"Public Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap,main{max-width:1200px;margin:0 auto;padding:0 20px}
+main{padding-bottom:40px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:700}
+h2{font-size:20px;line-height:1.3;margin:26px 0 8px}h3{font-size:17px;line-height:1.35;margin:18px 0 6px}
+.mu{color:var(--mu);font-size:14px}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+/* Topo institucional */
+.gbar{background:var(--marinho);color:#fff;font-size:13.5px}
+.gbar-in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;flex-wrap:wrap}
+.lgpd{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-weight:600}
+.hero{background:var(--azul);color:#fff;padding:22px 0 26px}.hero p{margin:0;opacity:.95;max-width:75ch}
+/* Cartões de controle */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:-14px 0 16px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px rgba(7,29,65,.06)}
+.ct{font-size:16px;margin:0 0 12px;color:var(--tx)}
+.drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:2px dashed #9DB4D8;border-radius:12px;padding:20px 14px;cursor:pointer;background:color-mix(in srgb,var(--ac) 4%,var(--cd));transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--cd))}
+.drop:focus-within{outline:3px solid var(--fc);outline-offset:2px}
+.drop.ok{border-style:solid;border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,var(--cd))}
+.drop.err{border-style:solid;border-color:var(--r);background:color-mix(in srgb,var(--r) 7%,var(--cd))}
+.drop svg{width:40px;height:40px;color:var(--ac)}.drop-t{font-weight:600}.drop-t u{color:var(--ac)}
+.drop-h{font-size:13px;color:var(--mu);max-width:60ch}#fn{font-size:13.5px;font-weight:600}
+#msg{display:block;margin-top:10px;font-size:14px;font-weight:600;min-height:1.4em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
+.fgrid label.w2{grid-column:span 2}
+button,select,input,textarea{font:inherit;font-size:15px;min-height:42px;padding:8px 12px;border:1px solid #CBD5E1;border-radius:8px;background:var(--cd);color:var(--tx);width:auto}
+.fgrid input{width:100%}select{min-width:240px;max-width:100%}select option{background:var(--cd);color:var(--tx)}
+button{cursor:pointer;font-weight:600;border-radius:999px;padding:8px 18px}button:hover{border-color:var(--ac);color:var(--ac)}
+button.p,button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}button.p:hover{filter:brightness(1.1);color:var(--onac)}
+details.cfg{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}
+details.cfg summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ac);min-height:32px}
+details.cfg summary span{font-weight:400;color:var(--mu)}
+#cfg{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:4px 0 16px}
+.kpi{background:var(--cd);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:12px;padding:12px 16px}
+.kpi span{display:block;font-size:13.5px;color:var(--mu);font-weight:600}
+.kpi b{display:block;font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mu);font-size:13px}.kpi.w{border-left-color:#B45309}.kpi.d{border-left-color:#B91C1C}
+/* Abas */
+#tabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:4px 6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 0 12px}
+#tabs button{border:0;border-radius:6px 6px 0 0;border-bottom:3px solid transparent;background:transparent;color:var(--tx);font-weight:500;padding:8px 11px;min-height:42px}
+#tabs button:hover{color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--cd))}
+#tabs button.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:700;background:color-mix(in srgb,var(--ac) 9%,var(--cd))}
+#tabs [data-t=painel]{order:1}#tabs [data-t=validacao]{order:2}#tabs [data-t=geral]{order:10;margin-left:12px}#tabs [data-t=anexos]{order:11}#tabs [data-t=alunos]{order:12}#tabs [data-t=pareceres]{order:20;margin-left:12px}#tabs [data-t=pindiv]{order:21}#tabs [data-t=pdesc]{order:22}#tabs [data-t=pei]{order:23}#tabs [data-t=risco]{order:30;margin-left:12px}#tabs [data-t=resumo]{order:31}#tabs [data-t=saeb]{order:32}#tabs [data-t=oficio]{order:40;margin-left:12px}#tabs [data-t=roteiro]{order:41}#tabs [data-t=testes]{order:90;margin-left:auto;color:var(--mu)}
+/* Barra de ferramentas da tabela */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.tools input[type=search]{min-width:240px;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 14px;min-height:36px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--marinho);color:#fff;border-color:var(--marinho)}
+.tools .act{margin-left:auto;display:flex;gap:8px}#tcount{font-size:13.5px;color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+/* Documento e tabelas */
+#doc{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:16px 24px 24px}
+#doc p,#doc li{max-width:85ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.c{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:14px}.c b{display:block;font-size:26px;line-height:1.2}
+.tw{max-height:70vh;overflow:auto;margin:10px 0;border:1px solid var(--ln);border-radius:10px;scroll-behavior:smooth}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);padding:7px 9px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;z-index:1;background:#EEF2F7;color:var(--tx);font-weight:700;font-size:13px}
+:root[data-theme="dark"] th{background:#1A2540}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) th{background:#1A2540}}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 70%,var(--cd))}
+tr.k{cursor:pointer}tr.k:hover td{background:color-mix(in srgb,var(--ac) 10%,var(--cd))}
+/* Badges de criticidade */
+.Crítica,.Alta,.Moderada,.Baixa,.n1,.n2,.n3{display:inline;padding:1px 8px;border-radius:6px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.9}
+.Crítica,.n1{background:#FEE2E2;color:#991B1B}.Alta,.n2{background:#FEF3C7;color:#92400E}.Moderada,.n3{background:#E0F2FE;color:#075985}.Baixa{background:#DCFCE7;color:#166534;font-weight:600}.n4{color:var(--mu)}
+.Crítica::before,.n1::before{content:"■■■ ";content:"■■■ "/""}.Alta::before,.n2::before{content:"■■□ ";content:"■■□ "/""}.Moderada::before,.n3::before{content:"■□□ ";content:"■□□ "/""}.Baixa::before{content:"□□□ ";content:"□□□ "/""}
+.lv{border-left:6px solid;padding:0 14px;margin:16px 0}
+.ei{border-left:5px solid #B45309;background:#FFFBEB;color:#1E293B;padding:8px 14px;margin:12px 0;border-radius:8px}
+#pbar{background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;padding:10px 14px}
+@media(max-width:640px){.fgrid label.w2{grid-column:auto}.tools .act{margin-left:0}h1{font-size:22px}#doc{padding:12px 14px}}
+@media print{.np{display:none!important}.pg{break-after:page}#doc{border:0}body{background:#fff}}
+.lh,.ft{display:none}
+</style>
+<style id="mob">
+/* ===== Adaptação para celular: só apresentação, nenhuma regra de cálculo foi alterada ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#sair{display:none}
+html.emb #sair{display:inline-flex;align-items:center}
+.gbar #sair{min-height:30px;padding:2px 14px;font-size:13px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.gbar #sair:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+.gbar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#topo{display:none}
+@media screen and (max-width:820px){
+ .wrap,main{padding-left:12px;padding-right:12px}
+ .gbar-in{padding:6px 0;font-size:12.5px}
+ .hero{padding:16px 0 20px}.hero p{font-size:14px;line-height:1.5}
+ h1{font-size:21px}
+ .grid2{grid-template-columns:1fr;margin-top:-10px;gap:12px}
+ .card{padding:14px}
+ button,select,input,textarea{font-size:16px;min-height:46px}
+ select{min-width:0;width:100%}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .drop{padding:18px 12px}
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}
+ .kpi{padding:10px 12px}.kpi b{font-size:26px}.kpi span{font-size:12.5px}.kpi small{font-size:12px}
+ /* abas: faixa rolável na horizontal */
+ #tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;padding:2px 4px;border-radius:10px}
+ #tabs::-webkit-scrollbar{display:none}
+ #tabs button{flex:0 0 auto;white-space:nowrap;margin-left:0!important;padding:8px 13px;font-size:14.5px}
+ /* ferramentas empilhadas */
+ .tools{flex-direction:column;align-items:stretch;gap:8px}
+ .tools input[type=search]{min-width:0;width:100%}
+ .tools .act{margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .chips button{padding:6px 2px;font-size:13px;min-height:42px}
+ #pbar{flex-direction:column;align-items:stretch}
+ .cards{grid-template-columns:1fr 1fr}
+ #doc{padding:12px}
+ /* relatórios: cada linha da tabela vira um cartão */
+ html:not(.pv) #doc{overflow-wrap:break-word}
+ html:not(.pv) .tw{max-height:none;overflow:visible;border:0;border-radius:0;margin:8px 0}
+ html:not(.pv) #doc table,html:not(.pv) #doc tbody,html:not(.pv) #doc tr,html:not(.pv) #doc td{display:block;width:100%}
+ html:not(.pv) #doc thead{display:none}
+ html:not(.pv) #doc tr{border:1px solid var(--ln);border-radius:10px;margin:0 0 10px;overflow:hidden;background:var(--cd)}
+ html:not(.pv) #doc tr.k{border-left:4px solid var(--ac)}
+ html:not(.pv) #doc tr.k:active{background:color-mix(in srgb,var(--ac) 10%,var(--cd))}
+ html:not(.pv) #doc td{border:0;border-bottom:1px solid var(--ln);padding:7px 12px;background:transparent;font-size:14.5px}
+ html:not(.pv) #doc td:last-child{border-bottom:0}
+ html:not(.pv) #doc td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:1px}
+ /* botão voltar ao topo */
+ #topo{display:flex;align-items:center;justify-content:center;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;padding:0;border-radius:50%;background:var(--ac);color:var(--onac);border-color:var(--ac);z-index:8;box-shadow:0 2px 8px rgba(7,29,65,.35);opacity:0;pointer-events:none;transition:opacity .15s}
+ #topo.on{opacity:1;pointer-events:auto}
+ html.pv #topo{display:none}
+}
+@media screen and (max-width:380px){.chips{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr}.kpi b{font-size:24px}}
+/* prévia de impressão no celular: a folha A4 é reduzida para caber na tela */
+@media screen and (max-width:830px){html.pv #doc{width:794px;max-width:none;margin:12px 0}}
+@media print{#doc{zoom:1!important}#sair,#topo{display:none!important}}
+</style>
+<style id="bicss">
+/* ===== Painel BI (visão executiva) — somente leitura, usa os números já calculados pelo sistema ===== */
+#bi{margin:0 0 24px}#bi[hidden]{display:none}
+html.bi #doc,html.bi .tools{display:none}
+#tabs #tbi{order:-1;font-weight:700;color:var(--ac)}
+#tabs #tbi.on{color:var(--ac);border-bottom-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--cd))}
+.bi-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin:0 0 10px}
+.bi-top h2{margin:0;font-size:21px;line-height:1.25}.bi-top p{margin:2px 0 0;color:var(--mu);font-size:13.5px}
+.bi-slicers{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:0 0 6px}
+.bi-slicers .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bi-lbl{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
+.bi-chip{min-height:36px;padding:4px 13px;font-size:13.5px}
+.bi-chip[aria-pressed=true]{background:var(--marinho,#071D41);color:#fff;border-color:var(--marinho,#071D41)}
+.bi-chip:disabled{opacity:.5;cursor:default}
+#bi-sel{min-width:0;width:min(320px,100%);min-height:38px;padding:4px 10px;font-size:14px}
+.bi-fil{margin:0 0 10px;font-size:13px;color:var(--mu);min-height:1.2em}
+.bi-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.bi-t{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(15,23,42,.08);min-width:0}
+.bi-t h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--tx);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.bi-t h3 small{font-weight:400;color:var(--mu);font-size:12.5px}
+.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}.w6{grid-column:span 6}.w7{grid-column:span 7}.w8{grid-column:span 8}.w12{grid-column:span 12}
+.bi-k{grid-column:span 2;border-left:5px solid var(--ac)}
+.bi-k .t{display:block;font-size:12.5px;font-weight:700;color:var(--mu)}
+.bi-k b{display:block;font-size:29px;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0}
+.bi-k small{display:block;color:var(--mu);font-size:12.5px;line-height:1.35}
+.bi-k.ok{border-left-color:#15803D}.bi-k.wa{border-left-color:#B45309}.bi-k.er{border-left-color:#B91C1C}
+.gg{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ln) 60%,var(--cd));margin:7px 0 4px}
+.gg i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.gg u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx);opacity:.55}
+.bi-seg{display:flex;flex-wrap:wrap;gap:4px}
+.bl{display:flex;flex-direction:column;gap:5px}
+.r{display:grid;grid-template-columns:minmax(120px,36%) 1fr 76px;gap:4px 8px;align-items:center;width:100%;text-align:left;border:0;border-radius:6px;background:transparent;padding:3px 4px;min-height:30px;font-weight:500;color:var(--tx)}
+button.r{cursor:pointer}button.r:hover{background:color-mix(in srgb,var(--ac) 8%,var(--cd));color:var(--tx);border:0}
+.r.on{background:color-mix(in srgb,var(--ac) 14%,var(--cd));outline:2px solid var(--ac)}.r.dim{opacity:.45}
+.r .l{font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}.r .l i{font-style:normal;color:var(--mu);margin-right:6px;font-variant-numeric:tabular-nums}
+.r .tr{position:relative;height:16px;background:color-mix(in srgb,var(--ln) 55%,var(--cd));border-radius:4px}
+.r .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px;min-width:2px}
+.r .tr.ref::before,.r .tr.ref::after{content:"";position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--tx);opacity:.55}
+.r .tr.ref::before{left:var(--a)}.r .tr.ref::after{left:var(--c)}
+.r .v{font-size:13.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--mu);line-height:1.4}
+.dnw{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.dn{width:168px;height:168px;flex:0 0 auto}.dn .sl{cursor:pointer;transition:opacity .15s}.dn .sl:focus-visible{outline:3px solid var(--fc,#C2850C)}
+.dn text{fill:var(--tx);text-anchor:middle}.dn .n{font-size:26px;font-weight:700}.dn .s{font-size:9.5px;fill:var(--mu)}
+.lgd{flex:1 1 150px;display:flex;flex-direction:column;gap:4px;min-width:150px}
+.lg{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-radius:6px;background:transparent;padding:4px 6px;min-height:36px;font-size:14px;color:var(--tx);cursor:pointer}
+.lg:hover{background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:0;color:var(--tx)}.lg.on{outline:2px solid var(--ac)}.lg.dim{opacity:.5}
+.lg .sw{width:12px;height:12px;border-radius:3px;flex:0 0 auto}.lg b{margin-left:auto;font-variant-numeric:tabular-nums}.lg small{color:var(--mu);min-width:44px;text-align:right}
+.yc{position:relative;display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--ln)}
+.yc .c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.yc .c span{height:18px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:18px}
+.yc .c i{display:block;width:100%;max-width:46px;height:calc((100% - 18px) * var(--h));min-height:2px;border-radius:5px 5px 0 0;background:var(--ac)}
+.yc .c i.mx{background:#B91C1C}
+.yc .avg{position:absolute;left:0;right:0;bottom:calc((100% - 18px) * var(--g));border-top:2px dashed var(--tx);opacity:.6;pointer-events:none}
+.yc .avg em{position:absolute;right:0;top:-20px;font-size:11.5px;font-style:normal;font-weight:600;background:var(--cd);padding:0 4px;border-radius:4px}
+.yl{display:flex;gap:6px;margin-top:4px}.yl span{flex:1;text-align:center;font-size:12px;color:var(--mu)}
+.ins{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.5}.ins li::marker{color:var(--ac)}
+.g summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ac);min-height:32px}.g summary span{font-weight:400;color:var(--mu);font-size:13px}
+.gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}.gd p{margin:2px 0 0;font-size:13.5px;color:var(--mu)}
+.gl{margin:6px 0 0;display:grid;grid-template-columns:minmax(150px,24%) 1fr;gap:6px 14px;font-size:13.5px}.gl dt{font-weight:700}.gl dd{margin:0;color:var(--mu)}
+.bi-tb td .lk{border:0;background:none;padding:0;min-height:0;color:var(--ac);text-decoration:underline;text-align:left;font-weight:600;border-radius:0;font-size:inherit}
+.bi-tb td small{display:block;color:var(--mu)}
+.bi-tb tr.on td{background:color-mix(in srgb,var(--ac) 14%,var(--cd))}
+.mb{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ln) 60%,var(--cd));margin-top:3px;min-width:60px}.mb i{display:block;height:100%;border-radius:3px}
+.bi-more{display:flex;justify-content:center;margin-top:10px}
+.bi-vazio{text-align:center;padding:28px 12px;color:var(--mu)}
+@media screen and (max-width:1100px){.bi-k{grid-column:span 4}.w4,.w5,.w6,.w7,.w8{grid-column:span 12}}
+@media screen and (max-width:820px){
+ .bi-k{grid-column:span 6}.bi-top h2{font-size:18px}.bi-t{padding:10px 11px}
+ .r{grid-template-columns:1fr 68px}.r .l{grid-column:1/-1}
+ .dn{width:150px;height:150px}.gl{grid-template-columns:1fr;gap:2px}.gl dd{margin-bottom:8px}
+ .bi-slicers .grp:first-child{width:100%}
+ .bi-t .tw{max-height:none;overflow:visible;border:0;border-radius:0}
+ .bi-tb,.bi-tb tbody,.bi-tb tr,.bi-tb td{display:block;width:100%}.bi-tb thead{display:none}
+ .bi-tb tr{border:1px solid var(--ln);border-radius:10px;margin:0 0 10px;overflow:hidden;background:var(--cd)}
+ .bi-tb td{border:0;border-bottom:1px solid var(--ln);padding:7px 12px;background:transparent;font-size:14.5px}.bi-tb td:last-child{border-bottom:0}
+ .bi-tb td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:1px}
+ .bi-tb tr.on td{background:color-mix(in srgb,var(--ac) 14%,var(--cd))}
+}
+@media screen and (max-width:420px){.bi-k b{font-size:25px}.yc .c span{font-size:10px}}
+@media print{.bi-k{grid-column:span 4}.w4,.w5,.w6,.w7,.w8{grid-column:span 12}.bi-slicers,.bi-more,.g{display:none}.bi-t{break-inside:avoid;box-shadow:none}}
+</style>
+<style id="embcss">
+/* ===== Modo embutido: o sistema aparece dentro do Painel de Relatórios, que cuida da navegação ===== */
+html.embp .gbar,html.embp .hero,html.embp #tabs,html.embp .tools,html.embp header .wrap>p.mu,html.embp .ft,html.embp #kpis{display:none!important}
+html.embp.tem .grid2{display:none}html.embp.tem.mostra .grid2{display:grid}
+html.embp header.np{background:transparent}
+.embbar{display:none}
+html.embp .embbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:10px 0}
+html.embp .embbar #embst{font-weight:700;color:var(--mu)}
+</style>
+<style id="vwcss">
+html.vw .embbar,html.vw .grid2{display:none!important}
+html.noexp body{-webkit-user-select:none;user-select:none}
+@media print{html.noprint body{display:none!important}}
+#wm{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+<style id="eicss">
+/* ===== Educação Infantil: relatórios individuais da criança (LDB art. 31; DCNEI art. 10; BNCC) ===== */
+.eif h3{font-size:16px;margin:4px 0 6px}.eif h4{font-size:13.5px;margin:10px 0 2px}
+.eig{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px;margin:6px 0 8px}
+.eil{height:20px;border-bottom:1px solid #9CA3AF}.eil.in{display:inline-block;width:55%;height:1em;vertical-align:baseline}
+.eic{margin:6px 0 0;font-size:13px}.eis{margin:0;font-size:12px;color:var(--mu)}
+.eia{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}.eia div{border-top:1px solid #000;padding-top:3px;text-align:center;font-size:12px}
+.eirod{margin-top:10px;font-size:10.5px;color:var(--mu)}.eio{font-size:13px}
+@media(max-width:640px){.eig{grid-template-columns:1fr}.eia{grid-template-columns:1fr}}
+@media print{.eif{page-break-inside:avoid}.eil{border-bottom-color:#555}}
+</style>
+<style id="pms" media="print">
+/* Modo impressão: preto e branco para laser (id="pms" e media="print" são usados pelo botão Modo impressão). */
+@page{size:A4;margin:18mm 12mm 18mm;@bottom-left{content:"Sistema de Conferência Idade × Etapa · uso restrito (LGPD)";font:8pt Arial,sans-serif;color:#333}@bottom-right{content:"Pág. " counter(page) " de " counter(pages);font:8pt Arial,sans-serif;color:#333}}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--cd:#fff;--tx:#000;--mu:#333;--ln:#777;--ac:#000;--onac:#fff;--r:#000;--a:#222;--g:#333;color-scheme:light}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#e6e8eb;color:#000}
+main{max-width:none;padding:0}
+#doc{max-width:210mm;margin:12px auto;padding:18mm 12mm;background:#fff;color:#000;border:1px solid #999;border-radius:0;box-shadow:0 2px 10px rgba(0,0,0,.2);font:10.5pt/1.45 Arial,Helvetica,sans-serif}
+#doc .lh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #000;padding-bottom:6px;margin-bottom:14px;font:9pt Arial,Helvetica,sans-serif;color:#000}#doc .lh b{font-size:11.5pt}
+#doc h2{font-size:13pt;border-bottom:1pt solid #000;padding-bottom:2pt;break-after:avoid}
+#doc h3{font-size:11.5pt;break-after:avoid}
+#doc p,#doc li{orphans:3;widows:3;max-width:none}
+#doc p{text-align:justify;text-justify:inter-word;hyphens:auto}
+#doc h2,#doc h3,#doc li{text-align:left}
+#doc .tw{overflow:visible;margin:8px 0}
+#doc table{width:100%;font-size:9pt;line-height:1.3}
+#doc th,#doc td{padding:3px 5px;border:.75pt solid #555;overflow-wrap:break-word}
+#doc th{background:#d6d6d6;color:#000}
+#doc tbody tr:nth-child(even) td{background:#f1f1f1}
+#doc table.wd{font-size:8.5pt}#doc table.wd th,#doc table.wd td{padding:2px 3px}
+#doc thead{display:table-header-group}#doc tr{break-inside:avoid}
+#doc .c{border:.75pt solid #555;border-radius:0;break-inside:avoid}
+#doc .ei{border-left:3pt solid #000;background:#eee;border-radius:0;break-inside:avoid}
+#doc .lv{border-left-width:3pt}
+#doc .Crítica,#doc .n1{color:#000;font-weight:800;text-decoration:underline 1.2pt;text-underline-offset:2pt}
+#doc .Alta,#doc .n2{color:#000;font-weight:700}
+#doc .Moderada,#doc .n3{color:#000;font-weight:600}
+#doc .Baixa,#doc .n4{color:#333;font-weight:400}
+#doc a{color:#000;text-decoration:none}
+#doc .pg:last-child{break-after:auto;page-break-after:auto}
+#doc .tw{max-height:none;overflow:visible;border:0;border-radius:0}#doc th{position:static}#doc .Crítica,#doc .Alta,#doc .Moderada,#doc .Baixa,#doc .n1,#doc .n2,#doc .n3{background:none;padding:0}
+@media print{html,body{background:#fff}#doc{box-shadow:none;border:0;margin:0;padding:0;max-width:none}}
+</style></head><body>
+<header class="np">
+<div class="gbar"><div class="wrap gbar-in"><span>Secretaria Municipal de Educação · Censo Escolar</span><span class="gbar-r"><span class="lgpd" title="Dados pessoais de estudantes, inclusive crianças e adolescentes (art. 14), tratados apenas neste navegador"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Conforme LGPD (Lei nº 13.709/2018)</span><button id="sair" type="button">Sair</button></span></div></div>
+<div class="hero"><div class="wrap"><h1>Sistema de Conferência Idade × Etapa</h1><p>Processamento 100% local no navegador — nenhum dado é enviado. Regras: corte etário de 31/03, distorção D.2 do INEP (2 anos ou mais) e idade ideal no Fundamental = ano + 5.</p></div></div>
+<div class="wrap">
+<div class="grid2">
+<section class="card" aria-labelledby="t1"><h2 class="ct" id="t1">1. Importar planilha de matrículas</h2>
+<label class="drop" id="drop" for="f"><input type="file" id="f" accept=".xlsx,.xls" class="sr">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5l3 4m0-4-3 4M14 12.5h2.5M14 16.5h2.5"/></svg>
+<span class="drop-t">Arraste a planilha .xlsx aqui ou <u>clique para escolher</u></span>
+<span class="drop-h">Colunas obrigatórias: INEP ESCOLA, ALUNOS, DATA DE NASCIMENTO, ETAPA MATRICULA e SITUACAO DA MATRICULA. Opcionais: ESCOLA, INEP ALUNO e TURMA.</span><span id="fn"></span></label>
+<span id="msg" role="status" aria-live="polite"></span></section>
+<section class="card" aria-labelledby="t2"><h2 class="ct" id="t2">2. Dados do ofício e dos pareceres</h2>
+<div class="fgrid"><label>Ano do Censo<input id="ano" type="number" value="2026" inputmode="numeric"></label><label>Município<input id="mun" placeholder="Nome do município"></label><label>Ofício nº<input id="nof" value="___/2026"></label><label>Prazo (dias)<input id="prz" type="number" value="10" min="1"></label><label class="w2">Signatário(a)<input id="sig" placeholder="Secretário(a) Municipal de Educação"></label></div>
+<details class="cfg"><summary>Parâmetros da regra <span>(área técnica: altere só com orientação da equipe do Censo)</span></summary>
+<p class="mu">Criticidade: Crítica (taxa D.2 ≥ 30% ou 10 ou mais alunos em distorção); Alta (≥ 15%, 5 ou mais em distorção ou alunos de 18+ no regular); Moderada (qualquer outra pendência). A taxa só conta com ao menos 10 matrículas ativas no Fundamental regular.</p>
+<ul id="prm" class="mu"></ul><label class="mu" for="cfg">Configuração (JSON)</label><textarea id="cfg" rows="12"></textarea><div class="bar"><button id="cfa" class="p">Aplicar</button><button id="cfr">Restaurar padrão</button></div></details></section>
+</div>
+<div class="kpis" id="kpis" hidden aria-label="Indicadores da rede">
+<div class="kpi"><span>Total de matrículas</span><b id="k1">0</b><small id="k1s"></small></div>
+<div class="kpi"><span>Fundamental regular (ativas)</span><b id="k2">0</b><small>denominador da Taxa D.2</small></div>
+<div class="kpi w"><span>Abaixo do corte (31/03)</span><b id="k3">0</b><small>1º ano e Pré-escola, ativas</small></div>
+<div class="kpi d"><span>Distorção D.2 (2+ anos)</span><b id="k4">0</b><small id="k4s"></small></div></div>
+<nav id="tabs" aria-label="Relatórios e documentos"></nav>
+<div class="tools" role="search"><input id="bq" type="search" placeholder="Escola: INEP ou nome" aria-label="Filtrar escolas"><select id="sel" aria-label="Escola"></select>
+<input id="tq" type="search" placeholder="Buscar nas tabelas: aluno ou escola" aria-label="Buscar nas tabelas">
+<div class="chips" id="chips" role="group" aria-label="Filtrar por criticidade"><button data-c="" aria-pressed="true">Todas</button><button data-c="Crítica" aria-pressed="false">Crítica</button><button data-c="Alta" aria-pressed="false">Alta</button><button data-c="Moderada" aria-pressed="false">Moderada</button></div>
+<span id="tcount"></span><div class="act"><button id="pm">Modo impressão</button><button id="cp" class="p">Copiar texto</button></div></div>
+<p class="mu">Para gerar PDF, use Modo impressão e depois Imprimir documento (Salvar como PDF).</p>
+</div></header>
+<main><div id="pbar" class="bar np" style="display:none"><span class="mu">Pré-visualização de como o documento será impresso. Confira o layout e clique em Imprimir documento (na janela, escolha Salvar como PDF, margens Padrão e desmarque Cabeçalhos e rodapés).</span><button id="pgo" class="p">Imprimir documento</button><button id="pback">Voltar</button></div><div id="doc"></div></main><div class="ft">Sistema de Conferência Idade × Etapa · Documento com dados pessoais de estudantes (LGPD): uso restrito às coordenações</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG0={ente:'Municipal',orgao:'Secretaria Municipal de Educação',sigla:'SEMED',corteMes:3,corteDia:31,idadeIng:6,preI:4,preII:5,matI:2,matII:3,idadeBase:5,distAnos:2,atrasoSevero:3,at1Criterio:'idade31',adulto:18,atrasoGrave:4,ejaEF:15,ejaEM:18,critTx:30,critN:10,altaTx:15,altaN:5,minTx:10};
+const normCfg=o=>{const r={},bad=[];Object.keys(o||{}).forEach(k=>{if(!(k in CFG0))return;const v=o[k];if(typeof CFG0[k]=='number'){const n=Number(v);if(v===''||v==null||typeof v=='boolean'||!Number.isFinite(n))bad.push(k);else r[k]=n}else r[k]=String(v==null?'':v)});if('at1Criterio' in r&&!['idade31','anoCivil','nenhum'].includes(r.at1Criterio)){bad.push('at1Criterio');delete r.at1Criterio}return{r,bad}};
+let CONFIG=Object.assign({},CFG0);try{Object.assign(CONFIG,normCfg(JSON.parse(localStorage.getItem('cfgIE')||'{}')).r)}catch(e){}
+const REFS=[['LDB – Lei nº 9.394/1996, arts. 23, 24, 31, 37 e 38','Presidência da República',null],['Resolução CNE/CEB nº 2, de 9/10/2018 (corte etário de 31/03 para a Pré-escola e o 1º ano; Parecer CNE/CEB nº 2/2018; Portaria MEC nº 1.035/2018)','CNE/CEB / MEC','08/12/2026'],['STF – ADC 17 e ADPF 292 (corte etário)','STF',null],['Resolução CNE/CEB nº 3, de 8/4/2025 (Diretrizes Operacionais Nacionais da EJA; DOU 09/04/2025; art. 16: idade mínima de 15 anos completos no Ensino Fundamental e 18 no Ensino Médio; art. 18: reclassificação; art. 19: revogou a Res. CNE/CEB nº 1/2021)','CNE/CEB','08/12/2026'],['Resolução CNE/CEB nº 6, de 17/7/2025 (altera a Res. nº 3/2025: acrescenta o art. 18-A, sobre o período de transição das formas de oferta da EJA)','CNE/CEB','08/12/2026'],['Lei nº 15.388, de 14/4/2026 (Plano Nacional de Educação 2026–2036; 19 objetivos, 73 metas e 372 estratégias; em vigor desde 15/04/2026)','Presidência da República','08/12/2026'],['INEP – Resumo Técnico do Censo da Educação Básica 2025','INEP',null],['Lei nº 14.113/2020 (Novo FUNDEB; VAAR, arts. 5º, III, e 14) e Resoluções CIF nº 24, nº 25 e nº 28/2026 (condicionalidades do ciclo 2026/2027; a nº 28 prorrogou o prazo do Simec)','Presidência da República / CIF',null],['Lei nº 14.818/2024 (Programa Pé-de-Meia)','Presidência da República',null],['INEP – Dicionário de Indicadores Educacionais, D.2 (Taxa de Distorção Idade-Série; versão de fev/2004)','INEP','08/12/2026'],['Resolução CNE/CEB nº 5/2009 (DCNEI)','CNE/CEB',null]];
+const nn=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const nDup=R=>new Set(R.filter(r=>r.dp).map(r=>r.ia||nn(r.nm)+'|'+r.nb)).size;
+const AN=()=>+$('#ano').value||2026,PZ=()=>$('#prz').value||10;
+const LB={DIS:'Distorção idade-série (critério INEP – ano de nascimento, 2+ anos)',AT1:'Atraso de 1 ano na idade em 31/03 (alerta preventivo; fora da D.2)',ING:'Fora do corte etário de 31/03 – 1º ano (menos de 6 anos)',PAB:'Fora do corte etário de 31/03 – Pré-escola abaixo da idade da etapa (verificar)',PAC:'Fora do corte etário de 31/03 – Pré-escola acima da idade da etapa (verificar)',CAB:'Fora do corte etário de 31/03 – Creche abaixo da idade da etapa (verificar)',CAC:'Fora do corte etário de 31/03 – Creche acima da idade da etapa (verificar)',EJM:'EJA abaixo da idade mínima legal (verificar)'},K=['DIS','AT1','ING','PAB','PAC','CAB','CAC','EJM'];
+const pc=(a,b)=>b?(a/b*100).toFixed(1).replace('.',',')+'%':'–';
+const tb=(h,r)=>'<div class="tw"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const p2=n=>String(n).padStart(2,'0');
+let raw=[],D=null,tab='painel';
+const TABS=[['painel','Painel'],['validacao','Validação da base'],['geral','Relatório geral'],['anexos','Anexos por escola'],['alunos','Alunos por nível'],['pareceres','Pareceres'],['pindiv','Pareceres individualizados'],['pdesc','Parecer descritivo'],['pei','Parecer Educação Infantil'],['peiind','Pareceres individualizados – Educação Infantil'],['peidesc','Parecer descritivo – Educação Infantil'],['risco','Riscos e impactos'],['resumo','Quadro-resumo executivo'],['testes','Testes e referências'],['saeb','SAEB/IDEB'],['oficio','Ofício circular'],['roteiro','Roteiro de reunião']];
+$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}};
+const IMP=(()=>{
+ const OBRIG=['INEP ESCOLA','ALUNOS','DATA DE NASCIMENTO','ETAPA MATRICULA','SITUACAO DA MATRICULA'];
+ const SINON={ // chave canônica (já normalizada) -> sinônimos aceitos
+  'INEP ESCOLA':['INEP ESCOLA','INEP DA ESCOLA','CODIGO INEP ESCOLA'],'ESCOLA':['ESCOLA','NOME DA ESCOLA'],
+  'INEP ALUNO':['INEP ALUNO','INEP DO ALUNO','ID INEP ALUNO'],'ALUNOS':['ALUNOS','ALUNO'],
+  'DATA DE NASCIMENTO':['DATA DE NASCIMENTO','DATA NASCIMENTO','DT NASCIMENTO'],'TURMA':['TURMA'],
+  'ETAPA MATRICULA':['ETAPA MATRICULA','ETAPA DA MATRICULA','ETAPA DE MATRICULA'],
+  'SITUACAO DA MATRICULA':['SITUACAO DA MATRICULA','SITUACAO MATRICULA','SITUACAO']};
+ const ALIAS=new Map();Object.entries(SINON).forEach(([k,v])=>v.forEach(a=>ALIAS.set(a,k)));
+
+ /** Remove acentos, espaços duplicados/nbsp, aparas e põe em caixa alta: "Ativo " == "ATIVO" == "ativo". */
+ const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
+ /** Sanitiza texto livre (nomes): tira caracteres de marcação/controle e espaços duplicados. */
+ const limpa=v=>String(v==null?'':v).replace(/[<>"`\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();
+ const p2=n=>String(n).padStart(2,'0');
+ const diasNoMes=(y,m)=>[31,(y%4==0&&y%100!=0)||y%400==0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];
+
+ /** Converte qualquer valor de célula em 'DD/MM/AAAA' validado. NUNCA usa Date local (evita deslocar 31/03 e 01/04). */
+ function parseData(v,ano){
+  const mk=(d,m,y)=>{
+   if(!(m>=1&&m<=12))return{ok:false,motivo:'mês inválido ('+m+')'};
+   if(!(d>=1&&d<=diasNoMes(y,m)))return{ok:false,motivo:'dia inexistente ('+p2(d)+'/'+p2(m)+'/'+y+')'}; // 31/02, 30/02...
+   if(y<1920||y>ano)return{ok:false,motivo:'ano fora da faixa 1920–'+ano+' ('+y+')'};
+   return{ok:true,txt:p2(d)+'/'+p2(m)+'/'+y}};
+  if(v===''||v==null)return{ok:false,motivo:'data de nascimento vazia'};
+  if(typeof v==='number'){ // serial do Excel: parse_date_code devolve {y,m,d} sem fuso horário
+   const q=Number.isFinite(v)&&v>0?XLSX.SSF.parse_date_code(v):null;
+   return q?mk(q.d,q.m,q.y):{ok:false,motivo:'número que não é data ('+v+')'}}
+  if(v instanceof Date)return{ok:false,motivo:'célula lida como Date: leia o arquivo sem cellDates'};
+  const s=String(v).trim();let m;
+  if(m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))return mk(+m[1],+m[2],+m[3]);               // DD/MM/AAAA
+  if(m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/.exec(s))return mk(+m[3],+m[2],+m[1]);          // AAAA-MM-DD
+  return{ok:false,motivo:'formato não reconhecido ("'+s.slice(0,20)+'")'}}
+
+ /** "Ativo", "ATIVO", "Ativa", " ativo " -> 'Ativo'. Demais situações mantêm o texto original limpo. */
+ function canonStatus(s){const n=norm(s);
+  if(/^ATIV[OA]$/.test(n))return'Ativo';if(/^TRANSFERID[OA]$/.test(n))return'Transferido';if(/^CANCELAD[OA]$/.test(n))return'Cancelado';
+  return limpa(s)}
+
+ /** Procura (nas 30 primeiras linhas) a linha de cabeçalho com mais colunas obrigatórias reconhecidas. */
+ function localizarCabecalho(L){let best=null;
+  for(let i=0;i<Math.min(L.length,30);i++){const col={};
+   L[i].forEach((c,j)=>{const k=ALIAS.get(norm(c));if(k&&!(k in col))col[k]=j}); // 1ª ocorrência vence
+   const ach=OBRIG.filter(k=>k in col).length;
+   if(!best||ach>best.ach)best={idx:i,col,ach};
+   if(ach==OBRIG.length)break}
+  if(!best||best.ach<2)return null;
+  best.falta=OBRIG.filter(k=>!(k in best.col));return best}
+
+ /** Lê TODAS as abas com cabeçalho completo e consolida. Retorna {registros, rel}. */
+ function importar(wb,ano){
+  if(typeof XLSX==='undefined')throw new Error('Biblioteca XLSX não carregada.');
+  const rel={ano,abas:[],descarte:[],avisos:[],status:{},totalLinhas:0,totalValidas:0};
+  const reg=[],vistos=new Map(); // vistos: detecta linha idêntica repetida em OUTRA aba
+  wb.SheetNames.forEach(nome=>{
+   const ws=wb.Sheets[nome],L=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}); // raw:true => números/serial intactos
+   const off=ws['!ref']?XLSX.utils.decode_range(ws['!ref']).s.r:0; // nº real da linha na planilha
+   const ab={nome,status:'ignorada',motivo:'',cab:0,linhas:0,validas:0,descartadas:0};rel.abas.push(ab);
+   const h=localizarCabecalho(L);
+   if(!h){ab.motivo='nenhum cabeçalho de matrículas reconhecido';return}
+   ab.cab=off+h.idx+1;
+   if(h.falta.length){ab.motivo='colunas obrigatórias ausentes: '+h.falta.join(', ');
+    rel.avisos.push({nivel:'erro',msg:'Aba "'+nome+'" NÃO importada – '+ab.motivo+'.'});return}
+   ab.status='importada';const c=h.col,g=(r,k)=>r[c[k]];
+   for(let i=h.idx+1;i<L.length;i++){const r=L[i];if(!r.some(x=>x!==''))continue; // linha totalmente vazia não conta
+    ab.linhas++;const ln=off+i+1,rej=m=>{ab.descartadas++;rel.descarte.push({aba:nome,linha:ln,motivo:m})};
+    const nm=limpa(g(r,'ALUNOS'));
+    if(!nm){rej('nome do aluno vazio');continue}
+    if(norm(nm)==='ALUNOS'){rej('cabeçalho repetido no meio da planilha');continue}
+    const d=parseData(g(r,'DATA DE NASCIMENTO'),ano);
+    if(!d.ok){rej('data de nascimento: '+d.motivo);continue}
+    const o={ln,sh:nome,ie:limpa(g(r,'INEP ESCOLA')),es:'ESCOLA' in c?limpa(g(r,'ESCOLA')):'',ia:'INEP ALUNO' in c?limpa(g(r,'INEP ALUNO')):'',
+     nm,nb:d.txt,tu:'TURMA' in c?limpa(g(r,'TURMA')):'',et:norm(g(r,'ETAPA MATRICULA')),st:canonStatus(g(r,'SITUACAO DA MATRICULA'))};
+    const k=[o.ie,o.ia,norm(o.nm),o.nb,norm(o.tu),o.et,o.st].join('|'),v=vistos.get(k);
+    if(v){rej('linha idêntica à linha '+v.ln+(v.sh!==nome?' da aba "'+v.sh+'" (exportação repetida)':' da mesma aba (linha repetida)'));continue}
+    vistos.set(k,o);
+    ab.validas++;rel.status[o.st||'(vazio)']=(rel.status[o.st||'(vazio)']||0)+1;reg.push(o)}
+   rel.totalLinhas+=ab.linhas});
+  rel.avisos.push({nivel:'info',msg:'A situação "Ativo" reflete a data de exportação da planilha. O Censo e o repasse do FUNDEB usam a matrícula na data de referência do Censo (1ª etapa, última quarta-feira de maio) e a situação final do aluno (2ª etapa); confira no Caderno de Instruções do ano.'});
+  rel.totalValidas=reg.length;
+  rel.abas.filter(a=>a.status=='importada'&&!a.validas).forEach(a=>a.motivo='cabeçalho ok, mas nenhuma linha válida');
+  const nd=rel.descarte.length;if(nd)rel.avisos.push({nivel:'aviso',msg:nd+' linha(s) descartada(s) na importação (detalhe abaixo).'});
+  const ie=reg.filter(r=>!/^\d{8}$/.test(r.ie)).length;if(ie)rel.avisos.push({nivel:'aviso',msg:ie+' registro(s) com INEP da escola fora do padrão de 8 dígitos.'});
+  const ni=reg.filter(r=>!r.ia).length;if(ni)rel.avisos.push({nivel:'aviso',msg:ni+' registro(s) sem INEP do aluno (não entram na conferência de duplicidades).'});
+  const ev=reg.filter(r=>!r.et).length;if(ev)rel.avisos.push({nivel:'aviso',msg:ev+' registro(s) com etapa vazia (ficam fora da conferência).'});
+  if(reg.length&&!rel.status['Ativo'])rel.avisos.unshift({nivel:'erro',msg:'Nenhuma matrícula com situação "Ativo" foi reconhecida – todos os indicadores sairão zerados. Situações encontradas: '+Object.keys(rel.status).join(', ')+'.'});
+  return{registros:reg,rel}}
+
+ /** Detecta base recortada (ex.: só alunos 15+). Idade = ano do Censo − ano de nascimento (critério D.2 do INEP). */
+ function detectarRecorte(R,ano){
+  const cf=typeof CONFIG!=='undefined'?CONFIG:{},base=cf.idadeBase||5,dis=cf.distAnos||2;
+  const ef=R.filter(r=>r.st==='Ativo'&&/^(\d)º ANO/.test(r.et)).map(r=>({ie:r.ie,es:r.es,n:+r.et[0],i:ano-(+r.nb.slice(6))}));
+  const est=a=>{const n=a.length,ab=a.filter(x=>x.i<15).length,d=a.filter(x=>x.i-(x.n+base)>=dis).length;
+   const m=[];if(n>=5&&!ab)m.push('100% dos alunos ativos do Fundamental regular têm 15 anos ou mais');
+   else if(n>=20&&ab<n*.05)m.push('menos de 5% dos alunos têm menos de 15 anos');
+   if(n>=20&&d>=n*.9)m.push('mais de 90% estão em distorção (inviável numa base completa)');
+   return{n,ab,taxa:n?d/n:0,motivos:m}};
+  const rede=est(ef),por={};ef.forEach(x=>(por[x.ie]=por[x.ie]||{ie:x.ie,es:x.es,a:[]}).a.push(x));
+  const escolas=Object.values(por).map(p=>Object.assign({ie:p.ie,es:p.es},est(p.a))).filter(e=>e.motivos.length);
+  const anos=new Set(ef.map(x=>x.n)),ausentes=rede.n>=20?[1,2,3,4,5,6,7,8,9].filter(n=>!anos.has(n)):[];
+  return{rede,escolas,ausentes,recortada:rede.motivos.length>0}}
+
+ /** Após run(): acrescenta avisos que dependem da classificação (etapas não mapeadas, multietapa, creche). */
+ function aposClassificar(Vv,R){
+  const rel=Vv.rel;rel.avisos=rel.avisos.filter(a=>!a.pos);const ct={};
+  R.filter(r=>r.g==='OU').forEach(r=>{const k=r.et||'(vazia)';ct[k]=(ct[k]||0)+1});
+  const ks=Object.keys(ct),f=a=>a.map(k=>k+' ('+ct[k]+')').join(', '),cr=ks.filter(k=>/MATERNAL|BERCARIO|CRECHE/.test(k)),mu=ks.filter(k=>/^MULT/.test(k)),ot=ks.filter(k=>!cr.includes(k)&&!mu.includes(k));
+  if(ot.length)rel.avisos.push({nivel:'aviso',pos:1,msg:'Etapa(s) não reconhecida(s), fora da conferência: '+f(ot)+'.'});
+  if(mu.length)rel.avisos.push({nivel:'aviso',pos:1,msg:'Turmas multietapa ('+f(mu)+'): a série de cada aluno não consta; ficam fora da distorção.'});
+  if(cr.length)rel.avisos.push({nivel:'info',pos:1,msg:'Creche fora do escopo da conferência (informativo): '+f(cr)+'.'});
+  Vv.is=IMP.lista(rel)}
+
+ const lista=rel=>rel.avisos.filter(a=>a.nivel!=='info').map(a=>a.msg);
+ /** Objeto V compatível com post()/render() do sistema. */
+ const paraV=imp=>({rel:imp.rel,is:lista(imp.rel),inf:'',tot:imp.rel.totalLinhas,imp:imp.rel.totalValidas,sh:imp.rel.abas.filter(a=>a.status=='importada').map(a=>a.nome).join(', ')});
+
+ let memo={r:null,k:0,v:null};
+ const recorteAtual=()=>{if(memo.r!==raw||memo.k!==AN())memo={r:raw,k:AN(),v:detectarRecorte(raw,AN())};return memo.v};
+
+ /** Banner exibido em TODAS as abas (exceto a própria validação). */
+ function banner(){
+  if(!D||typeof V==='undefined'||!V||!V.rel)return'';
+  const rc=recorteAtual(),erros=V.rel.avisos.filter(a=>a.nivel==='erro'),h=[];
+  if(rc.recortada)h.push('<div class="ei np"><b>ALERTA – base possivelmente RECORTADA.</b> A Taxa D.2 mostrada (da rede e das escolas) está calculada <b>apenas sobre os '+rc.rede.n+' alunos ativos do Fundamental regular desta planilha</b>, e não sobre o total de matrículas. Motivo: '+esc(rc.rede.motivos.join('; '))+'. Importe a base completa (todas as idades) antes de divulgar taxas.'+(rc.ausentes.length?' Anos sem nenhuma matrícula: '+rc.ausentes.map(n=>n+'º').join(', ')+'.':'')+'</div>');
+  else if(rc.escolas.length)h.push('<div class="ei np"><b>Atenção:</b> '+rc.escolas.length+' escola(s) parecem ter base recortada (taxa D.2 calculada só sobre o recorte): '+esc(rc.escolas.slice(0,8).map(e=>e.es||e.ie).join('; '))+(rc.escolas.length>8?'…':'')+'.</div>');
+  if(erros.length)h.push('<div class="ei np"><b>Erros de importação:</b>'+ul(erros.map(a=>esc(a.msg)))+'</div>');
+  else if(V.is.length&&tab!='validacao')h.push('<div class="ei np"><b>Atenção:</b> '+V.is.length+' pendência(s) de validação; veja a aba "Validação da base".</div>');
+  return h.join('')}
+
+ /** Aba "Validação da base": relatório completo da importação. */
+ function paginaValidacao(){
+  if(typeof V==='undefined'||!V||!V.rel)return'<h2>Validação da base</h2><p class="mu">Importe a planilha para validar a base.</p>';
+  const rel=V.rel,rc=D?recorteAtual():null,mot={};rel.descarte.forEach(d=>(mot[d.motivo.replace(/\(.*$/,'').trim()]=mot[d.motivo.replace(/\(.*$/,'').trim()]||[]).push(d.aba+':'+d.linha));
+  let h='<h2>Relatório de importação</h2><p class="mu">Censo '+rel.ano+' · '+rel.totalValidas+' registros válidos de '+rel.totalLinhas+' linhas de dados nas abas importadas.</p>';
+  h+=rel.avisos.length?'<div class="ei"><b>Pendências (resultados não são conclusivos até corrigir e reimportar):</b>'+ul(rel.avisos.map(a=>esc(a.msg)))+'</div>':'<p><b>Nenhuma pendência de formato detectada.</b></p>';
+  if(rc&&rc.recortada)h+='<div class="ei"><b>Base recortada:</b> '+esc(rc.rede.motivos.join('; '))+'. Taxa D.2 válida apenas para o recorte.</div>';
+  h+='<h3>Abas</h3>'+tb(['Aba','Situação','Cabeçalho na linha','Linhas de dados','Válidas','Descartadas','Motivo'],rel.abas.map(a=>[esc(a.nome),a.status=='importada'?'Importada':'<b class="n1">Ignorada</b>',a.cab||'–',a.linhas,a.validas,a.descartadas,esc(a.motivo)]));
+  h+='<h3>Situações de matrícula reconhecidas</h3>'+tb(['Situação (normalizada)','Registros'],Object.entries(rel.status).map(([k,v])=>[esc(k),v]));
+  if(rel.descarte.length){
+   h+='<h3>Linhas descartadas por motivo</h3>'+tb(['Motivo','Qtde','Primeiras linhas (aba:linha)'],Object.entries(mot).map(([m,a])=>[esc(m),a.length,esc(a.slice(0,10).join(', ')+(a.length>10?'…':''))]));
+   h+='<h3>Detalhe das linhas descartadas'+(rel.descarte.length>200?' (200 primeiras)':'')+'</h3>'+tb(['Aba','Linha','Motivo'],rel.descarte.slice(0,200).map(d=>[esc(d.aba),d.linha,esc(d.motivo)]))}
+  if(rc&&rc.escolas.length)h+='<h3>Escolas com indício de base recortada</h3>'+tb(['INEP','Escola','Ativos no Fund. regular','Com menos de 15 anos','Motivo'],rc.escolas.map(e=>[e.ie,esc(e.es),e.n,e.ab,esc(e.motivos.join('; '))]));
+  return h}
+
+ return{norm,parseData,canonStatus,localizarCabecalho,importar,detectarRecorte,aposClassificar,lista,paraV,banner,paginaValidacao}})();
+
+let WB=null;
+const carregar=wb=>{const im=IMP.importar(wb,AN());V=IMP.paraV(im);
+ if(!im.registros.length){raw=[];D=null;tab='validacao';$('#msg').textContent='Nenhum registro válido. Veja a aba "Validação da base".';render();return}
+ raw=im.registros;run();IMP.aposClassificar(V,raw);render();$('#msg').textContent=raw.length+' registros importados (Censo '+AN()+').'};
+$('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#msg').textContent='Lendo…';
+ try{WB=XLSX.read(await f.arrayBuffer(),{type:'array'});carregar(WB)} // sem cellDates: datas chegam como serial (sem fuso)
+ catch(x){console.error(x);$('#msg').textContent='Erro ao ler o arquivo: '+x.message}};
+$('#ano').onchange=()=>{if(!WB)return;try{carregar(WB)}catch(x){console.error(x);$('#msg').textContent='Erro ao reprocessar: '+x.message}};['sel','nof','prz','sig','bq','mun'].forEach(i=>$('#'+i).oninput=render);
+const pv=on=>{$('#pms').media=on?'all':'print';$('#pm').classList.toggle('on',on);$('#pbar').style.display=on?'':'none'};
+$('#pm').onclick=()=>{if($('#pms').media=='all'){pv(false);return}if(!D){$('#msg').textContent='Importe a planilha primeiro.';return}pv(true);$('#msg').textContent='Confira o layout e clique em Imprimir documento.';window.scrollTo(0,0)};
+$('#pback').onclick=()=>pv(false);
+$('#cp').onclick=()=>{const t=$('#doc').innerText;navigator.clipboard?navigator.clipboard.writeText(t).then(()=>$('#msg').textContent='Texto copiado.',()=>0):0};
+function cls(r,A){const m=r.nb.split('/'),i=A-m[2],a=i-((+m[1]>CONFIG.corteMes||(+m[1]==CONFIG.corteMes&&+m[0]>CONFIG.corteDia))?1:0),e=r.et.replace(/°/g,'º').replace(/^(ENSINO FUNDAMENTAL(?: DE 9 ANOS)?|EF(?: DE)? 9 ANOS|EDUCA[CÇ][AÃ]O INFANTIL|EI)\s*[-–:]\s*/,'');let x;r.i=i;r.a=a;r.at=/^ativ/i.test(r.st);r.reg=0;r.conc=0;r.c='OK';r.cr='';r.id=null;r.df=null;r.n=0;r.med=0;
+ if(/AEE|ATENDIMENTO EDUCACIONAL|ATIVIDADE COMPLEMENTAR/.test(e)){r.g='CO';r.conc=1}else if(x=e.match(/^(\d)º ANO/)){const n=+x[1],p=i-(n+CONFIG.idadeBase);r.n=n;r.reg=1;r.id=n+CONFIG.idadeBase;r.df=p;r.g=n<6&&n<=5?'AI':'AF';r.c=n==1&&a<CONFIG.idadeIng?'ING':p>=CONFIG.distAnos?'DIS':p==1&&CONFIG.at1Criterio!='nenhum'&&(CONFIG.at1Criterio=='anoCivil'||a-(n+CONFIG.idadeBase)>=1)?'AT1':'OK'}
+ else if(/^PR[EÉ] II/.test(e)){r.g='EI';r.id=CONFIG.preII;r.df=a-CONFIG.preII;r.c=a<CONFIG.preII?'PAB':a>CONFIG.preII?'PAC':'OK'}
+ else if(/^PR[EÉ] I\b/.test(e)){r.g='EI';r.id=CONFIG.preI;r.df=a-CONFIG.preI;r.c=a<CONFIG.preI?'PAB':a>CONFIG.preI?'PAC':'OK'}
+ else if(/PR[EÉ][- ]ESCOLA/.test(e)){r.g='EI';r.id='4 a 5';r.df='';r.c=a<CONFIG.preI?'PAB':a>CONFIG.preII?'PAC':'OK'}
+ else if(/^MATERNAL II\b/.test(e)){r.g='EI';r.cr='Maternal II (3 anos em 31/03)';r.id=CONFIG.matII;r.df=a-CONFIG.matII;r.c=a<CONFIG.matII?'CAB':a>CONFIG.matII?'CAC':'OK'}  else if(/^MATERNAL I\b/.test(e)){r.g='EI';r.cr='Maternal I (2 anos em 31/03)';r.id=CONFIG.matI;r.df=a-CONFIG.matI;r.c=a<CONFIG.matI?'CAB':a>CONFIG.matI?'CAC':'OK'}  else if(/^EJA|^[1-4]ª ETAPA/.test(e)){r.g='EJA';r.med=/M[ÉE]DIO/.test(e);const mn=r.med?CONFIG.ejaEM:CONFIG.ejaEF;r.id=mn;r.df=a-mn;r.c=a<mn?'EJM':'OK'}else if(/^(CRECHE|BER[CÇ][AÁ]RIO|MATERNAL$)/.test(e)){r.g='EI';r.cr='Creche (até 3 anos em 31/03)';r.id='0 a 3';r.df='';r.c=a>=CONFIG.preI?'CAC':'OK'}else r.g='OU'}
+/** Descumprimento do corte NACIONAL de 31/03 (Res. CNE/CEB nº 2/2018); Pré I×Pré II e Maternal I×II são enturmação interna. */
+function fcn(r){return r.c=='ING'||(r.c=='PAB'&&r.a<CONFIG.preI)||(r.c=='PAC'&&r.a>CONFIG.preII)||(r.c=='CAC'&&r.a>=CONFIG.preI)}
+function crit(s){const o=s.pab+s.pac+s.cab+s.cac+s.ing+s.ejm+s.nd;return (s.reg>=CONFIG.minTx&&s.tx>=CONFIG.critTx)||s.dis>=CONFIG.critN?'Crítica':(s.reg>=CONFIG.minTx&&s.tx>=CONFIG.altaTx)||s.dis>=CONFIG.altaN||s.ad?'Alta':s.dis+s.at1+o+s.dp?'Moderada':'Baixa'}
+const critMotivo=s=>{const c=s.cr,m=[],tx=pc(s.dis,s.reg);
+ if(c=='Crítica'){if((s.reg>=CONFIG.minTx&&s.tx>=CONFIG.critTx))m.push('taxa D.2 de '+tx+' ≥ '+CONFIG.critTx+'%');if(s.dis>=CONFIG.critN)m.push(s.dis+' alunos em distorção ≥ '+CONFIG.critN)}
+ else if(c=='Alta'){if((s.reg>=CONFIG.minTx&&s.tx>=CONFIG.altaTx))m.push('taxa D.2 de '+tx+' ≥ '+CONFIG.altaTx+'%');if(s.dis>=CONFIG.altaN)m.push(s.dis+' alunos em distorção ≥ '+CONFIG.altaN);if(s.ad)m.push(s.ad+' aluno(s) com '+CONFIG.adulto+'+ anos no regular')}
+ else if(c=='Moderada'){const P=[[s.dis,'em distorção'],[s.at1,'em atraso de 1 ano'],[s.ing,'no 1º ano fora do corte'],[s.pab+s.pac,'na Pré-escola fora do corte'],[s.cab+s.cac,'na creche fora do corte'],[s.ejm,'na EJA abaixo da idade mínima'],[s.dp,'com duplicidade/duplo cadastro'],[s.nd,'em distorção não ativos']].filter(x=>x[0]);m.push(P.map(x=>x[0]+' '+x[1]).join(', ')+' (abaixo dos limites de Alta)')}
+ else m.push('nenhuma pendência nos critérios');return c+': '+m.join('; ')};
+function marcaDup(R){const by={},nk={};
+ R.forEach(r=>{r.dp='';r.hs=0;r.sa=r.ia?0:(r.at?0:1);if(r.conc)return;if(r.ia)(by[r.ia]=by[r.ia]||[]).push(r);if(r.at){const k=nn(r.nm)+'|'+r.nb;(nk[k]=nk[k]||[]).push(r)}});
+ Object.values(by).forEach(g=>{const na=g.filter(x=>x.at).length;
+  g.forEach(r=>{r.sa=na?0:1;                                   // sa=1: aluno sem nenhuma matrícula ativa na base (saída), NÃO é duplicidade
+   if(na>1){if(r.at)r.dp='Duplicidade real: mais de uma matrícula ativa'}else if(g.length>1&&!r.at)r.hs=1})});
+ Object.values(nk).forEach(g=>{if(g.length>1&&(new Set(g.map(x=>x.ia)).size>1||g.some(x=>!x.ia)))g.forEach(r=>{if(!r.dp)r.dp='Possível duplo cadastro: mesmo nome e nascimento com INEP de aluno distinto ou ausente'})})}
+function run(){const A=AN();raw.forEach(r=>cls(r,A));marcaDup(raw);
+ const S={};raw.forEach(r=>{const s=S[r.ie]=S[r.ie]||{ie:r.ie,nm:r.es,t:0,n:0,reg:0,dis:0,at1:0,ing:0,pab:0,pac:0,cab:0,cac:0,ejm:0,ad:0,dp:0,nd:0,fc:0,si:0,rows:[],by:Array.from({length:10},()=>({n:0,d:0,a:0}))};
+  s.t++;if(r.conc)return;if(r.at){s.n++;if(r.reg){s.reg++;s.by[r.n].n++;if(r.a>=CONFIG.adulto)s.ad++}const k=r.c.toLowerCase();if(k in s&&r.c!='OK')s[k]++;if(r.c=='DIS')s.by[r.n].d++;if(r.c=='AT1')s.by[r.n].a++;if(fcn(r))s.fc++;else if(/^(PAB|PAC|CAB|CAC)$/.test(r.c))s.si++}
+  else if(r.c=='DIS'&&r.sa)s.nd++;
+  if(r.dp){(s._d=s._d||new Set()).add(r.ia||nn(r.nm)+'|'+r.nb);s.dp=s._d.size}if(r.c!='OK'||r.dp)s.rows.push(r)});
+ const L=Object.values(S);L.forEach(s=>{s.tx=s.reg?Math.round(s.dis/s.reg*1000)/10:0;s.cr=crit(s);s.mt=critMotivo(s);s.sc=s.dis*3+s.ad*2+s.ejm+s.nd+s.at1+s.pab+s.pac+s.cab+s.cac+s.ing+s.dp});
+ L.sort((a,b)=>b.sc-a.sc||b.tx-a.tx);D={S:L};
+ $('#sel').innerHTML='<option value="all">Todas (ordem de criticidade)</option>'+L.map(s=>`<option value="${s.ie}">${s.ie} – ${esc(s.nm)}</option>`).join('');render()}
+const rec=s=>{const L=[];
+ if(s.dis)L.push(`Elaborar plano individual de aprendizagem e avaliação diagnóstica para os ${s.dis} alunos em distorção; avaliar turma de aceleração/correção de fluxo.`);
+
+ if(s.ad)L.push(`Fazer escuta individual e estudo de caso com os ${s.ad} estudantes de 18 anos ou mais, avaliando migração voluntária para a EJA.`);
+ if(s.ejm)L.push(`Conferir ${s.ejm} matrícula(s) de EJA abaixo da idade mínima (${CONFIG.ejaEF} anos no Fundamental; ${CONFIG.ejaEM} no Médio): confirmar nascimento e etapa no Educacenso.`);if(s.ing)L.push(`Conferir a data de nascimento dos ${s.ing} alunos do 1º ano abaixo do corte e reenturmar na virada do ano, salvo decisão judicial arquivada.`);
+ if(s.cab+s.cac)L.push(`Conferir ${s.cab+s.cac} criança(s) da creche fora da etapa pela idade (${s.cab} abaixo, ${s.cac} acima): Maternal I = 2 anos e Maternal II = 3 anos em 31/03; confirme histórico e norma da rede antes de reenturmar.`);if(s.pab+s.pac)L.push(`Revisar os ${s.pab+s.pac} casos de Pré-escola fora da idade da etapa (${s.pab} abaixo, ${s.pac} acima) e reenturmar ou documentar.`);
+ if(s.dp)L.push(`Corrigir ${s.dp} estudante(s) com duplicidade real de matrícula ativa ou possível duplo cadastro no Educacenso (históricos de transferência não contam).`);
+ if(s.nd)L.push(`Realizar busca ativa de ${s.nd} aluno(s) em distorção sem nenhuma matrícula ativa na base: confirmar transferência/baixa e fazer busca ativa quando não houver destino.`);
+ return L.length?L:['Sem pendências nos critérios analisados; manter a conferência antes do fechamento do Censo.']};
+const CL={DIS:'Distorção idade-série (INEP: ano de nascimento, 2+ anos)',AT1:'Atraso de 1 ano - fora da distorção',ING:'Fora do corte etário de 31/03 – 1º ano (não entra na distorção)',PAB:'Abaixo da idade da etapa (corte 31/03)',PAC:'Acima da idade da etapa (corte 31/03)',CAB:'Creche abaixo da idade da etapa (corte 31/03)',CAC:'Creche acima da idade da etapa (corte 31/03)',EJM:'EJA abaixo da idade mínima legal (verificar)'};
+const cl2=r=>{if(r.c=='OK')return r.g=='EI'?(r.cr?'Compatível com '+r.cr:'Compatível com Pré-escola (4 a 5 anos em 31/03)'):'Idade compatível';
+ if(r.g=='EI'&&r.c=='PAB'&&r.a>=CONFIG.preI)return 'Pré II com '+r.a+' anos em 31/03: dentro da faixa da Pré-escola (seriação interna; não descumpre o corte nacional)';
+ if(r.g=='EI'&&r.c=='PAC'&&r.a<=CONFIG.preII)return 'Pré I com '+r.a+' anos em 31/03: dentro da faixa da Pré-escola (seriação interna; não descumpre o corte nacional)';
+ if(r.c=='PAB')return 'Abaixo da idade mínima da Pré-escola (menos de '+CONFIG.preI+' anos em 31/03; Res. CNE/CEB nº 2/2018)';
+ if(r.c=='PAC')return 'Acima da faixa da Pré-escola ('+r.a+' anos em 31/03; o 1º ano exige '+CONFIG.idadeIng+' anos)';
+ if(r.c=='CAC'&&r.a>=CONFIG.preI)return 'Na creche com '+r.a+' anos em 31/03: pela Res. CNE/CEB nº 2/2018 (art. 3º) a criança com '+CONFIG.preI+' anos ou mais deve estar na Pré-escola (conferir exceções)';
+ if(r.c=='CAB'||r.c=='CAC')return CL[r.c]+' (referência usual da rede; a Res. CNE/CEB nº 2/2018 não fixa corte para Maternal I/II)';
+ return CL[r.c]};
+const obs=r=>[r.dp,r.hs?'Histórico de transferência (há outra matrícula ativa; não é duplicidade)':'',!r.at?'não ativa ('+esc(r.st)+')':''].filter(Boolean).join('; ');
+function anexo(s){const bl=s.rows.slice().sort((a,b)=>(b.at-a.at)||a.c.localeCompare(b.c)||a.nm.localeCompare(b.nm)),H=['Aluno','Turma','Etapa','Nasc.','Idade em 31/03 (corte etário)','Idade INEP (ano Censo − ano nasc.; usada na distorção)','Idade ideal da etapa','Diferença p/ idade ideal (EF: ano de nasc.; EI: idade em 31/03)','Classificação (regra)','Conta na distorção? (só ativo)','Observação'],fr=r=>[esc(r.nm),esc(r.tu),esc(r.et),r.nb,r.a,r.i,r.id==null?'–':r.id,r.df==null?'':r.df,cl2(r),r.c=='DIS'&&r.at?'Sim':'Não',obs(r)],ei=bl.filter(r=>r.g=='EI'),ou=bl.filter(r=>r.g!='EI');
+ return `<section class="pg"><h2>Anexo – ${esc(s.nm)}</h2><p class="mu">INEP ${s.ie} · Censo ${AN()} · Criticidade: <b class="${s.cr}">${esc(s.mt)}</b></p>`+
+ tb(['Ativas','Fund. regular','Distorção (2+)','Taxa D.2','Atraso 1 ano','Fora do corte 31/03 (1º ano)','Fora do corte 31/03 (Pré)','Fora do corte 31/03 (Creche)','EJA abaixo da idade mínima','18+ no regular','Duplicidades'],[[s.n,s.reg,s.dis,pc(s.dis,s.reg),s.at1,s.ing,s.pab+s.pac,s.cab+s.cac,s.ejm,s.ad,s.dp]])+
+ '<h3>Por ano (matrículas ativas)</h3>'+tb(['Ano','Ativas','Distorção','Atraso 1 ano','Taxa D.2'],s.by.map((y,i)=>i&&y.n?[i+'º',y.n,y.d,y.a,pc(y.d,y.n)]:null).filter(Boolean))+
+ (ei.length?'<div class="ei"><h3>Educação Infantil – destaque ('+ei.filter(r=>r.at&&['PAB','PAC','CAB','CAC'].includes(r.c)).length+' ativas fora da faixa; '+ei.length+' registros listados)</h3>'+tb(H,ei.map(fr))+'</div>':'')+'<h3>Ensino Fundamental e demais etapas</h3>'+(ou.length?tb(H,ou.map(fr)):'<p>Nenhum aluno sinalizado.</p>')+
+ '<h3>Encaminhamentos</h3>'+ul(rec(s))+'<p class="mu">Documento com dados pessoais de estudantes (LGPD): uso restrito à coordenação.</p></section>'}
+function parecer(s,i){return `<section class="pg"><h3>Parecer Técnico nº ${i+1} – ${esc(s.nm)}</h3><p><b>Criticidade:</b> <span class="${s.cr}">${esc(s.mt)}</span></p>
+<p><b>Situação:</b> a unidade tem ${s.n} matrículas ativas, sendo ${s.reg} no Ensino Fundamental regular. Há ${s.dis} em distorção idade-série (taxa D.2 de ${pc(s.dis,s.reg)}), ${s.ing} ingressos abaixo do corte no 1º ano, ${s.pab+s.pac} casos de Pré-escola fora da idade da etapa e ${s.ad} estudantes de 18 anos ou mais em turmas regulares.</p>
+${s.pab+s.pac+s.cab+s.cac?`<div class="ei"><b>Educação Infantil:</b> ${s.pab} criança(s) abaixo e ${s.pac} acima da idade da etapa na Pré-escola${s.cab+s.cac?'; na creche: '+s.cab+' abaixo e '+s.cac+' acima (Maternal I = 2 anos, Maternal II = 3 anos)':''} (corte de 31/03).</div>`:''}<p><b>Fundamentação:</b> corte etário de 31/03; regra D.2 do INEP (2+ anos de atraso pelo ano de nascimento); idade ideal do Fundamental = ano + 5.</p><p><b>Recomendações:</b></p>${ul(rec(s))}
+<p><b>Prazo:</b> retorno à Coordenação em ${PZ()} dias com a situação de cada aluno listado no anexo da escola.</p></section>`}
+const pend=()=>D.S.filter(s=>s.sc>0);
+function oficio(){const P=pend(),h=new Date().toLocaleDateString('pt-BR');
+ return `<section><p><b>OFÍCIO CIRCULAR Nº ${esc($('#nof').value)} – ${esc(CONFIG.sigla)}</b></p><p>Data: ${h}</p><p>Aos(às) Senhores(as) Diretores(as) e Coordenadores(as) Pedagógicos(as) das Unidades Escolares da Rede Municipal</p>
+<p><b>Assunto:</b> Conferência de idade × etapa de matrícula – Censo Escolar ${AN()}</p>
+<p>Prezados(as), a ${esc(CONFIG.orgao)} realizou a conferência das matrículas com base no corte etário de 31/03 e na regra D.2 do INEP. Foram identificadas ${P.length} unidades com pendências, que precisam de análise e regularização para garantir a qualidade dos dados do Educacenso, a fidedignidade dos registros que alimentam o FUNDEB e o direito de cada estudante à etapa adequada, além de subsidiar as metas de conclusão do Ensino Fundamental na idade regular do Plano Nacional de Educação (Lei nº 15.388/2026) e dos planos municipais.</p>
+<p>Solicitamos que cada unidade: (1) confira os alunos listados no anexo da sua escola e confirme data de nascimento, etapa e turma; (2) elabore plano individual para os alunos em distorção e atraso de 1 ano; (3) realize estudo de caso, com a família, dos estudantes de 18 anos ou mais para eventual migração voluntária à EJA; (4) corrija duplicidades; e (5) devolva o retorno em até <b>${PZ()} dias</b>.</p>
+<p><b>Esclarecimento:</b> a regularização das matrículas e a eventual migração de estudantes para a EJA orientam-se exclusivamente pelo direito do estudante a uma educação adequada à sua idade e trajetória e pela fidedignidade dos registros, nunca por critério financeiro. A migração é voluntária, individual e depende da escuta do estudante e da família, observada a idade mínima de ${CONFIG.ejaEF} anos completos no Ensino Fundamental (Res. CNE/CEB nº 3/2025, art. 16); estudantes em idade de escolarização obrigatória (4 a 17 anos) têm prioridade de atendimento. Os dados são pessoais e de uso restrito (LGPD).</p><p>Ordem de prioridade do acompanhamento:</p>${tb(['#','Escola','Ativas','Distorção','Taxa D.2','Atraso 1','Fora do corte nacional 31/03','Enturmação interna (Pré I/II, Maternal)','EJA abaixo da idade mínima','Duplicidades',CONFIG.adulto+'+','Criticidade e motivo'],P.map((s,i)=>[i+1,esc(s.nm),s.n,s.dis,pc(s.dis,s.reg),s.at1,s.fc,s.si,s.ejm,s.dp,s.ad,`<b class="${s.cr}">${esc(s.mt)}</b>`]))}
+<p>A equipe técnica está à disposição para reuniões de alinhamento. Atenciosamente,</p><p><br>______________________________<br>${esc($('#sig').value)||'Secretário(a) Municipal de Educação'}</p></section>`}
+function roteiro(){const P=pend();
+ return `<section><h2>Roteiro de reunião de alinhamento</h2><p class="mu">Duração sugerida: 20 min de abertura + 10 min por escola. Público: diretores e coordenadores.</p>
+<h3>Abertura (20 min)</h3>${ul(['Objetivo: regularizar enturmação e garantir o direito à aprendizagem, não punir escolas nem buscar ganho financeiro.','Regras: corte etário de 31/03; distorção D.2 (2+ anos); atraso de 1 ano é alerta.','Impactos: Educacenso, FUNDEB, fluxo escolar, IDEB e metas do PNE 2026–2036.'])}
+<h3>Pauta por escola (da mais crítica à menos crítica)</h3>`+P.map((s,i)=>`<h3>${i+1}. ${esc(s.nm)} – <span class="${s.cr}">${esc(s.mt)}</span></h3>${ul([`Dados: ${s.n} ativas; ${s.dis} em distorção (${pc(s.dis,s.reg)}); ${s.at1} em atraso de 1 ano; ${s.ad} com ${CONFIG.adulto}+ anos; ${s.fc} fora do corte nacional de 31/03; ${s.si} com enturmação interna a revisar (Pré I/II, Maternal); ${s.ejm} na EJA abaixo da idade mínima; ${s.dp} com duplicidade.`,'Pergunta: o que explica esses casos (reprovação, entrada tardia, abandono, erro de cadastro)?',...rec(s).slice(0,3),'Decisão: responsável e data de retorno ('+PZ()+' dias).'])}`).join('')+
+ `<h3>Encerramento (10 min)</h3>${ul(['Consolidar encaminhamentos e responsáveis por escola.','Agendar nova conferência antes do fechamento do Censo.','Lembrar o sigilo dos dados dos estudantes (LGPD).'])}</section>`}
+function painel(){const S=D.S,R=raw,a=R.filter(r=>r.at&&!r.conc),reg=a.filter(r=>r.reg).length,dis=a.filter(r=>r.c=='DIS').length;
+ return `<h2>Distorção idade-série das escolas (Censo ${AN()})</h2><p class="mu">Fonte do cálculo: <a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/dicionario_de_indicadores_educacionais_formulas_de_calculo.pdf" target="_blank" rel="noopener">INEP, Dicionário de Indicadores Educacionais – Fórmulas de Cálculo (D.2 Taxa de distorção idade-série)</a></p><div class="cards"><div class="c">Registros<b>${R.length}</b></div><div class="c">Ativas<b>${a.length}</b></div><div class="c">Distorção (ativas)<b>${dis}</b></div><div class="c">Taxa D.2 da rede*<b>${pc(dis,reg)}</b></div><div class="c">Escolas<b>${S.length}</b></div></div><p class="mu">*Distorção ÷ matrículas ativas do 1º ao 9º ano regular na planilha importada. Clique em uma escola para abrir o anexo.</p><h3>Composição das matrículas ativas</h3>`+tb(['Grupo','Ativas'],(()=>{const c={};a.forEach(r=>{const k=r.g=='EI'?(r.cr?'Educação Infantil – Creche/Maternal':'Educação Infantil – Pré-escola'):r.reg?'Ensino Fundamental regular (1º–9º)':r.g=='EJA'?'EJA':'Outras etapas (Ensino Médio, multietapa, não mapeadas)';c[k]=(c[k]||0)+1});return Object.entries(c).concat([['Total de matrículas ativas',a.length]])})())+`<h3>Indicadores por escola</h3>`+
+ tb(['INEP ESCOLA','Escola','Matrículas na lista (todas)','Matrículas ativas','Fund. regular (denominador D.2)','Distorção idade-série INEP (ano de nasc.) – ativas','Taxa D.2','Atraso de 1 ano – ativas','Fora do corte 31/03 – 1º ano – ativas','Fora do corte 31/03 – Pré-escola – ativas','Fora do corte 31/03 – Creche – ativas','EJA abaixo da idade mínima','Duplicidades (alunos)','18+ no regular','Criticidade','Motivo da criticidade'],S.map(s=>[s.ie,esc(s.nm),s.t,s.n,s.reg,s.dis,pc(s.dis,s.reg),s.at1,s.ing,s.pab+s.pac,s.cab+s.cac,s.ejm,s.dp,s.ad,`<b class="${s.cr}">${s.cr}</b>`,esc(s.mt)])).replace(/<tr>(?=<td>)/g,'<tr class="k">')}
+function geral(){const R=raw,a=R.filter(r=>r.at&&!r.conc),T=(c,at)=>R.filter(r=>r.c==c&&(!at||r.at)).length,S=D.S,A=AN();
+ const cnt=(f)=>{const m={};a.filter(f).forEach(r=>m[r.es]=(m[r.es]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(x=>esc(x[0])+' ('+x[1]+')').join('; ')||'nenhuma'};
+ const fa=(g)=>a.filter(r=>r.reg&&r.g==g),dA=g=>fa(g).filter(r=>r.c=='DIS').length,ad=a.filter(r=>r.reg&&r.a>=CONFIG.adulto),d89=a.filter(r=>r.c=='DIS'&&r.n>=8).length,dt=T('DIS',1);
+ const ys=[1,2,3,4,5,6,7,8,9].map(n=>{const x=a.filter(r=>r.n==n);return[n+'º ano',x.length,x.filter(r=>r.c=='DIS').length,x.filter(r=>r.c=='AT1').length,pc(x.filter(r=>r.c=='DIS').length,x.length)]});
+ return `<section><h2>Relatório Diagnóstico e Propositivo – Conferência Idade × Etapa (Censo Escolar ${A})</h2><p class="mu">Rede Municipal de Ensino · ${R.length} registros; ${a.length} matrículas ativas; ${S.length} escolas.</p>
+<h2>1. Panorama geral e premissas</h2><p>Regras: <b>(a)</b> corte de 31/03 para a Pré-escola (4 e 5 anos) e o 1º ano (6 anos); <b>(b)</b> distorção D.2 do INEP (2 anos ou mais de atraso, ano do Censo menos ano de nascimento); <b>(c)</b> idade ideal no Fundamental de 9 anos = número do ano + 5.</p>
+${tb(['Classificação','Todas as matrículas','Somente ativas'],K.map(c=>[LB[c],T(c),T(c,1)]).concat([['Total de registros',R.length,a.length]]))}
+<p><b>Distribuição por ano (ativas):</b></p>${tb(['Ano','Ativas','Distorção (2+)','Atraso 1 ano','Taxa D.2'],ys)}
+<ul><li>Parâmetros: Censo ${A}; corte de 31/03/${A}; Pré I = 4 anos, Pré II = 5 anos, Pré-escola sem divisão = 4 a 5 anos; 1º ano com menos de 6 anos em 31/03 é ingresso abaixo do mínimo e não entra na distorção; só matrícula Ativa conta na distorção (Transferido/Cancelada saiu da escola). Fonte: <a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/dicionario_de_indicadores_educacionais_formulas_de_calculo.pdf" target="_blank" rel="noopener">INEP, Dicionário de Indicadores Educacionais, D.2</a>.</li><li>Distorção calculada sobre a base importada; a taxa por escola usa as matrículas ativas do Fundamental regular como denominador.</li><li>Estudantes não são identificados neste relatório; as listas nominais estão nos anexos por escola (LGPD).</li></ul>
+<h2>2. Diagnóstico por etapa de ensino</h2><h3>2.1 Educação Infantil</h3><ul><li><b>${T('PAB',1)} crianças</b> abaixo da idade da etapa: ${cnt(r=>r.c=='PAB')}.</li><li><b>${T('PAC',1)} crianças</b> acima da idade da etapa: ${cnt(r=>r.c=='PAC')}.</li><li><b>${T('CAB',1)+T('CAC',1)} crianças</b> da creche fora da idade da etapa (Maternal I = 2 anos; Maternal II = 3 anos em 31/03): ${cnt(r=>r.c=='CAB'||r.c=='CAC')}.</li><li>Impactos: crianças de 4 anos no Pré II enfrentam propostas acima do ritmo; as de 5 anos no Pré I perdem desafio. Na Educação Infantil não há retenção: permanência indevida é erro de enturmação ou decisão a documentar.</li><li>Encaminhar: conferir nascimento, arquivar decisões judiciais e reenturmar na virada do ano.</li></ul>
+<h3>2.2 Anos Iniciais</h3><ul><li><b>${T('ING',1)}</b> crianças no 1º ano abaixo do corte (6 anos em 31/03).</li><li><b>${dA('AI')}</b> alunos em distorção e <b>${fa('AI').filter(r=>r.c=='AT1').length}</b> em atraso de 1 ano; <b>${fa('AI').filter(r=>r.a>=CONFIG.adulto).length}</b> com 18 anos ou mais.</li><li>Prioridade: alfabetização na idade certa, plano individual e turmas de correção de fluxo.</li></ul>
+<h3>2.3 Anos Finais</h3><ul><li><b>${dA('AF')}</b> em distorção e <b>${fa('AF').filter(r=>r.c=='AT1').length}</b> em atraso de 1 ano. O 8º e o 9º anos concentram <b>${d89}</b> das ${dt} distorções (${pc(d89,dt)}).</li></ul>
+<p><b>Escolas com maior incidência (ativas):</b></p>${tb(['Escola','Ativas','Distorção','Taxa D.2','Atraso 1'],S.slice().sort((x,y)=>y.dis-x.dis).slice(0,10).map(s=>[esc(s.nm),s.n,s.dis,pc(s.dis,s.reg),s.at1]))}
+<h3>2.4 EJA</h3><p><b>${ad.length}</b> estudantes de 18 anos ou mais em turmas regulares do Fundamental; ${a.filter(r=>r.c=='DIS'&&r.a>=15&&r.a<CONFIG.adulto).length} em distorção com 15 a 17 anos (elegíveis à EJA no Fundamental a partir de 15 anos, conforme diretrizes nacionais; confirmar norma do CME). A migração é voluntária, individual e decidida com o estudante e a família. Pela Resolução CNE/CEB nº 3/2025, o ingresso na EJA exige 15 anos completos (Ensino Fundamental) ou 18 (Ensino Médio), observada a prioridade de atendimento da escolarização obrigatória (art. 16), e a escola pode reclassificar o estudante por avaliação formal registrada, com deliberação do Conselho de Classe (art. 18).</p>
+${ad.length?tb(['Escola','Etapa','Idade'],ad.map(r=>[esc(r.es),esc(r.et),r.a])):''}
+<p>Estratégias: acolhimento e escuta, estudo de caso, avaliação diagnóstica, busca ativa dos distorcidos não ativos (${R.filter(r=>r.c=='DIS'&&!r.at&&r.sa).length}), turmas de EJA em horário compatível e articulação com o Brasil Alfabetizado.</p>
+<h2>3. Impactos legais, institucionais e financeiros</h2><ul><li><b>Censo Escolar/INEP:</b> A enturmação em desacordo com o corte etário (na Educação Infantil e no ingresso ao Ensino Fundamental) gera alertas e inconsistências na declaração do Educacenso, enquanto eventuais duplicidades inflam indevidamente a base (no levantamento atual, ${nDup(R)?`foram identificados ${nDup(R)} aluno(s) com duplicidade real ou possível duplo cadastro`:'não foram identificados alunos duplicados'}). Além disso, o monitoramento contínuo do 1º ao 9º ano do Ensino Fundamental é indispensável para a apuração precisa da Taxa de Distorção Idade-Série (Indicador D.2).</li><li><b>FUNDEB:</b> Os repasses municipais dependem das matrículas regulares informadas no Censo por etapa e modalidade, ponderadas pelos fatores anuais vigentes (tendo a Educação Infantil, o Ensino Fundamental e a EJA ponderações específicas). A enturmação e a eventual reclassificação para a EJA (observada a idade mínima de ${CONFIG.ejaEF} anos completos) devem obedecer estritamente à legislação educacional, ao direito do estudante e à fidedignidade dos dados, e não a critérios financeiros (confirmar fatores na portaria interministerial vigente).</li><li><b>SAEB/IDEB:</b> A distorção idade-série pressiona negativamente os dois componentes do IDEB municipal, pois eleva o risco de reprovação e abandono (reduzindo o indicador de fluxo) e acentua as defasagens de proficiência, com impacto direto nas avaliações externas do 5º e 9º anos do Ensino Fundamental.</li><li><b>PNE 2026–2036 (Lei nº 15.388/2026):</b> O novo Plano Nacional de Educação, em vigor desde 15/04/2026, tem como foco a conclusão do Ensino Fundamental na idade regular (metas 4.b e 4.c: todos os estudantes concluem o 5º ano na idade regular e, no mínimo, 95% concluem o 9º ano), a oferta de EJA para toda a demanda, com chamada pública e busca ativa (meta 11.e), e o monitoramento bienal pelo Inep. Estados e municípios devem aprovar ou adequar seus planos em até 12 e 15 meses da publicação, respectivamente; no caso dos municípios, até julho de 2027. A distorção idade-série apurada aqui é insumo para o diagnóstico e as metas do plano municipal (conferir a numeração das metas no Anexo I da lei).</li><li><b>Programas do MEC:</b> O diagnóstico subsidia a adesão, o planejamento e a execução de políticas federais voltadas à alfabetização, correção de fluxo e permanência na rede municipal, como o Compromisso Nacional Criança Alfabetizada, a Recomposição das Aprendizagens, a Busca Ativa Escolar, o Programa Brasil Alfabetizado e a Escola em Tempo Integral (observar os critérios e regras vigentes de cada programa).</li></ul>
+<h2>4. Plano de Ação e Encaminhamentos Estratégicos</h2>
+<p>Com base no diagnóstico de adequação etária e distorção idade-série da rede municipal, recomenda-se a execução articulada de medidas administrativas, cadastrais e pedagógicas, divididas conforme o perfil dos estudantes identificados:</p>
+${(()=>{const s4=a.filter(r=>r.c=='ING'||r.c=='PAB'||r.c=='CAB'),d2=a.filter(r=>r.c=='DIS'&&r.df==CONFIG.distAnos),sv=a.filter(r=>r.reg&&((r.c=='DIS'&&r.df>=CONFIG.atrasoSevero)||r.a>=CONFIG.ejaEF)),n3=a.filter(r=>r.c=='DIS'&&r.df>=CONFIG.atrasoSevero).length,n15=a.filter(r=>r.reg&&r.a>=CONFIG.ejaEF).length,ct=(f)=>a.filter(f).length;
+return `<h3>4.1. Alunos fora do corte etário (Abaixo da idade prevista na Educação Infantil e 1º Ano EF)</h3>
+<p class="mu">Casos no levantamento atual (matrículas ativas): ${s4.length} (1º ano: ${ct(r=>r.c=='ING')}; Pré-escola: ${ct(r=>r.c=='PAB')}; creche/Maternal: ${ct(r=>r.c=='CAB')}).</p>
+<ul><li><b>Auditoria documental:</b> Conferir imediatamente a certidão de nascimento e o histórico escolar dos estudantes sinalizados abaixo da idade mínima para a data de corte de 31 de março.</li><li><b>Regularização de enturmação:</b> Proceder ao remanejamento para a etapa/turma compatível com a idade cronológica, respeitando as normativas do Conselho Nacional de Educação (CNE) e do Conselho Municipal de Educação, prevenindo inconsistências no fechamento do Censo Escolar.</li></ul>
+<h3>4.2. Alunos em distorção idade-série de 2 anos (Anos Iniciais e Finais)</h3>
+<p class="mu">Casos no levantamento atual (matrículas ativas, distorção de exatamente ${CONFIG.distAnos} anos pelo ano de nascimento): ${d2.length} (Anos Iniciais: ${d2.filter(r=>r.g=='AI').length}; Anos Finais: ${d2.filter(r=>r.g=='AF').length}).</p>
+<ul><li><b>Recomposição das aprendizagens:</b> Priorizar a inclusão desses estudantes em ações de reforço escolar, tutoria, agrupamentos produtivos e ampliação da jornada (Escola em Tempo Integral), focando na consolidação da alfabetização e das habilidades básicas de Língua Portuguesa e Matemática.</li><li><b>Acompanhamento preventivo de frequência:</b> Atuar junto às equipes gestoras e à rede de proteção (Busca Ativa Escolar) para monitorar faltas e evitar que o atraso escolar evolua para o abandono ou evasão.</li></ul>
+<h3>4.3. Alunos com distorção severa (3 anos ou mais de atraso e estudantes com 15 anos completos ou mais)</h3>
+<p class="mu">Casos no levantamento atual (matrículas ativas no Fundamental regular): ${sv.length} no total (${n3} com ${CONFIG.atrasoSevero} anos ou mais de atraso; ${n15} com ${CONFIG.ejaEF} anos completos ou mais em 31/03; alguns se enquadram nos dois critérios).</p>
+<ul><li><b>Projetos de correção de fluxo / aceleração:</b> Avaliar a viabilidade pedagógica e normativa de implantar turmas ou estratégias específicas de aceleração da aprendizagem, conforme previsão da LDB (Art. 24, inciso V, alínea "b") e do regimento escolar da rede.</li><li><b>Migração assistida para a EJA:</b> Para estudantes com 15 anos completos ou mais no Ensino Fundamental que não se adaptem ao ensino regular diurno, realizar escuta junto à família e ao aluno para avaliar a transferência voluntária e assistida para a Educação de Jovens e Adultos (EJA), assegurando o direito à continuidade dos estudos.</li></ul>`})()}
+<h3>4.4. Governança de dados e monitoramento contínuo</h3>
+<ul><li><b>Saneamento cadastral antes do Censo:</b> Estabelecer rotina semestral de conferência entre o sistema de gestão escolar municipal e a base do Educacenso, garantindo a inexistência de duplicidades e a exatidão das datas de nascimento.</li><li><b>Monitoramento por escola:</b> Acompanhar trimestralmente a evolução da Taxa de Distorção Idade-Série (D.2) por unidade escolar, direcionando apoio técnico e pedagógico prioritário às escolas com maiores índices de defasagem.</li></ul>
+${fontes(['d2','censo','r2','ldb','fundeb','eja','ideb','pne'])}<p class="mu">Normas citadas devem ser confirmadas nos atos vigentes. Este relatório não substitui parecer jurídico ou do CME.</p></section>`}
+const qf=()=>($('#bq').value||'').toLowerCase().trim();
+const NV=['','Crítico','Alto','Atenção','Verificar (não ativo)'],GR=[['EI','Educação Infantil','--a'],['AI','Anos Iniciais','--ac'],['AF','Anos Finais','--r'],['EJM','EJA abaixo da idade mínima legal – verificar','--r'],['EJA','18+ no Fundamental regular – candidatos à migração voluntária para a EJA','--g'],['OU','Outras etapas (Ensino Médio, multietapa, não mapeadas) – somente duplicidades','--mu']];
+const nv=r=>!r.at?4:r.c=='DIS'?(r.df>=CONFIG.atrasoGrave||r.a>=CONFIG.adulto?1:2):3,grp=r=>r.c=='EJM'?'EJM':r.reg&&r.at&&r.a>=CONFIG.adulto?'EJA':r.g;
+const H2=['Nível de atenção','Escola (INEP)','Aluno','Turma','Etapa','Nasc.','Idade em 31/03 (corte etário)','Idade INEP (ano Censo − ano nasc.; usada na distorção)','Idade ideal da etapa','Diferença p/ idade ideal (EF: ano de nasc.; EI: idade em 31/03)','Classificação (regra)','Conta na distorção? (só ativo)','Observação'];
+const lr=r=>[`<b class="n${r.nv}">${NV[r.nv]}</b>`,esc(r.es)+' ('+r.ie+')',esc(r.nm),esc(r.tu),esc(r.et),r.nb,r.a,r.i,r.id==null?'–':r.id,r.df==null?'':r.df,cl2(r),r.c=='DIS'&&r.at?'<b class="n1">Sim</b>':'Não',obs(r)];
+function alunos(){const q=qf(),sl=$('#sel').value,X=D.S.flatMap(s=>s.rows).filter(r=>(sl=='all'||r.ie==sl)&&(!q||(r.ie+' – '+r.es).toLowerCase().includes(q)));X.forEach(r=>{r.nv=nv(r);r.gp=grp(r)});
+ X.sort((a,b)=>a.nv-b.nv||a.es.localeCompare(b.es)||a.nm.localeCompare(b.nm));
+ const cnt=(g,n)=>X.filter(r=>r.gp==g&&(!n||r.nv==n)).length,sim=l=>l.filter(r=>r.c=='DIS'&&r.at).length;
+ let h=`<section class="pg"><h2>Relatório de alunos que precisam de atenção – Censo ${AN()}</h2><p class="mu">Somente alunos sinalizados na conferência idade × etapa, agrupados por nível de ensino e ordenados por nível de atenção. Use a busca para filtrar por escola.</p><h3>Níveis de atenção</h3>`+ul(['<b class="n1">1 – Crítico:</b> matrícula ativa em distorção com 4 anos ou mais de atraso ou 18 anos ou mais. Ação prioritária: estudo de caso, escuta do estudante e da família e orientação sobre a EJA, sempre com adesão voluntária.','<b class="n2">2 – Alto:</b> matrícula ativa em distorção (2 a 3 anos de atraso). Ação: plano individual de aprendizagem e aceleração.','<b class="n3">3 – Atenção:</b> matrícula ativa em atraso de 1 ano, ingresso abaixo do corte, Pré-escola fora da idade ou duplicidade. Ação: monitorar, conferir nascimento e reenturmar.','<b class="n4">4 – Verificar:</b> matrícula não ativa (transferido/cancelado) sinalizada. Ação: busca ativa e confirmação de onde o aluno está.'])+`<h3>Quantitativo por nível de ensino</h3>`+tb(['Nível de ensino','Crítico','Alto','Atenção','Verificar (não ativo)','Total','Contam na distorção (Sim)'],GR.map(g=>[g[1].split(' – ')[0],cnt(g[0],1),cnt(g[0],2),cnt(g[0],3),cnt(g[0],4),cnt(g[0]),sim(X.filter(r=>r.gp==g[0]))]))+`<h3>Alunos que precisam de mais atenção (Nível 1 – Crítico)</h3>`+(X.some(r=>r.nv==1)?tb(H2,X.filter(r=>r.nv==1).map(lr)):'<p>Nenhum aluno em nível crítico.</p>')+'</section>';
+ GR.forEach(g=>{const l=X.filter(r=>r.gp==g[0]).sort((a,b)=>(g[0]=='EI'?(b.c=='PAB'||b.c=='PAC')-(a.c=='PAB'||a.c=='PAC'):0)||a.nv-b.nv||a.es.localeCompare(b.es)||a.nm.localeCompare(b.nm));h+=`<section class="pg lv" style="border-color:var(${g[2]})"><h2>${g[1]} – ${l.length} aluno(s)</h2>`+(l.length?`<p class="mu">${sim(l)} contam na distorção (<b class="n1">Sim</b>); ${l.length-sim(l)} não contam (Não).</p>`+tb(H2,l.map(lr)):'<p>Nenhum aluno sinalizado.</p>')+'</section>'});
+ return h+'<p class="mu">Documento com dados pessoais de estudantes (LGPD): uso restrito às coordenações.</p>'}
+const tc=n=>esc(String(n).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())),yo=a=>a==1?'1 ano':a+' anos';
+const pn=r=>`${tc(r.nm)} (${r.a} anos, ${r.n?r.n+'º ano':r.et}${r.df>0?', '+yo(r.df)+' de atraso':''})`,pe=r=>`${tc(r.nm)} (nascido(a) em ${r.nb}, ${r.a} anos, ${r.et})`,nm1=a=>a.map(r=>tc(r.nm)).join(', ');
+function pind(s,i){const R=s.rows,A=R.filter(r=>r.at),f=c=>A.filter(r=>r.c==c),dis=f('DIS'),at1=f('AT1'),ing=f('ING'),pab=f('PAB'),pac=f('PAC'),cab=f('CAB'),cac=f('CAC'),nat=R.filter(r=>!r.at&&r.c=='DIS'&&r.sa),dp=R.filter(r=>r.dp),ad=A.filter(r=>r.reg&&r.a>=CONFIG.adulto),ex=dis.filter(r=>r.df>=CONFIG.atrasoGrave&&r.a<CONFIG.adulto),L=a=>a.map(pn).join('; '),af=dis.filter(r=>r.g=='AF'),ai=dis.filter(r=>r.g=='AI'),a1=at1.filter(r=>r.g=='AI');
+ const por=a=>[6,7,8,9].map(n=>{const x=a.filter(r=>r.n==n);if(!x.length)return'';const m=Math.min(...x.map(r=>r.a)),M=Math.max(...x.map(r=>r.a));return x.length+' no '+n+'º ano ('+(m==M?m:m+' a '+M)+' anos)'}).filter(Boolean).join(', ');
+ const rs=[s.t+' registros na base',s.n+' matrículas ativas',dis.length+' em distorção (2+ anos)'+(s.reg?' – taxa D.2 de '+pc(s.dis,s.reg):'')].concat(ing.length?[ing.length+' ingresso(s) abaixo do corte no 1º ano']:[],pab.length+pac.length?[(pab.length+pac.length)+' fora da idade na Pré-escola']:[],cab.length+cac.length?[(cab.length+cac.length)+' fora da faixa na creche']:[],ad.length?[ad.length+' com 18 anos ou mais no ensino regular']:[]).join(' | ');
+ const d=[],e=[];
+ if(af.length)d.push(`<b>Anos Finais:</b> ${af.length} ativos em distorção – ${por(af)}.`);
+ if(ex.length)d.push(`<b>Casos de maior atraso (4 anos ou mais):</b> ${L(ex)}.`);
+ if(ai.length)d.push(`<b>Anos Iniciais em distorção:</b> ${L(ai)}.`);
+ if(ad.length)d.push(`<b>Estudantes de 18 anos ou mais em turma regular (candidatos à EJA):</b> ${L(ad)}.`);
+
+ if(ing.length)d.push(`<b>Ingresso abaixo do corte de 31/03 no 1º ano:</b> ${ing.map(pe).join('; ')}.`);
+ if(nat.length)d.push(`<b>Não ativos:</b> ${nat.length} matrícula(s) transferida(s)/cancelada(s) constam na lista; conferir baixa e localização do aluno.`);
+ if(dp.length)d.push(`<b>Duplicidades:</b> ${nDup(dp)} aluno(s) com duplicidade real ou possível duplo cadastro (${dp.length} registros).`);
+ const d9=dis.filter(r=>r.n==9).length,lw=dis.filter(r=>r.n>=6&&r.n<=8&&r.a<CONFIG.adulto);
+ if(d9)e.push(`<b>SAEB / 9º ano:</b> plano intensivo de recomposição (Português e Matemática) para os ${d9} concluintes em distorção, mitigando o impacto no SAEB/IDEB.`);
+ if(lw.length)e.push(`<b>Correção de fluxo:</b> avaliar aceleração ou reclassificação e plano individual para os ${lw.length} alunos em distorção do 6º ao 8º ano, com acompanhamento de frequência (risco de evasão).`);
+ if(ad.length)e.push(`<b>EJA:</b> escuta acolhedora e migração assistida (voluntária) para ${ad.map(r=>tc(r.nm)+' ('+r.a+' anos)').join('; ')}${ad.some(r=>r.n<=5)?'; o segmento da EJA segue a etapa já cursada (1º segmento para quem está nos Anos Iniciais, 2º segmento para os Anos Finais)':''}.`);
+ if(ai.length)e.push(`<b>Anos Iniciais:</b> plano individual e correção de fluxo para ${nm1(ai)}.`);
+
+
+ if(ing.length)e.push(`<b>1º ano:</b> conferir a certidão de nascimento de ${nm1(ing)} e arquivar decisão judicial, se houver; sem amparo, reenturmar conforme o corte de 31/03.`);
+ if(nat.length)e.push(`<b>Censo Escolar:</b> confirmar a baixa definitiva dos ${nat.length} alunos transferidos/cancelados listados.`);
+ if(dp.length)e.push(`<b>Duplicidades:</b> corrigir ${nDup(dp)} aluno(s) (${dp.length} registros) no Educacenso.`);
+ const eD=[pab.length?`${pab.length} criança(s) abaixo da idade da etapa (corte 31/03): ${pab.map(pe).join('; ')}.`:'',pac.length?`${pac.length} criança(s) acima da idade da etapa: ${pac.map(pe).join('; ')}.`:'',cab.length?`${cab.length} criança(s) da creche abaixo da faixa da etapa (corte 31/03): ${cab.map(pe).join('; ')}.`:'',cac.length?`${cac.length} criança(s) da creche acima da faixa da etapa: ${cac.map(pe).join('; ')}.`:''].filter(Boolean).join(' '),eE=[pab.length?`avaliar, à luz do histórico escolar e da norma da rede, o remanejamento de ${nm1(pab)} para o Pré I (ou turma multietapa de Pré-escola), respeitando o corte de 31/03`:'',pac.length?`enturmar ${nm1(pac)} no Pré II`:''].filter(Boolean).join('; ');
+ return `<section class="pg"><h3>${i+1}. ${esc(s.nm)} (INEP: ${s.ie}) – <span class="${s.cr}">${esc(s.mt)}</span></h3><p><b>Resumo numérico:</b> ${rs}</p><p><b>Diagnóstico detalhado:</b></p>${ul(d.length?d:['Sem pendências nos critérios analisados.'])}${eD?`<div class="ei"><b>Educação Infantil:</b> ${eD}</div>`:''}<p><b>Encaminhamento pedagógico e de gestão:</b></p>${ul(e.length?e:['Manter a conferência antes do fechamento do Censo.'])}${eE?`<div class="ei"><b>Educação Infantil – encaminhamento:</b> ${eE}.</div>`:''}<p class="mu">Retorno à Coordenação em ${PZ()} dias. Documento com dados pessoais de estudantes (LGPD): uso restrito.</p></section>`}
+function pdesc(){const sl=$('#sel').value,q=qf(),fm=(ie,nm)=>(sl=='all'||ie==sl)&&(!q||(ie+' – '+nm).toLowerCase().includes(q)),A=raw.filter(r=>r.at&&!r.conc&&fm(r.ie,r.es)),dis=A.filter(r=>r.c=='DIS'),ad=A.filter(r=>r.reg&&r.a>=CONFIG.adulto).sort((x,y)=>y.a-x.a),S=D.S.filter(s=>s.dis>0&&fm(s.ie,s.nm)).sort((a,b)=>b.dis-a.dis||a.nm.localeCompare(b.nm)),reg=A.filter(r=>r.reg).length;
+ const enc=r=>r.n<=5?'Escuta acolhedora e, se for o interesse do estudante, orientação sobre migração voluntária para a EJA (1º Segmento)':r.n==9?'Oferta de conclusão via EJA ou plano de terminalidade':'Busca ativa e orientação sobre migração voluntária para a EJA (2º Segmento)';
+ const gv=dis.filter(r=>r.df>=CONFIG.atrasoGrave&&r.n>=5&&r.n<=7&&r.a>=15&&r.a<CONFIG.adulto),anos=[...new Set(gv.map(r=>r.n))].sort((a,b)=>a-b),gs=n=>{const m={};gv.filter(r=>r.n==n).forEach(r=>(m[r.es+'|'+r.ie]=m[r.es+'|'+r.ie]||[]).push(r));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{const p=k.split('|');return `<li>${esc(p[0])} (${p[1]}): ${v.length} aluno(s) – ${v.map(r=>tc(r.nm)+' ('+r.a+' anos, '+yo(r.df)+' de atraso)').join('; ')}.</li>`}).join('')};
+ const ai=dis.filter(r=>r.g=='AI'),af=dis.filter(r=>r.g=='AF'),rg=(a,k)=>a.length?Math.min(...a.map(r=>r[k]))+' a '+Math.max(...a.map(r=>r[k])):'–',d9=dis.filter(r=>r.n==9).length,m57=dis.filter(r=>r.n>=5&&r.n<=7&&r.a>=15&&r.a<CONFIG.adulto).length;
+ return `<section><h2>Parecer Técnico: Distorção Idade-Série (2+ Anos) e Adequação de Modalidade — Censo ${AN()}${sl!='all'||q?' – escola(s) filtrada(s)':''}</h2><p><b>Critério técnico adotado:</b> conforme a metodologia oficial do Dicionário de Indicadores Educacionais do INEP (Indicador D.2 – Taxa de Distorção Idade-Série) e nos dados abertos do Censo Escolar (INEP), a taxa de distorção idade-série contabiliza exclusivamente os estudantes com 2 anos ou mais de atraso em relação à idade ideal da etapa (ano do Censo − ano de nascimento). Estudantes com diferença de 1 ano estão dentro da variação regular de calendário e foram excluídos deste parecer. Também foram desconsideradas as matrículas com situação diferente de Ativo (transferidas e canceladas).</p>
+<h3>1. Síntese geral dos casos críticos na rede (matrículas ativas)</h3><p>Dos <b>${dis.length}</b> estudantes ativos em distorção idade-série identificados no levantamento (taxa D.2 de ${pc(dis.length,reg)} no Fundamental regular, em ${S.length} escolas):</p>`+ul([`<b>Anos Iniciais (1º ao 5º ano):</b> ${ai.length} matrículas ativas em distorção${ai.length?' (idades de '+rg(ai,'a')+' anos)':''}.`,`<b>Anos Finais (6º ao 9º ano):</b> ${af.length} matrículas ativas com ${rg(af,'df')} anos de atraso (idades entre ${rg(af,'a')} anos).`,`<b>Público adulto (18 anos ou mais) no ensino regular:</b> ${ad.length} estudantes ativos em turmas regulares do 1º ao 9º ano${ad.length?' (idades de '+rg(ad,'a')+' anos)':''}, exigindo análise individual da trajetória e orientação sobre a EJA (adesão voluntária).`])+`
+<h3>2. Alerta prioritário: estudantes com idade muito avançada (18 anos ou mais)</h3><p>A permanência de jovens adultos, adultos e idosos em turmas regulares do Ensino Fundamental costuma gerar inadequação pedagógica (currículo infantojuvenil aplicado a adultos) e exige conferência no Educacenso e no FUNDEB, pois as ponderações do ensino regular e da EJA são distintas (Lei nº 14.113/2020) e a classificação deve refletir a oferta efetivamente realizada, nunca motivação financeira. A LDB não fixa idade máxima para o ensino regular: a orientação para a EJA é uma opção do estudante, que deve ser acolhido e informado. A EJA do Ensino Fundamental atende estudantes a partir dos 15 anos completos (LDB, art. 38; Resolução CNE/CEB nº 3/2025, art. 16, idade mínima de 15 anos completos para o ingresso na EJA do Ensino Fundamental; o art. 19 revogou a Resolução nº 1/2021), o que torna a migração juridicamente possível.</p>`+(ad.length?tb(['Escola','INEP Escola','Estudante','Idade','Etapa atual','Atraso','Encaminhamento recomendado (adesão voluntária)'],ad.map(r=>[esc(r.es),r.ie,tc(r.nm),r.a+' anos',r.n+'º ano',yo(r.df),enc(r)])):'<p>Nenhum estudante de 18 anos ou mais em turma regular.</p>')+`<p class="mu">Nota: ${ad.length} matrículas ativas de 18 anos ou mais no ensino regular.</p>
+<h3>3. Casos graves de distorção (${CONFIG.atrasoGrave} anos ou mais de atraso) no 5º ao 7º ano, com 15 a 17 anos</h3><p>Adolescentes retidos há vários anos, com grande diferença etária em relação à turma, têm a permanência escolar comprometida e exigem Reclassificação ou Aceleração de Estudos (LDB – Lei nº 9.394/1996, arts. 23, § 1º, e 24, incisos II, "c", e V, "b" e "c").</p>`+(anos.length?anos.map(n=>`<p><b>No ${n}º ano (${n<=5?'Anos Iniciais':'Anos Finais'}):</b></p><ul>${gs(n)}</ul>`).join(''):'<p>Nenhum caso.</p>')+`
+<h3>4. Distribuição da distorção (2+ anos) por escola para ação das coordenações</h3><p>(Considerando exclusivamente as ${dis.length} matrículas ativas em distorção oficial INEP.)</p><ol>`+S.map(s=>`<li><b>${esc(s.nm)}</b> (${s.ie}): ${s.dis} aluno(s), taxa D.2 de ${pc(s.dis,s.reg)} (${s.by.map((y,n)=>y.d?y.d+' no '+n+'º ano':'').filter(Boolean).join(', ')}${s.ad?'; incluindo '+s.ad+' com 18 anos ou mais':''})</li>`).join('')+`</ol>
+<h3>5. Diretrizes de ação imediata</h3>`+ul([`<b>Coordenação de EJA:</b> busca ativa e orientação sobre migração voluntária dos ${ad.length} estudantes de 18 anos ou mais para a EJA, garantindo adequação pedagógica (Resolução CNE/CEB nº 3/2025) e conformidade censitária no FUNDEB (Lei nº 14.113/2020).`,`<b>Coordenação dos Anos Iniciais e Finais (reclassificação):</b> avaliação diagnóstica de reclassificação/aceleração (LDB, arts. 23 e 24) para os ${m57} adolescentes em distorção do 5º ao 7º ano, corrigindo o fluxo escolar e prevenindo a evasão.`,`<b>Preparação SAEB (9º ano):</b> grupos de recomposição das aprendizagens em Língua Portuguesa e Matemática para os ${d9} estudantes em distorção do 9º ano, para proteger o IDEB e as condicionalidades de redução de desigualdades do VAAR/FUNDEB (Lei nº 14.113/2020, art. 14).`,raw.some(r=>r.at&&r.reg&&r.a<15)?`<b>Varredura complementar (8 a 14 anos):</b> a base importada contém alunos de 8 a 14 anos, portanto a distorção dos Anos Iniciais já está mapeada acima.`:`<b>Varredura complementar (8 a 14 anos):</b> solicitar ao setor de Censo Escolar a extração dos alunos de 8 a 14 anos com 2+ anos de atraso, que não constam na base importada, para mapear toda a distorção da rede.`])+'<p class="mu">Documento com dados pessoais de estudantes (LGPD): uso restrito às coordenações.</p>'+fontes(['d2','censo','ldb','fundeb','eja','pne'])+'</section>'}
+function pei(){const sl=$('#sel').value,q=qf(),fm=(ie,nm)=>(sl=='all'||ie==sl)&&(!q||(ie+' – '+nm).toLowerCase().includes(q)),E=raw.filter(r=>r.at&&r.g=='EI'&&!r.cr&&fm(r.ie,r.es)),ab=E.filter(r=>r.c=='PAB'),ac=E.filter(r=>r.c=='PAC'),ig=raw.filter(r=>r.at&&r.c=='ING'&&fm(r.ie,r.es)),cc=raw.filter(r=>r.at&&(r.c=='CAB'||r.c=='CAC')&&fm(r.ie,r.es)),so=a=>a.slice().sort((x,y)=>x.es.localeCompare(y.es)||x.nm.localeCompare(y.nm)),F=so(ab).concat(so(ac),so(ig)),ok=E.length-ab.length-ac.length;
+ const et=r=>r.a<4?'Creche (menos de 4 anos em 31/03)':r.a==4?'Pré I':r.a==5?'Pré II':'1º ano',sit=r=>r.c=='PAB'?'Abaixo da idade da etapa':r.c=='PAC'?'Acima da idade da etapa':'Ingresso no 1º ano abaixo do mínimo';
+ const M={},gm=r=>M[r.ie]=M[r.ie]||{nm:r.es,ie:r.ie,n:0,ab:0,ac:0,ig:0};E.forEach(r=>{const m=gm(r);m.n++;if(r.c=='PAB')m.ab++;if(r.c=='PAC')m.ac++});ig.forEach(r=>gm(r).ig++);
+ const R=Object.values(M).filter(m=>m.ab+m.ac+m.ig).sort((a,b)=>(b.ab+b.ac+b.ig)-(a.ab+a.ac+a.ig)||a.nm.localeCompare(b.nm));
+ return `<section><h2>Parecer Técnico: Adequação Idade-Etapa na Educação Infantil — Censo ${AN()}${sl!='all'||q?' – escola(s) filtrada(s)':''}</h2><p><b>Critério técnico adotado:</b> a Pré-escola atende crianças de 4 e 5 anos completos até 31/03 (Pré I = 4 anos; Pré II = 5 anos; turma "Pré-escola" sem divisão = 4 a 5 anos), e o 1º ano exige 6 anos completos na mesma data, conforme a Resolução CNE/CEB nº 2/2018 (art. 2º; art. 3º, §§ 2º e 3º, para a pré-escola; art. 4º, § 1º, para o 1º ano), que fixa a data de corte para a matrícula inicial e prevê que a criança que completa 4 anos após 31/03 seja matriculada na creche; o corte foi considerado constitucional pelo STF (ADC 17 e ADPF 292). A idade em 31/03 é calculada pela data de nascimento. Foram consideradas apenas matrículas ativas; transferidas e canceladas foram desconsideradas. Na Educação Infantil não há distorção idade-série (indicador D.2): a análise é de adequação idade-etapa.</p>
+<h3>1. Síntese geral na rede (matrículas ativas)</h3>`+ul([`<b>Educação Infantil (Pré-escola):</b> ${E.length} matrículas ativas; ${ok} compatíveis com a etapa; <b>${ab.length+ac.length}</b> fora da idade (${ab.length} abaixo e ${ac.length} acima) em ${new Set(ab.concat(ac).map(r=>r.ie)).size} escola(s).`,`<b>Fronteira com o 1º ano:</b> ${ig.length} criança(s) com menos de ${CONFIG.idadeIng} anos em 31/03 matriculada(s) no 1º ano (ingresso abaixo do mínimo).`,`<b>Creche/Maternal (fora dos totais da Pré-escola):</b> ${cc.length} criança(s) fora da faixa da etapa (${cc.filter(r=>r.c=='CAB').length} abaixo, ${cc.filter(r=>r.c=='CAC').length} acima); detalhe nos anexos por escola. A divisão Maternal I (2 anos) e Maternal II (3 anos) é referência usual da rede: a Res. CNE/CEB nº 2/2018 não fixa corte para a creche, apenas determina que quem completa 4 anos após 31/03 permaneça na creche.`,`<b>Total a regularizar ou documentar (Pré-escola e 1º ano):</b> ${F.length} criança(s).`])+`
+<h3>2. Crianças para regularização</h3>`+(F.length?tb(['Escola','INEP Escola','Criança','Nasc.','Idade em 31/03','Etapa atual','Etapa adequada','Situação','Encaminhamento'],F.map(r=>[esc(r.es),r.ie,tc(r.nm),r.nb,r.a+' anos',esc(r.et),et(r),sit(r),'Conferir nascimento e decisão judicial; adequar a enturmação para '+et(r)])):'<p>Nenhuma criança fora da idade da etapa.</p>')+`
+<h3>3. Impactos pedagógicos e de organização das turmas</h3>`+ul(['<b>Criança de 4 anos no Pré II:</b> convive com colegas até 12 meses mais velhos em um ano de grande salto de linguagem, coordenação motora e autonomia; as propostas podem ficar acima do ritmo, com risco de frustração e de leitura equivocada de "imaturidade". Chegaria ao 1º ano com 5 anos, abaixo do corte.','<b>Criança de 5 anos no Pré I:</b> passa mais um ano com propostas planejadas para 4 anos, com perda de desafio. Na Educação Infantil não há retenção (LDB, art. 31): a permanência no Pré I é erro de enturmação ou decisão a documentar.','<b>Organização das turmas:</b> o desvio altera a relação professor/criança e o planejamento por faixa etária, e pode ocupar vaga de criança na idade correta.','<b>Censo Escolar:</b> o Educacenso trata a Pré-escola como etapa única (4 e 5 anos); por isso a divergência Pré I/Pré II tende a ser de enturmação e regimento local (conferir no Manual do Educacenso).'])+`
+<h3>4. Distribuição por escola para ação das coordenações</h3><ol>`+R.map(m=>`<li><b>${esc(m.nm)}</b> (${m.ie}): ${m.ab+m.ac+m.ig} criança(s) fora da idade (${[m.ab?m.ab+' abaixo da idade da etapa':'',m.ac?m.ac+' acima da idade da etapa':'',m.ig?m.ig+' no 1º ano abaixo do corte':''].filter(Boolean).join(', ')}); ${m.n} matrícula(s) ativa(s) na Educação Infantil.</li>`).join('')+`</ol>
+<h3>5. Diretrizes de ação imediata</h3>`+ul(['<b>Conferência cadastral:</b> confirmar a data de nascimento na certidão civil e no sistema do Educacenso, visto que erros de digitação são causas frequentes de falso alerta de corte etário.','<b>Decisões judiciais:</b> arquivar no prontuário escolar do estudante a cópia da decisão judicial que ampare eventual matrícula fora do corte etário e registrar formalmente a justificativa no sistema.','<b>Reenturmação e organização escolar:</b> na ausência de amparo judicial e após esgotado o prazo legal de revisão, adequar a enturmação preferencialmente na transição para o próximo ano letivo — mediante diálogo e acolhimento à família — ou organizar atendimento em turma multietapa de Educação Infantil (Pré-escola), evitando prejuízos ao vínculo da criança.','<b>Coordenação da Educação Infantil:</b> orientar continuamente as equipes gestoras e docentes sobre o cumprimento do corte etário (31 de março) e o planejamento pedagógico adequado à faixa etária, assegurando a progressão sem retenção (LDB, art. 31).','<b>FUNDEB e regularidade cadastral:</b> conferir a etapa e o tempo de permanência (parcial ou integral) informados no Educacenso, garantindo a fidedignidade das matrículas que baseiam os repasses financeiros, conforme a Lei nº 14.113/2020.'])+'<p class="mu">Normas citadas a conferir na versão vigente. Documento com dados pessoais de crianças (LGPD): uso restrito às coordenações.</p>'+fontes(['censo','r2','stf','ldb','dcnei','fundeb'])+'</section>'}
+function risco(){const sl=$('#sel').value,q=qf(),fm=(ie,nm)=>(sl=='all'||ie==sl)&&(!q||(ie+' – '+nm).toLowerCase().includes(q)),A=raw.filter(r=>r.at&&!r.conc&&fm(r.ie,r.es)),reg=A.filter(r=>r.reg),dis=reg.filter(r=>r.c=='DIS'),ad=reg.filter(r=>r.a>=CONFIG.adulto),ig=A.filter(r=>r.c=='ING'),cr=A.filter(r=>r.c=='CAB'||r.c=='CAC'),mn=A.filter(r=>r.g=='EI'&&!r.cr&&r.a<4),p2=A.filter(r=>r.c=='PAB'&&r.a==4),p1=A.filter(r=>r.g=='EI'&&r.c=='PAC'),n=(a,k)=>a.filter(r=>r.n==k).length,s5=n(dis,5),s9=n(dis,9),t5=n(reg,5),t9=n(reg,9),ev=dis.filter(r=>r.n>=5&&r.n<=7&&r.a>=15&&r.a<CONFIG.adulto),pm=dis.filter(r=>r.a>=15&&r.a<=19),sd=dis.reduce((t,r)=>t+r.df,0),dp=nDup(raw.filter(r=>fm(r.ie,r.es))),ne=new Set(dis.map(r=>r.ie)).size,md=dis.length?(sd/dis.length).toFixed(1).replace('.',','):'0',fc=A.filter(fcn).length,si=A.filter(r=>/^(PAB|PAC|CAB|CAC)$/.test(r.c)&&!fcn(r)).length,p6=A.filter(r=>r.c=='PAC'&&r.a>CONFIG.preII).length,c4=A.filter(r=>r.c=='CAC'&&r.a>=CONFIG.preI).length;
+ const age=ad.length?Math.min(...ad.map(r=>r.a))+' a '+Math.max(...ad.map(r=>r.a)):'–';RK={cr:cr.length,ad:ad.length,dis:dis.length,reg:reg.length,s5,s9,ev:ev.length,ig:ig.length,mn:mn.length,p2:p2.length,p1:p1.length,pm:pm.length,fc,si};
+ return `<section><h2>Relatório de Riscos e Impactos Municipais — Censo ${AN()}${sl!='all'||q?' – escola(s) filtrada(s)':''}</h2><p>Base: ${A.length} matrículas ativas (${reg.length} no Fundamental regular). Foram descartadas matrículas transferidas e canceladas e ignorados atrasos de 1 ano; a distorção segue o Indicador D.2 do INEP (2 anos ou mais). Quantidades extraídas da planilha importada.</p>
+<h3>1. Impactos financeiros, orçamentários e de auditoria</h3>`+ul([`<b>Conferência no FUNDEB e no Educacenso (Lei nº 14.113/2020):</b> <b>${ad.length}</b> estudante(s) de 18 anos ou mais (idades de ${age} anos) declarado(s) no Ensino Fundamental regular. A LDB não fixa idade máxima para o ensino regular, mas as ponderações do regular e da EJA são diferentes e idades atípicas costumam gerar alertas de consistência; por isso é preciso confirmar se matrícula e turma estão corretas e documentar cada caso. A eventual migração para a EJA é escolha do estudante (Res. CNE/CEB nº 3/2025) e não deve ser decidida por efeito financeiro. Os valores dependem dos fatores da tabela vigente do FNDE.`,`<b>Complementação VAAR (art. 14 da Lei nº 14.113/2020):</b> há <b>${dis.length}</b> estudantes em distorção (taxa D.2 de ${pc(dis.length,reg.length)}) em ${ne} escola(s). A distorção não é indicador do VAAR: o art. 14 usa o desempenho no Saeb (com equidade), as taxas de aprovação e as taxas de atendimento, além de condicionalidades de gestão, de participação de ao menos 80% dos estudantes de cada ano avaliado, de redução de desigualdades, de ICMS-Educação e de currículo alinhado à BNCC (regras do ciclo nas Resoluções CIF nº 24 e nº 25/2026; conferir nos atos originais). Reprovação e abandono afetam esses indicadores. Em alguns estados a distorção compõe o ICMS-Educação (conferir a lei estadual).`,`<b>Custo do atraso escolar:</b> os ${dis.length} estudantes em distorção somam <b>${sd}</b> anos de atraso acumulados (média de ${md} por aluno). O dado é indicativo, pois nem todo atraso decorre de repetência. Multiplicado pelo custo-aluno anual do município (transporte/PNATE, alimentação/PNAE, material didático e hora-aula), dá a ordem de grandeza do gasto adicional.`,`<b>Exposição jurídica (corte etário de 31/03):</b> <b>${fc}</b> caso(s) descumprem o corte nacional (${ig.length} no 1º ano com menos de ${CONFIG.idadeIng} anos; ${mn.length} com menos de ${CONFIG.preI} anos na Pré-escola; ${p6} com mais de ${CONFIG.preII} anos na Pré-escola; ${c4} com ${CONFIG.preI} anos ou mais na creche). Outros <b>${si}</b> são de enturmação interna da rede (Pré I/Pré II, Maternal I/II): não descumprem a norma nacional, mas devem ser revistos ou documentados. A Resolução CNE/CEB nº 2/2018 fixa o corte para a <i>matrícula inicial</i> e ressalva (art. 5º) a continuidade das crianças já matriculadas até a sua publicação; decisões judiciais individuais devem ser arquivadas e analisadas caso a caso; cada caso precisa ser classificado antes de qualquer apontamento do Ministério Público ou do Conselho Municipal de Educação.`])+`
+<h3>2. Impactos pedagógicos e nos indicadores</h3>`+ul([`<b>SAEB/IDEB:</b> <b>${s5}</b> estudante(s) em distorção no 5º ano (de ${t5}) e <b>${s9}</b> no 9º ano (de ${t9}), anos avaliados pelo SAEB (${pc(s5,t5)} e ${pc(s9,t9)}). O atraso escolar costuma vir associado a lacunas de aprendizagem, o que tende a reduzir a proeficiência média da turma, da escola e do município e, com a reprovação, a taxa de aprovação do IDEB.`.replace('proefici','profici'),`<b>Evasão e abandono:</b> <b>${ev.length}</b> adolescente(s) de 15 a 17 anos retido(s) entre o 5º e o 7º ano. A diferença de idade para os colegas afeta a autoestima e a permanência; exigem avaliação de reclassificação ou aceleração de estudos (LDB, arts. 23 e 24).`,`<b>Adultos no ensino regular:</b> <b>${ad.length}</b> estudante(s) de ${age} anos em currículo infantojuvenil diurno, o que prejudica a aprendizagem e a permanência. O caminho é avaliar, com adesão do estudante, a oferta da EJA, conforme as Diretrizes Operacionais da EJA (Resolução CNE/CEB nº 3/2025, art. 16 sobre idade mínima e art. 18 sobre reclassificação; o art. 19 revogou a nº 1/2021). A adesão voluntária é orientação pedagógica da rede: o texto da resolução não trata de migração voluntária ou compulsória.`,`<b>Programa Pé-de-Meia:</b> <b>${pm.length}</b> jovem(ns) de 15 a 19 anos em distorção no Ensino Fundamental. O incentivo é voltado a estudantes do Ensino Médio (regular e EJA) da rede pública, com critérios próprios de renda e frequência; quem permanece retido no Fundamental adia ou perde esse acesso. Conferir as regras vigentes do programa.`])+`
+<h3>3. Quadro-resumo executivo</h3>`+tb(['Inconsistência identificada na planilha','Impacto direto no município','Medida corretiva e base legal'],[[`${ad.length} adultos (18+) no Fundamental regular`,'Cadastro e ponderação a conferir no FUNDEB/Educacenso; pedagogia inadequada ao público','Migração voluntária para a EJA, por adesão do estudante (Lei nº 14.113/2020; Res. CNE/CEB nº 3/2025, arts. 16 e 18)'],[`${dis.length} em distorção (D.2), ${sd} anos de atraso`,'Custo adicional por aluno; fluxo e aprendizagem; VAAR indireto','Plano de correção de fluxo e aceleração (LDB, arts. 23 e 24)'],[`${s5} no 5º e ${s9} no 9º ano em distorção`,'Pressão sobre proeficiência SAEB e taxa de aprovação do IDEB'.replace('proefici','profici'),'Grupos de recomposição em Língua Portuguesa e Matemática'],[`${ev.length} adolescentes de 15 a 17 anos no 5º ao 7º ano`,'Risco de evasão e abandono','Reclassificação ou aceleração (LDB, art. 24, II "c" e V "b" e "c")'],[`${fc} fora do corte nacional de 31/03 (${ig.length} no 1º ano); ${si} de enturmação interna (Pré I/II, Maternal)`,'Exposição a questionamento do MP e do CME','Conferir nascimento, continuidade e decisão judicial; reenturmar (Res. CNE/CEB nº 2/2018)'],[`${pm.length} jovens de 15 a 19 anos em distorção`,'Acesso adiado ao Pé-de-Meia no Ensino Médio','Aceleração, EJA e conclusão do Fundamental (conferir regras do programa)'],[`${dp} aluno(s) com registro duplicado ou possível duplo cadastro`,'Inconsistência cadastral no Censo e nos dados do FUNDEB','Corrigir no Educacenso e conferir a base antes do fechamento']].concat(raw.some(r=>r.at&&r.reg&&r.a<15)?[]:[['Base importada sem alunos de 8 a 14 anos','Subnotificação da distorção nos Anos Iniciais e no 6º/7º ano','Extrair a base completa do Educacenso (Dicionário INEP, D.2)']]))+'<p class="mu">Normas e programas citados devem ser conferidos na versão vigente. Documento com dados agregados da rede.</p>'+fontes(['d2','censo','fundeb','r2','stf','ldb','eja','ideb','pdm','pne'])+'</section>'}
+let RK={};
+function resumo(){const h=risco(),i=h.indexOf('<h3>3. Quadro-resumo executivo</h3>'),mun=$('#mun').value||'Município',k=RK,c=(t,v)=>`<div class="c">${t}<b>${v}</b></div>`;
+ return `<section class="pg"><h2>Quadro-Resumo Executivo de Impactos — ${esc(mun)} — Censo ${AN()}</h2><p class="mu">Matrículas ativas; distorção = 2 anos ou mais de atraso (D.2 do INEP); atrasos de 1 ano ignorados.</p><div class="cards">${c('Adultos (18+) no regular',k.ad)}${c('Em distorção ('+pc(k.dis,k.reg)+')',k.dis)}${c('Distorção no 5º / 9º ano',k.s5+' / '+k.s9)}${c('15 a 17 anos no 5º–7º ano',k.ev)}${c('Fora do corte nacional de 31/03',k.fc)}${c('Enturmação interna a revisar',k.si)}${c('15 a 19 anos em distorção',k.pm)}</div>`+h.slice(i).replace('3. Quadro-resumo executivo','Problema × impacto × medida corretiva')}
+function saeb(){const sl=$('#sel').value,q=qf(),fm=(ie,nm)=>(sl=='all'||ie==sl)&&(!q||(ie+' – '+nm).toLowerCase().includes(q)),A=raw.filter(r=>r.at&&r.reg&&fm(r.ie,r.es)),dis=A.filter(r=>r.c=='DIS'),n=k=>A.filter(r=>r.n==k).length,d=k=>dis.filter(r=>r.n==k),ad=k=>d(k).filter(r=>r.a>=CONFIG.adulto),S=D.S.filter(s=>fm(s.ie,s.nm)),rk=ks=>S.map(s=>({s,t:ks.reduce((t,k)=>t+s.by[k].d,0)})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t||a.s.nm.localeCompare(b.s.nm)),R=rk([5,9]),R2=rk([4,8]),part=k=>n(k)?pc(n(k)-d(k).length,n(k)):'–',ag=k=>ad(k).length?' ('+ad(k).map(r=>r.a+' anos').join(', ')+')':'';const cell=(s,k)=>s.by[k].d?s.by[k].d+' aluno(s)'+(d(k).some(r=>r.ie==s.ie&&r.a>=CONFIG.adulto)?' ('+d(k).filter(r=>r.ie==s.ie&&r.a>=CONFIG.adulto).length+' com 18+ anos)':''):'—',rg=k=>d(k).length?Math.min(...d(k).map(r=>r.a))+' a '+Math.max(...d(k).map(r=>r.a)):'–',sch=k=>S.map(s=>[s,s.by[k].d]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].nm.localeCompare(b[0].nm)).map(x=>esc(x[0].nm)+' ('+x[1]+')').join(', ');
+ const nom=dis.filter(r=>r.n==5||r.n==9).sort((a,b)=>a.n-b.n||a.es.localeCompare(b.es)||a.nm.localeCompare(b.nm));
+ return `<section><h2>Relatório Técnico: Impacto da Distorção Idade-Série no SAEB e no IDEB — Censo ${AN()}${sl!='all'||q?' – escola(s) filtrada(s)':''}</h2><p class="mu">Somente matrículas ativas do Fundamental regular; distorção = 2 anos ou mais de atraso (D.2 do INEP; idade ideal = ano + 5). Atrasos de 1 ano ignorados.</p>
+<p><b>${d(5).length+d(9).length}</b> dos ${dis.length} estudantes ativos em distorção idade-série oficial (2 anos ou mais de atraso) estão matriculados nas séries avaliadas pelo SAEB (5º e 9º anos), o que pressiona a nota do IDEB e a situação do município no VAAR/FUNDEB.</p><h3>1. Mapeamento da distorção nas etapas avaliadas pelo SAEB (5º e 9º anos)</h3>`+ul([`<b>5º ano (Anos Iniciais — idade ideal INEP: 10 anos | distorção: 12+ anos):</b> <b>${d(5).length}</b> estudante(s) em distorção, de ${n(5)} ativos (${pc(d(5).length,n(5))}); ${ad(5).length} com 18 anos ou mais${ag(5)}.`,`<b>9º ano (Anos Finais — idade ideal INEP: 14 anos | distorção: 16+ anos):</b> <b>${d(9).length}</b> estudante(s) em distorção, de ${n(9)} ativos (${pc(d(9).length,n(9))}); ${ad(9).length} com 18 anos ou mais${ag(9)}.`])+`<p><b>Ranking das escolas mais críticas (5º e 9º anos):</b></p>`+(R.length?tb(['#','INEP Escola','Escola','5º ano','9º ano','Total'],R.map((x,i)=>[i+1,x.s.ie,esc(x.s.nm),cell(x.s,5),cell(x.s,9),x.t+' aluno(s)'])):'<p>Nenhuma escola com distorção no 5º ou 9º ano.</p>')+`
+<h3>2. Como a distorção afeta o SAEB, o IDEB e os recursos do município</h3>`+ul([`<b>Proficiência (nota do SAEB):</b> o atraso escolar costuma vir de reprovações, entrada tardia ou interrupções, e está associado a lacunas de aprendizagem em Língua Portuguesa e Matemática; quando esses estudantes fazem a prova, tendem a reduzir a média da escola. Conferir nas publicações do INEP a análise de proficiência por distorção.`.replace('proficiência','proficiência'),`<b>Fluxo escolar (IDEB):</b> IDEB = N × P, em que N é a proficiência padronizada (SAEB) e P é o indicador de rendimento, calculado a partir das taxas de aprovação de todos os anos da etapa (não só do 5º e do 9º). Cada reprovação reduz P (o atraso desses estudantes indica reprovações ou interrupções anteriores); reter de novo os ${d(5).length+d(9).length} estudantes em distorção no 5º e 9º anos derruba o indicador do ciclo.`,`<b>Participação (mínimo de 80%):</b> alunos em distorção tendem a ter mais faltas e abandono. Se todos os ${d(5).length} do 5º ano e todos os ${d(9).length} do 9º ano faltassem, a participação máxima seria de ${part(5)} e ${part(9)} (hipótese extrema). Sem 80% de participação (e ao menos 10 estudantes presentes) a escola não tem resultado divulgado no IDEB (critério do Saeb 2025: ao menos 10 estudantes presentes e 80% de participação, conforme as Diretrizes da edição e a Portaria Inep nº 435/2025; conferir a portaria da edição vigente). Para o VAAR a conta é da rede, por ano avaliado.`,`<b>VAAR (Lei nº 14.113/2020, art. 14):</b> a participação de ao menos 80% dos estudantes de cada ano avaliado (nos municípios, 5º e 9º anos, sem cumprimento parcial) é condicionalidade de habilitação, e o desempenho no Saeb com equidade, as taxas de aprovação e de atendimento definem a evolução dos indicadores. Baixa participação pode inabilitar a rede; queda de aprendizagem ou de aprovação reduz o valor. Regras do ciclo: Resoluções CIF nº 24 e nº 25/2026 (conferir nos atos originais).`,`<b>PNE 2026–2036 (Lei nº 15.388/2026):</b> o plano prevê que todos os estudantes concluam o 5º ano na idade regular e que pelo menos 95% concluam o 9º ano na idade regular (metas 4.b e 4.c), os mesmos anos avaliados pelo SAEB; os ${d(5).length+d(9).length} estudantes em distorção nesses anos são, portanto, o público prioritário das ações de fluxo e recomposição (conferir a numeração no Anexo I da lei).`])+`
+<h3>3. Alerta preventivo para o próximo ciclo do SAEB (4º e 8º anos atuais)</h3>`+ul([`<b>4º ano (Anos Iniciais):</b> <b>${d(4).length}</b> em distorção (de ${n(4)} ativos), com ${rg(4)} anos. Escolas: ${sch(4)||'nenhuma'}.`,`<b>8º ano (Anos Finais):</b> <b>${d(8).length}</b> em distorção (de ${n(8)} ativos), com ${rg(8)} anos. Escolas: ${sch(8)||'nenhuma'}.`,'Esses estudantes serão os avaliados no 5º e 9º anos na próxima edição do SAEB (bienal, em anos ímpares'+((AN()+1)%2?'; esperada para '+(AN()+1)+', ainda sem calendário oficial confirmado pelo Inep':'')+'), se não passarem por recomposição ou reclassificação agora.'])+(R2.length?tb(['#','INEP Escola','Escola','4º ano','8º ano','Total'],R2.map((x,i)=>[i+1,x.s.ie,esc(x.s.nm),cell(x.s,4),cell(x.s,8),x.t+' aluno(s)'])):'')+`
+<h3>4. Plano de intervenção pedagógica focado no SAEB</h3>`+ul([`<b>Recomposição de aprendizagem:</b> agrupamentos flexíveis e aulões nos descritores críticos da Matriz de Referência do SAEB (leitura e resolução de problemas) para os ${d(5).length+d(9).length} estudantes em distorção do 5º e 9º anos e para os ${d(4).length+d(8).length} do 4º e 8º anos, priorizando as escolas do topo do ranking acima.`,`<b>Reclassificação / aceleração (LDB, arts. 23 e 24):</b> avaliação diagnóstica para avançar estudantes com 2 anos ou mais de atraso (${d(4).length+d(8).length} no 4º e 8º anos; ${dis.length} no total do Fundamental regular).`,`<b>Transição para a EJA (voluntária):</b> orientar, após análise individual da trajetória e com adesão do estudante, os ${dis.filter(r=>r.a>=CONFIG.adulto).length} estudantes de 18 anos ou mais (${ad(5).length+ad(9).length} deles no 5º e 9º anos) no tempo de cada estudante e sem relação com o calendário do SAEB ou do Censo: a avaliação externa não pode motivar nem apressar a migração (orientação pedagógica da rede; Resolução CNE/CEB nº 3/2025, art. 16 sobre idade mínima, art. 18 sobre reclassificação; o art. 19 revogou a nº 1/2021).`,`<b>Busca ativa nos dias de prova:</b> monitoramento nominal da frequência dos ${d(5).length+d(9).length} alunos em distorção do 5º e 9º anos (coordenação pedagógica e Busca Ativa Escolar) para garantir ao menos 80% de participação (lista abaixo). A lista serve para acolhimento e busca ativa: nenhum estudante pode ser dispensado ou desestimulado a fazer a prova.`])+`<h3>Lista nominal para monitoramento (5º e 9º anos)</h3>`+(nom.length?tb(['Escola','INEP','Aluno','Turma','Ano','Idade em 31/03','Atraso'],nom.map(r=>[esc(r.es),r.ie,tc(r.nm),esc(r.tu),r.n+'º',r.a+' anos',yo(r.df)])):'<p>Nenhum estudante.</p>')+'<p class="mu">Dados pessoais de estudantes (LGPD): uso restrito. Normas e portarias citadas devem ser conferidas na versão vigente.</p>'+fontes(['d2','censo','ideb','fundeb','ldb','eja','pne'])+'</section>'}
+const lh=()=>`<div class="lh"><div><b>${esc(CONFIG.orgao)}</b><br>${esc($('#mun').value||'Município')}</div><div style="text-align:right">Censo Escolar ${AN()}<br>Emitido em ${new Date().toLocaleDateString('pt-BR')}</div></div>`;
+const SRC={d2:'INEP. <i>Dicionário de Indicadores Educacionais – Fórmulas de Cálculo</i> (fev/2004), indicador D.2 – Taxa de distorção idade-série (a idade vem do ano de nascimento; distorção = 2 anos ou mais acima da idade adequada). Atenção: o documento é de 2004, anterior ao Ensino Fundamental de 9 anos (parte de 7 anos no 1º ano); a idade adequada de 6 anos no 1º ano segue a prática atual do INEP. <a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/dicionario_de_indicadores_educacionais_formulas_de_calculo.pdf" target="_blank" rel="noopener">download.inep.gov.br</a>.',censo:'INEP. Microdados e dados abertos do Censo Escolar (portal do INEP) e <i>Resumo Técnico do Censo da Educação Básica 2025</i> (<a href="https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/resumo_tecnico_censo_da_educacao_basica_2025.pdf" target="_blank" rel="noopener">download.inep.gov.br</a>).',ldb:'BRASIL. Lei nº 9.394/1996 (LDB), arts. 23, 24, 31 e 38 (portal do Planalto).',fundeb:'BRASIL. Lei nº 14.113/2020 (Novo FUNDEB), art. 5º, III, e art. 14 (VAAR e condicionalidades do § 1º) (portal do Planalto). Regras do ciclo 2026/2027: Resoluções CIF nº 24, de 15/06/2026 (<a href="https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/financiamento/fundeb/legislacao/2026/resolucao-cif-no-24-de-15-de-junho-de-2026" target="_blank" rel="noopener">FNDE</a>) e nº 25, de 23/07/2026, e Resolução CIF nº 28, de 2/9/2026, que prorrogou para 15/09/2026 o prazo de registro no Simec (conferir nos atos originais). Fatores de ponderação: tabela do FNDE do exercício (a conferir).',r2:'CNE/CEB. Resolução nº 2, de 9/10/2018 (diretrizes operacionais complementares para a matrícula inicial aos 4 anos na Educação Infantil e aos 6 anos no Ensino Fundamental; corte etário de 31/03, arts. 2º a 5º), com base no Parecer CNE/CEB nº 2, de 13/9/2018, homologado pela Portaria MEC nº 1.035, de 5/10/2018 (<a href="https://abmes.org.br/public/arquivos/legislacoes/Res-CEB-CNE-002-2018-10-09.pdf" target="_blank" rel="noopener">texto da resolução</a>). A resolução não fixa corte para Maternal I e II.',stf:'STF. ADC 17 e ADPF 292 (constitucionalidade do corte etário).',eja:'CNE/CEB. Resolução nº 3, de 8/4/2025 (Diretrizes Operacionais Nacionais da EJA; DOU de 09/04/2025), em especial o art. 3º, IV, o art. 16 (idade mínima de 15 anos completos para o ingresso na EJA do Ensino Fundamental e de 18 para o Ensino Médio) e o art. 18 (reclassificação, com deliberação do Conselho de Classe); revogou a Resolução CNE/CEB nº 1/2021 (art. 19) e foi alterada pela Resolução CNE/CEB nº 6/2025 (art. 18-A, transição). <a href="https://www.in.gov.br/web/dou/-/resolucao-cne/ceb-n-3-de-8-de-abril-de-2025-622879826" target="_blank" rel="noopener">in.gov.br</a>; <a href="https://www.gov.br/mec/pt-br/cne/2025/julho-2025/rceb006_25.pdf" target="_blank" rel="noopener">gov.br/mec/cne (Res. nº 6/2025)</a>.',pne:'BRASIL. Lei nº 15.388, de 14/4/2026 (Plano Nacional de Educação 2026–2036; DOU de 15/04/2026), Anexo I: objetivo 4 (conclusão do Ensino Fundamental na idade regular), objetivo 11 (EJA) e objetivo 12 (EJA articulada à educação profissional). <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15388.htm" target="_blank" rel="noopener">planalto.gov.br</a>. Conferir a numeração das metas no Anexo I.',dcnei:'CNE/CEB. Resolução nº 5/2009 (Diretrizes Curriculares Nacionais para a Educação Infantil).',ideb:'INEP. Nota técnica do IDEB (cálculo: proficiência padronizada × indicador de rendimento, com as taxas de aprovação de todos os anos da etapa) e Portaria Inep nº 435/2025 e Diretrizes do Saeb 2025 (divulgação por escola: ao menos 10 estudantes presentes e 80% de participação); conferir a portaria da edição vigente do Saeb. Para o VAAR: Lei nº 14.113/2020, art. 14, § 1º, II (80% dos estudantes de cada ano avaliado).',pdm:'BRASIL. Lei nº 14.818/2024 (Programa Pé-de-Meia) e normas do MEC (a conferir as regras vigentes).'};
+const fontes=ks=>`<h3>Fontes oficiais</h3><ul>${ks.map(k=>'<li>'+SRC[k]+'</li>').join('')}</ul><p class="mu">Vigência e data de verificação de cada norma: aba “Testes e referências”.</p>`;
+const rh=()=>{let e=document.getElementById('rh');if(!e){e=document.createElement('style');e.id='rh';e.media='print';document.head.appendChild(e)}const t=(CONFIG.orgao+' · '+($('#mun').value||'Município')+' · Censo Escolar '+AN()).replace(/["\\\n]/g,'');e.textContent='@page{@top-left{content:"'+t+'";font:8pt system-ui,Arial,sans-serif;color:#666}}@page:first{@top-left{content:none}}'};
+const TS=[['Pré I nasc. 31/03/2022 (4 anos em 31/03)','31/03/2022','PRÉ I','OK'],['Pré I nasc. 01/04/2022 (3 anos em 31/03)','01/04/2022','PRÉ I','PAB'],['Maternal I nasc. 31/03/2024 (2 anos)','31/03/2024','MATERNAL I','OK'],['Maternal II nasc. 31/03/2023 (3 anos)','31/03/2023','MATERNAL II','OK'],['Maternal II nasc. 01/04/2023 (2 anos)','01/04/2023','MATERNAL II','CAB'],['Maternal I com 3 anos','31/03/2023','MATERNAL I','CAC'],['1º ano nasc. 31/03/2020 (6 anos)','31/03/2020','1º ANO','OK'],['1º ano nasc. 01/04/2020 (5 anos): alerta de corte, não DIS','01/04/2020','1º ANO','ING'],['9º ano nasc. 15/11/2010 (ano civil: 2 anos de atraso)','15/11/2010','9º ANO','DIS'],['9º ano nasc. 15/02/2012','15/02/2012','9º ANO','OK'],['5º ano nasc. 15/01/2015 (11 anos em 31/03: 1 ano de atraso)','15/01/2015','5º ANO','AT1'],['5º ano nasc. 10/06/2015 (10 anos em 31/03: idade compatível; não é alerta)','10/06/2015','5º ANO','OK'],['EJA Fundamental com 14 anos','01/01/2012','EJA ENSINO FUNDAMENTAL','EJM'],['EJA Fundamental com 15 anos','31/03/2011','EJA ENSINO FUNDAMENTAL','OK'],['EJA Médio com 17 anos','01/01/2009','EJA ENSINO MÉDIO','EJM'],['EJA Médio com 18 anos','31/03/2008','EJA ENSINO MÉDIO','OK'],['AEE (concomitante) não é classificado','01/01/2015','ATENDIMENTO EDUCACIONAL ESPECIALIZADO','OK'],['Rótulo "ENSINO FUNDAMENTAL DE 9 ANOS - 1º ANO" reconhecido','31/03/2020','ENSINO FUNDAMENTAL DE 9 ANOS - 1º ANO','OK'],['Rótulo com grau "1° ANO" reconhecido (nasc. 01/04/2020: alerta de corte)','01/04/2020','1° ANO','ING'],['Rótulo "EDUCACAO INFANTIL - PRE I" reconhecido','31/03/2022','EDUCACAO INFANTIL - PRE I','OK'],['9º ano nasc. 01/01/2011 (15 anos em 31/03; 1 ano de atraso: não é distorção)','01/01/2011','9º ANO','AT1'],['9º ano nasc. 31/12/2010 (2 anos de atraso pelo ano de nascimento)','31/12/2010','9º ANO','DIS'],['EJA Fundamental nasc. 01/04/2011 (14 anos em 31/03)','01/04/2011','EJA ENSINO FUNDAMENTAL','EJM'],['Maternal II com 4 anos em 31/03 (deve estar na Pré-escola)','31/03/2022','MATERNAL II','CAC'],['Pré-escola sem divisão com 6 anos em 31/03','31/03/2020','PRÉ-ESCOLA','PAC'],['Creche sem divisão com 4 anos em 31/03 (deve estar na Pré-escola)','31/03/2022','CRECHE','CAC'],['Berçário com 1 ano em 31/03','01/01/2025','BERÇÁRIO','OK']];
+const DT=[['Transferido + Ativo (mesmo INEP): sem duplicidade real',[{ia:'1',at:1},{ia:'1',at:0}],r=>!r[0].dp&&!r[1].dp&&r[1].hs==1],['Duas matrículas ativas (mesmo INEP): duplicidade real',[{ia:'1',at:1},{ia:'1',at:1}],r=>/real/.test(r[0].dp)&&/real/.test(r[1].dp)],['Regular + AEE/Atividade Complementar: sem duplicidade',[{ia:'1',at:1},{ia:'1',at:1,conc:1}],r=>!r[0].dp&&!r[1].dp],['Mesmo nome e nascimento com INEP distintos',[{ia:'1',at:1,nm:'JOSE DA SILVA',nb:'01/01/2015'},{ia:'2',at:1,nm:'José da Silva',nb:'01/01/2015'}],r=>/Possível/.test(r[0].dp)&&/Possível/.test(r[1].dp)],['Mesmo nome e nascimento, ambos sem INEP do aluno',[{ia:'',at:1,nm:'ANA',nb:'01/01/2015'},{ia:'',at:1,nm:'Ana',nb:'01/01/2015'}],r=>/Possível/.test(r[0].dp)&&/Possível/.test(r[1].dp)]];
+function testes(){const R=TS.map(t=>{const r={nb:t[1],et:t[2].toUpperCase(),st:'Ativo'};cls(r,2026);return[t[0],t[3],r.c,r.c==t[3]]}),Dd=DT.map(t=>{const rows=t[1].map(x=>Object.assign({nm:'A',nb:'1'},x));marcaDup(rows);return[t[0],!!t[2](rows)]}),ok=R.filter(x=>x[3]).length+Dd.filter(x=>x[1]).length,xx='<b class="n1">✗</b>';
+ return `<section><h2>Testes de regras (Censo 2026) e referências</h2><p><b>${ok} de ${R.length+Dd.length}</b> testes passaram (resultado esperado conforme corte de 31/03 e ano civil do INEP).</p>`+tb(['Caso','Esperado','Obtido','Resultado'],R.map(x=>[x[0],x[1],x[2],x[3]?'✓':xx]))+tb(['Caso de duplicidade','Resultado'],Dd.map(x=>[x[0],x[1]?'✓':xx]))+'<h3>Limites conhecidos da ferramenta</h3>'+ul(['A situação "Ativo" reflete a data de exportação da planilha; o Censo usa a matrícula na data de referência (última quarta-feira de maio) e a situação final do aluno.','AEE e Atividade Complementar são ignorados. Classes ou turmas exclusivas de Educação Especial só são reconhecidas se o rótulo da etapa as identificar; caso contrário entram como etapa regular. Exporte a base sem elas ou confira antes de divulgar taxas.','Idade mínima da EJA: a Res. CNE/CEB nº 3/2025 exige 15 anos completos (Fundamental) e 18 (Médio) sem fixar a data de referência; o sistema usa a idade em 31/03. Conferir a crítica vigente do Educacenso.','Maternal I (2 anos) e Maternal II (3 anos) são referência usual da rede, não norma nacional; em Berçário e Creche sem divisão só se confere a criança com 4 anos ou mais em 31/03, que deve estar na Pré-escola.','Datas aceitas: DD/MM/AAAA, AAAA-MM-DD e serial do Excel. Datas no formato americano com dia até 12 não podem ser distinguidas e devem ser revisadas na origem.','A biblioteca XLSX é carregada de CDN (cdnjs). Nenhum dado de estudante é enviado, mas, em rede fechada ou com exigência de integridade, hospede o arquivo localmente.','Os resultados são instrumento de conferência: não substituem as críticas do Educacenso, parecer jurídico ou decisão do CME.'])+'<h3>Tabela de referências legais</h3>'+tb(['Norma','Órgão','Verificada em'],REFS.map(x=>[x[0],x[1],x[2]||'não verificada nesta ferramenta']))+'<p class="mu">Normas não verificadas devem ser conferidas nos atos vigentes antes de uso oficial.</p></section>'}
+let V=null;
+function post(){const vb=document.querySelector('#tabs [data-t="validacao"]');if(vb)vb.textContent='Validação da base'+(V?(V.is.length?' ('+V.is.length+')':' ✓'):'');document.querySelectorAll('#doc table').forEach(t=>t.classList.toggle('wd',(t.rows[0]?t.rows[0].cells.length:0)>9));rh()}
+const bn=()=>IMP.banner();
+const poli=h=>h.replace(/\b1 (estudantes|crianças|alunos|matrículas|casos|ingressos|escolas|unidades|registros|adolescentes|adultos|jovens)\b/g,(m,w)=>'1 '+({estudantes:'estudante',crianças:'criança',alunos:'aluno',matrículas:'matrícula',casos:'caso',ingressos:'ingresso',escolas:'escola',unidades:'unidade',registros:'registro',adolescentes:'adolescente',adultos:'adulto',jovens:'jovem'})[w]).replace(/idades? (?:entre|de) (\d+) a \1 anos/g,'idade de $1 anos').replace(/\b(\d+) a \1 anos/g,'$1 anos');
+const NOM=['anexos','alunos','pindiv','pdesc','pei','peiind','peidesc','saeb'],lgpd=()=>{const emb=!!(window.frameElement&&window.frameElement.dataset&&window.frameElement.dataset.embed),ei=(tab=='peiind'||tab=='peidesc');return '<div class="ei"><b>Sigilo e proteção de dados (LGPD, Lei nº 13.709/2018):</b> este documento contém dados pessoais de '+(ei?'crianças (art. 14)':'estudantes, inclusive crianças e adolescentes (art. 14)')+', e é de uso restrito às coordenações e a quem dele necessite para o exercício da função. Não repasse, imprima ou armazene sem necessidade; o compartilhamento indevido sujeita o responsável à responsabilização funcional, administrativa e civil. '+(emb?'Os dados importados ficam apenas neste navegador; os compartilhamentos publicados pelo MASTER ficam guardados em planilha protegida da Secretaria, com acesso controlado e registro de quem abre.':'O processamento é feito apenas no navegador, sem envio de dados a servidores.')+'</div>'};
+function render(){TABS.forEach((t,i)=>$('#tabs').children[i].className=t[0]==tab?'on':'');const sv=['anexos','pareceres','alunos','pindiv','pdesc','pei','peiind','peidesc','risco','resumo','saeb'].includes(tab)?'':'none';$('#sel').style.display=sv;$('#bq').style.display=sv;
+ if(!D&&tab!='testes'){$('#doc').innerHTML='<p class="mu">Importe a planilha .xlsx de matrículas para gerar o relatório, os anexos, os pareceres, o ofício e o roteiro.</p>';return}
+ const sel=$('#sel').value,q=qf(),L=(D?D.S:[]).map((s,i)=>[s,i]).filter(x=>(sel=='all'||x[0].ie==sel)&&(!q||(x[0].ie+' – '+x[0].nm).toLowerCase().includes(q)));
+ $('#doc').innerHTML=poli(lh()+bn()+(NOM.includes(tab)?lgpd():'')+(tab=='anexos'?L.map(x=>anexo(x[0])).join(''):tab=='pindiv'?L.map(x=>pind(x[0],x[1])).join(''):tab=='pareceres'?L.map(x=>parecer(x[0],x[1])).join(''):({painel,geral,oficio,roteiro,alunos,pdesc,pei,peiind,peidesc,risco,resumo,saeb,validacao:IMP.paginaValidacao,testes})[tab]()));
+ if(tab=='painel')document.querySelectorAll('tr.k').forEach((tr,i)=>tr.onclick=()=>{tab='anexos';$('#bq').value='';$('#sel').value=D.S[i].ie;render()});post()}
+$('#pgo').onclick=()=>{$('#msg').textContent='Se a janela de impressão não abrir, use Exportar → PDF no menu da página do artefato.';try{window.print()}catch(e){}};
+function prm(){const C=CONFIG,d=n=>String(n).padStart(2,'0');$('#prm').innerHTML=['Ano do Censo: campo acima. Idade INEP = ano do Censo − ano de nascimento; a coluna IDADE da planilha é ignorada (tudo é calculado pela data de nascimento).','Distorção (D.2): ano civil; idade ideal = ano + '+C.idadeBase+'; distorção com '+C.distAnos+'+ anos de atraso; atraso de 1 ano é alerta (fora da distorção; para desligar, use at1Criterio = "nenhum" no JSON).','Corte etário ('+d(C.corteDia)+'/'+d(C.corteMes)+'): Pré I = '+C.preI+' anos, Pré II = '+C.preII+', Maternal I = '+C.matI+', Maternal II = '+C.matII+'; 1º ano com menos de '+C.idadeIng+' anos = alerta de corte (não entra na distorção). A Res. CNE/CEB nº 2/2018 fixa o corte só para a Pré-escola (4 anos) e o 1º ano (6 anos); a divisão Maternal I (2) e Maternal II (3) é referência usual da rede, não norma nacional.','EJA: idade mínima '+C.ejaEF+' (Fundamental) e '+C.ejaEM+' (Médio), pela idade em 31/03 (a Res. CNE/CEB nº 3/2025, art. 16, exige anos completos para o ingresso e não fixa a data de referência; conferir a crítica vigente do Educacenso). Estudantes de '+C.adulto+'+ anos no regular = candidatos à EJA (migração voluntária). Atraso grave = '+C.atrasoGrave+'+ anos.','Criticidade: Crítica (taxa ≥ '+C.critTx+'% ou ≥ '+C.critN+' em distorção); Alta (taxa ≥ '+C.altaTx+'%, ≥ '+C.altaN+' ou alunos '+C.adulto+'+); Moderada (qualquer pendência). A taxa só vale com ao menos '+C.minTx+' matrículas ativas no Fundamental regular (parâmetro minTx).','Somente matrícula Ativa conta; AEE e Atividade Complementar são concomitantes e ignorados.'].map(x=>'<li>'+x+'</li>').join('')}
+const cfgSet=o=>{const nc=normCfg(o);Object.assign(CONFIG,nc.r);try{localStorage.setItem('cfgIE',JSON.stringify(CONFIG))}catch(e){}$('#cfg').value=JSON.stringify(CONFIG,null,1);prm();raw.length?run():render();return nc.bad};
+$('#cfg').value=JSON.stringify(CONFIG,null,1);prm();$('#nof').value='___/'+new Date().getFullYear();
+$('#cfa').onclick=()=>{try{const b=cfgSet(JSON.parse($('#cfg').value));$('#msg').textContent=b.length?'Parâmetros aplicados; ignorados por valor inválido: '+b.join(', ')+'.':'Parâmetros aplicados.'}catch(e){$('#msg').textContent='JSON inválido nos parâmetros.'}};
+$('#cfr').onclick=()=>{cfgSet(CFG0);$('#msg').textContent='Parâmetros restaurados.'};
+render();
+</script><script>
+(()=>{const q=s=>document.querySelector(s),drop=q('#drop'),inp=q('#f'),msg=q('#msg'),doc=q('#doc'),tq=q('#tq');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const fs=e.dataTransfer.files;if(!fs.length)return;if(!/\.xlsx?$/i.test(fs[0].name)){msg.textContent='Formato não aceito: envie a planilha em .xlsx.';return}q('#fn').textContent=fs[0].name;try{inp.files=fs}catch(_){}inp.onchange({target:{files:fs}})});
+inp.addEventListener('change',()=>{if(inp.files[0])q('#fn').textContent=inp.files[0].name});
+new MutationObserver(()=>{const t=msg.textContent,ok=/registros importados/.test(t),er=/Erro ao (ler|reprocessar)|Nenhum registro|não aceito/.test(t);if(ok||er){drop.classList.toggle('ok',ok);drop.classList.toggle('err',er)}}).observe(msg,{childList:true,characterData:true,subtree:true});
+const kp=()=>{const b=q('#kpis');if(!raw.length||!D){b.hidden=true;return}b.hidden=false;const a=raw.filter(r=>r.at&&!r.conc),rg=a.filter(r=>r.reg).length,ds=a.filter(r=>r.c=='DIS').length,ab=a.filter(r=>r.c=='ING'||(r.c=='PAB'&&r.a<CONFIG.preI)).length;
+ q('#k1').textContent=raw.length;q('#k1s').textContent=a.length+' ativas';q('#k2').textContent=rg;q('#k3').textContent=ab;q('#k4').textContent=ds;q('#k4s').textContent='Taxa D.2 de '+pc(ds,rg)};
+const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let cr='';const CK={'Crítica':'.Crítica,.n1','Alta':'.Alta,.n2','Moderada':'.Moderada,.n3'};
+const filt=()=>{const s=nz(tq.value.trim());let n=0,v=0;doc.querySelectorAll('table').forEach(t=>{const mk=t.querySelector('.Crítica,.Alta,.Moderada,.Baixa,.n1,.n2,.n3,.n4');t.querySelectorAll('tbody tr').forEach(tr=>{const ok=(!s||nz(tr.textContent).includes(s))&&(!cr||!mk||tr.querySelector(CK[cr]));tr.style.display=ok?'':'none';n++;if(ok)v++})});q('#tcount').textContent=(s||cr)&&n?v+' de '+n+' linhas':''};
+tq.addEventListener('input',filt);
+q('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cr=b.dataset.c;q('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
+new MutationObserver(()=>{kp();filt()}).observe(doc,{childList:true});kp()})();
+</script><script>
+/* Educação Infantil: relatório individual e parecer descritivo por criança. Só leem a base já importada; não alteram nenhuma regra de cálculo. */
+const eiBase=()=>{const sl=$('#sel').value,tu=String(window.__turma||''),T=raw.filter(r=>r.at&&!r.conc&&r.g=='EI');
+ return{sl,tu,T,E:T.filter(r=>(sl=='all'||r.ie==sl)&&(!tu||String(r.tu)===tu)).sort((x,y)=>String(x.es).localeCompare(String(y.es))||String(x.tu).localeCompare(String(y.tu))||String(x.nm).localeCompare(String(y.nm)))}};
+const eiMeses=r=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(r.nb||''));return m?(AN()-(+m[3]))*12+(3-(+m[2])):null};
+const eiGrupo=k=>k==null||k<0?'':k<=18?'Bebês (0 a 1 ano e 6 meses)':k<=47?'Crianças bem pequenas (1 ano e 7 meses a 3 anos e 11 meses)':'Crianças pequenas (4 anos a 5 anos e 11 meses)';
+const eiIdade=k=>{if(k==null||k<0)return'não calculada';const a=Math.floor(k/12),m=k%12;return a+(a==1?' ano':' anos')+(m?' e '+m+(m==1?' mês':' meses'):'')};
+const eiL=n=>'<div class="eil"></div>'.repeat(n);
+const eiId=(r,k)=>`<div class="eig"><div><b>Criança:</b> ${tc(r.nm)}</div><div><b>Nascimento:</b> ${esc(r.nb)}</div><div><b>Escola:</b> ${esc(r.es)}</div><div><b>Turma:</b> ${esc(r.tu||'—')} · ${r.cr?'Creche':'Pré-escola'}</div><div><b>Idade em 31/03/${AN()}:</b> ${eiIdade(k)}</div><div><b>Grupo etário (BNCC):</b> ${eiGrupo(k)||'—'}</div><div><b>Professor(a):</b> <span class="eil in"></span></div><div><b>Período:</b> ☐ 1º semestre ☐ 2º semestre ☐ Anual</div></div>`;
+const eiRod='<p class="eirod">Documento de acompanhamento do desenvolvimento da criança, sem objetivo de seleção, promoção ou classificação. Fundamentação: LDB (Lei nº 9.394/1996), art. 31, I e V; DCNEI (Res. CNE/CEB nº 5/2009), arts. 10 e 11; BNCC – Educação Infantil (Res. CNE/CP nº 2/2017).</p>';
+function eiEscolha(t,b){const M={};b.T.forEach(r=>{const m=M[r.ie]=M[r.ie]||{es:r.es,c:0,p:0};r.cr?m.c++:m.p++});const R=Object.values(M).sort((x,y)=>String(x.es).localeCompare(String(y.es)));
+ return `<section><h3>${t}</h3><div class="ei"><b>Escolha uma escola.</b> Estes documentos são individuais (uma folha por criança). Escolha uma escola e, se quiser, uma turma nos filtros, para não gerar centenas de folhas de uma vez.</div>${R.length?tb(['Escola','Crianças na creche','Crianças na pré-escola','Total'],R.map(m=>[esc(m.es),m.c,m.p,m.c+m.p])):'<p class="mu">Não há crianças ativas da Educação Infantil na base importada.</p>'}</section>`}
+const eiAv=(n,b)=>`<div class="ei"><b>${n} ${n==1?'documento gerado':'documentos gerados'}</b>: um por criança ativa${b.tu?' da turma '+esc(b.tu):''}, cada um em uma folha. A identificação já vem preenchida; o registro é feito pelo(a) professor(a). Sem nota, sem conceito e sem classificação.</div>`;
+function peiind(){const b=eiBase();
+ if(b.sl=='all')return eiEscolha('Pareceres individualizados – Educação Infantil',b);
+ if(!b.E.length)return '<p class="mu">Nenhuma criança ativa da Educação Infantil com este filtro.</p>';
+ const CP=[['O eu, o outro e o nós','como convive, constrói vínculos, participa e se reconhece'],['Corpo, gestos e movimentos','como explora o corpo, o movimento e o espaço'],['Traços, sons, cores e formas','como se expressa com desenho, música, dança e faz de conta'],['Escuta, fala, pensamento e imaginação','como se comunica, escuta histórias, conta e imagina'],['Espaços, tempos, quantidades, relações e transformações','como explora o ambiente, as quantidades, o tempo e os fenômenos']];
+ return eiAv(b.E.length,b)+b.E.map(r=>{const k=eiMeses(r);return `<section class="pg eif"><p class="eis">${esc(CONFIG.orgao)} · Educação Infantil ${AN()}</p><h3>Relatório individual de acompanhamento do desenvolvimento da criança</h3>${eiId(r,k)}<h4>1. O que observei nas interações e brincadeiras (campos de experiência)</h4>${CP.map(c=>`<p class="eic"><b>${c[0]}</b> <small>– ${c[1]}</small></p>${eiL(2)}`).join('')}<h4>2. Interesses, brincadeiras preferidas e potencialidades</h4>${eiL(2)}<h4>3. Cuidados e rotina (acolhimento, alimentação, sono, higiene e autonomia)</h4>${eiL(2)}<h4>4. O que planejei a partir das observações</h4>${eiL(2)}<h4>5. Diálogo com a família (data e combinados)</h4>${eiL(2)}<p class="eic"><small>Quando a criança for público da Educação Especial: apoios, recursos de acessibilidade e articulação com o AEE:</small></p>${eiL(1)}<div class="eia"><div>Professor(a)</div><div>Coordenação pedagógica</div><div>Responsável (ciente)</div></div>${eiRod}</section>`}).join('')}
+function peidesc(){const b=eiBase();
+ if(b.sl=='all')return eiEscolha('Parecer descritivo – Educação Infantil',b);
+ if(!b.E.length)return '<p class="mu">Nenhuma criança ativa da Educação Infantil com este filtro.</p>';
+ return eiAv(b.E.length,b)+b.E.map(r=>{const k=eiMeses(r),pre2=!r.cr&&r.a>=5;return `<section class="pg eif"><p class="eis">${esc(CONFIG.orgao)} · Educação Infantil ${AN()}</p><h3>Parecer descritivo da criança</h3>${eiId(r,k)}<div class="ei eio"><b>Como escrever:</b> texto corrido, em linguagem simples para a família. Conte o percurso desta criança: o que explora, com quem brinca, como se expressa, o que a mobilizou e o que descobriu, apoiado em observações e registros (fotos, desenhos, falas). Registre como o planejamento acolheu os interesses dela. Não compare com outras crianças e não use nota, conceito, “aprovado” ou “reprovado”.</div><h4>Percurso da criança no período</h4>${eiL(15)}${pre2?`<h4>Registro para a transição ao Ensino Fundamental</h4><p class="eic"><small>Como a criança chega ao fim da Pré-escola: interesses, relações, autonomia e o que a próxima escola precisa saber para dar continuidade (DCNEI, art. 11).</small></p>${eiL(3)}`:''}<div class="eia"><div>Professor(a)</div><div>Coordenação pedagógica</div><div>Ciente da família (data)</div></div>${eiRod}</section>`}).join('')}
+</script>
+<script>
+/* Apoio ao celular: rótulos das colunas para os cartões, prévia de impressão, voltar ao topo e Sair. Não toca nas regras de cálculo. */
+(function(){
+ const H=document.documentElement,doc=document.getElementById('doc'),pms=document.getElementById('pms');
+ if(window.parent!==window)H.classList.add('emb');
+ function rotular(){
+  doc.querySelectorAll('table').forEach(t=>{
+   const hs=t.querySelectorAll('thead th');if(!hs.length)return;
+   const nomes=Array.from(hs).map(h=>h.textContent.trim());
+   t.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((td,i)=>{if(nomes[i]!==undefined)td.setAttribute('data-label',nomes[i])}))})}
+ new MutationObserver(rotular).observe(doc,{childList:true});rotular();
+ /* prévia de impressão: escala a folha A4 para a largura da tela */
+ function ajusta(){
+  const pv=pms.media==='all';H.classList.toggle('pv',pv);
+  if(pv&&H.clientWidth<=830){doc.style.zoom=Math.min(1,(H.clientWidth-16)/794)}else doc.style.zoom=''}
+ new MutationObserver(ajusta).observe(pms,{attributes:true,attributeFilter:['media']});
+ window.addEventListener('resize',ajusta);ajusta();
+ /* mensagem de impressão adequada ao celular/navegador */
+ const pgo=document.getElementById('pgo');
+ if(pgo)pgo.addEventListener('click',()=>{document.getElementById('msg').textContent='Se a janela de impressão não abrir, use o menu do navegador (Compartilhar ou Imprimir) e escolha Salvar como PDF.'});
+ /* aba ativa sempre visível na faixa de abas */
+ const tabs=document.getElementById('tabs');
+ function centra(){const b=tabs.querySelector('button.on');if(b&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+ tabs.addEventListener('click',()=>setTimeout(centra,30));
+ /* texto do envio de arquivo em telas de toque */
+ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){const dt=document.querySelector('.drop-t');if(dt)dt.innerHTML='Toque aqui para <u>escolher a planilha .xlsx</u>'}
+ /* voltar ao topo */
+ const topo=document.createElement('button');topo.id='topo';topo.type='button';topo.className='np';topo.setAttribute('aria-label','Voltar ao topo');topo.textContent='↑';
+ topo.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(topo);
+ window.addEventListener('scroll',()=>topo.classList.toggle('on',window.scrollY>600),{passive:true});
+ /* Sair (quando aberto pela tela de login) */
+ const sair=document.getElementById('sair');
+ if(sair)sair.onclick=()=>{try{window.parent.postMessage({sair:1},'*')}catch(e){}};
+})();
+</script><script>
+/* Painel BI (visão executiva). Somente leitura: usa os resultados já calculados pelo sistema (D, raw, CONFIG) e não altera regras nem dados. */
+(function(){
+ const H=document.documentElement,main=document.querySelector('main'),doc=document.getElementById('doc'),tabs=document.getElementById('tabs');
+ const bi=document.createElement('section');bi.id='bi';bi.hidden=true;bi.setAttribute('aria-label','Painel BI');main.insertBefore(bi,doc);
+ const btn=document.createElement('button');btn.id='tbi';btn.type='button';btn.dataset.bi='1';btn.textContent='Painel BI';tabs.appendChild(btn);
+ const CRS=['Crítica','Alta','Moderada','Baixa'],COR={'Crítica':'#B91C1C','Alta':'#B45309','Moderada':'#0369A1','Baixa':'#15803D'};
+ const F={cr:'',ie:'',m:'tx',srt:'sc',lim:10,guia:true};
+ const N=x=>Number(x||0).toLocaleString('pt-BR');
+ const PV=v=>(Math.round(v*10)/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+ const P=(a,b)=>b?PV(a/b*100):'–';
+ const pl=(n,a,b)=>n===1?a:b,id=s=>String(s.ie),mot=s=>String(s.mt||'').replace(/^[^:]+:\s*/,'');
+ const p2=x=>String(x).padStart(2,'0');
+ const ok=g=>g.reg>=CONFIG.minTx;
+
+ function agg(sel){
+  const g={n:0,reg:0,dis:0,at1:0,ing:0,pre:0,cre:0,ejm:0,ad:0,dp:0,nd:0,by:Array.from({length:10},()=>({n:0,d:0,a:0}))};
+  sel.forEach(s=>{g.n+=s.n;g.reg+=s.reg;g.dis+=s.dis;g.at1+=s.at1;g.ing+=s.ing;g.pre+=s.pab+s.pac;g.cre+=s.cab+s.cac;g.ejm+=s.ejm;g.ad+=s.ad;g.dp+=s.dp;g.nd+=s.nd;
+   for(let i=1;i<=9;i++){g.by[i].n+=s.by[i].n;g.by[i].d+=s.by[i].d;g.by[i].a+=s.by[i].a}});
+  g.fora=g.ing+g.pre+g.cre;g.tx=g.reg?Math.round(g.dis/g.reg*1000)/10:0;return g}
+
+ function topo(){
+  const mun=(document.getElementById('mun')||{}).value||'';
+  return `<div class="bi-top"><div><h2>Painel de gestão · Distorção idade × etapa</h2><p>${esc(mun||'Rede municipal')} · Censo Escolar ${AN()} · Emitido em ${new Date().toLocaleDateString('pt-BR')}</p></div></div>`}
+
+ function guia(){
+  const C=CONFIG,ex=5+C.idadeBase;
+  return `<details class="bi-t g"${F.guia?' open':''}><summary>Como ler este painel <span>(para todos os públicos – clique para abrir ou fechar)</span></summary>
+  <div class="gd"><div><b>1. Veja os números</b><p>Os cartões do topo resumem a rede: quantos estudantes estão matriculados e quantos estão com idade acima da esperada para a etapa.</p></div>
+  <div><b>2. Descubra onde está o problema</b><p>Os gráficos mostram quais escolas, anos e tipos de pendência concentram mais casos. Clique em uma fatia, barra ou escola para filtrar o painel; clique de novo para limpar.</p></div>
+  <div><b>3. Abra a escola</b><p>Na tabela final, use <i>Abrir anexo</i> para ver a lista de estudantes e as ações recomendadas para aquela escola.</p></div></div>
+  <dl class="gl">
+  <dt>Distorção idade-série (D.2)</dt><dd>Estudante com ${C.distAnos} anos ou mais acima da idade ideal da etapa. No Ensino Fundamental a idade ideal é o ano + ${C.idadeBase} (ex.: 5º ano → ${ex} anos). A idade é o ano do Censo menos o ano de nascimento.</dd>
+  <dt>Taxa D.2</dt><dd>Estudantes em distorção ÷ matrículas ativas do 1º ao 9º ano regular. Só é considerada com ao menos ${C.minTx} matrículas ativas no Fundamental regular.</dd>
+  <dt>Atraso de 1 ano</dt><dd>Alerta preventivo: estudante 1 ano acima da idade ideal. Ainda não é distorção.</dd>
+  <dt>Corte etário de ${p2(C.corteDia)}/${p2(C.corteMes)}</dt><dd>Data usada para calcular a idade na matrícula: o 1º ano pede ${C.idadeIng} anos; Pré I, ${C.preI}; Pré II, ${C.preII}. Quem está fora aparece como “fora do corte”.</dd>
+  <dt>Criticidade da escola</dt><dd><b class="Crítica">Crítica</b>: taxa ≥ ${C.critTx}% ou ${C.critN}+ estudantes em distorção. <b class="Alta">Alta</b>: taxa ≥ ${C.altaTx}%, ${C.altaN}+ em distorção ou estudantes de ${C.adulto}+ anos no regular. <b class="Moderada">Moderada</b>: qualquer outra pendência. <b class="Baixa">Baixa</b>: nenhuma pendência.</dd>
+  <dt>Matrícula ativa</dt><dd>Situação “Ativa” na planilha. Matrículas de AEE e de atividade complementar ficam de fora das contagens.</dd>
+  </dl></details>`}
+
+ function slicers(S,L){
+  const ch=(v,t,n)=>`<button type="button" class="bi-chip" data-a="cr" data-v="${v}" aria-pressed="${F.cr===v}">${t} <b>${n}</b></button>`;
+  const opts=`<option value="">Todas as escolas</option>`+L.map(s=>`<option value="${esc(id(s))}"${F.ie===id(s)?' selected':''}>${esc(s.nm)}</option>`).join('');
+  const fil=[];if(F.cr)fil.push('Criticidade = '+F.cr);if(F.ie){const s=S.find(x=>id(x)===F.ie);if(s)fil.push('Escola = '+esc(s.nm))}
+  return `<div class="bi-slicers"><div class="grp"><span class="bi-lbl">Criticidade</span>${ch('','Todas',S.length)}${CRS.map(c=>ch(c,c,S.filter(s=>s.cr===c).length)).join('')}</div>
+  <div class="grp"><label class="bi-lbl" for="bi-sel">Escola</label><select id="bi-sel">${opts}</select></div>
+  <button type="button" class="bi-chip" data-a="clear"${F.cr||F.ie?'':' disabled'}>Limpar filtros</button></div>
+  <p class="bi-fil" aria-live="polite">${fil.length?'Filtros ativos: '+fil.join(' · '):''}</p>`}
+
+ const kpi=(cls,t,v,s,x,tip)=>`<div class="bi-t bi-k ${cls||''}" title="${esc(tip||'')}"><span class="t">${t}</span><b>${v}</b><small>${s}</small>${x||''}</div>`;
+ function kpis(g,sel,S){
+  const C=CONFIG,mx=C.critTx*1.5,tOk=ok(g),st=!tOk?'':g.tx>=C.critTx?'er':g.tx>=C.altaTx?'wa':'ok';
+  const col={er:'#B91C1C',wa:'#B45309',ok:'#15803D','':'var(--mu)'}[st];
+  const gauge=`<div class="gg" aria-hidden="true"><i style="width:${tOk?Math.min(100,g.tx/mx*100):0}%;background:${col}"></i><u style="left:${C.altaTx/mx*100}%"></u><u style="left:${C.critTx/mx*100}%"></u></div><small>Referência: Alta ≥ ${C.altaTx}% · Crítica ≥ ${C.critTx}%${tOk?'':' · menos de '+C.minTx+' matrículas: taxa não classificada'}</small>`;
+  let k5;
+  if(F.ie&&sel[0]){const s=sel[0];k5=kpi(s.cr==='Crítica'?'er':s.cr==='Alta'?'wa':'ok','Criticidade da escola',s.cr,esc(mot(s)),'','Classificação da escola pelas regras do sistema.')}
+  else{const n=sel.filter(s=>s.cr==='Crítica'||s.cr==='Alta').length;k5=kpi(n?'er':'ok','Escolas Críticas + Altas',N(n),'de '+N(sel.length)+' '+pl(sel.length,'escola','escolas')+' na seleção','','Escolas que pedem ação prioritária.')}
+  return `<div class="bi-g">`+
+   kpi('','Matrículas ativas',N(g.n),'em '+N(sel.length)+' '+pl(sel.length,'escola','escolas'),'','Matrículas ativas (sem AEE e atividade complementar).')+
+   kpi('','Ensino Fundamental regular',N(g.reg),'base de cálculo da taxa D.2','','Matrículas ativas do 1º ao 9º ano regular.')+
+   kpi(g.dis?'wa':'ok','Estudantes em distorção',N(g.dis),C.distAnos+'+ anos acima da idade ideal','','Distorção idade-série (INEP D.2).')+
+   kpi(st,'Taxa D.2',tOk?PV(g.tx):'n/d',N(g.dis)+' de '+N(g.reg)+' estudantes',gauge,'Estudantes em distorção ÷ matrículas ativas do 1º ao 9º ano regular.')+
+   k5+
+   kpi(g.fora?'wa':'ok','Fora do corte de '+p2(C.corteDia)+'/'+p2(C.corteMes),N(g.fora),'1º ano '+N(g.ing)+' · Pré-escola '+N(g.pre)+' · Creche '+N(g.cre),'','Matrículas cuja idade em 31/03 não combina com a etapa.')+`</div>`}
+
+ function donut(S){
+  const tot=S.length||1,C=2*Math.PI*42;let off=0;
+  const parts=CRS.map(c=>({c,n:S.filter(s=>s.cr===c).length}));
+  const arcs=parts.filter(p=>p.n).map(p=>{const len=p.n/tot*C;
+   const el=`<circle class="sl" data-a="cr" data-v="${p.c}" role="button" tabindex="0" aria-label="${p.c}: ${p.n} escolas" cx="60" cy="60" r="42" fill="none" stroke="${COR[p.c]}" stroke-width="${F.cr===p.c?24:18}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" opacity="${F.cr&&F.cr!==p.c?.3:1}"><title>${p.c}: ${p.n} ${pl(p.n,'escola','escolas')}</title></circle>`;off+=len;return el}).join('');
+  const lg=parts.map(p=>`<button type="button" class="lg${F.cr===p.c?' on':''}${F.cr&&F.cr!==p.c?' dim':''}" data-a="cr" data-v="${p.c}" aria-pressed="${F.cr===p.c}"><span class="sw" style="background:${COR[p.c]}"></span>${p.c}<b>${p.n}</b><small>${P(p.n,S.length)}</small></button>`).join('');
+  return `<div class="bi-t w4"><h3>Escolas por criticidade <small>clique para filtrar</small></h3><div class="dnw"><svg class="dn" viewBox="0 0 120 120" role="img" aria-label="Escolas por criticidade"><circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="18"/>${arcs}<text class="n" x="60" y="62">${S.length}</text><text class="s" x="60" y="76">${pl(S.length,'escola','escolas')}</text></svg><div class="lgd">${lg}</div></div></div>`}
+
+ function top10(L){
+  const tx=F.m==='tx',C=CONFIG;
+  let R=tx?L.filter(s=>s.reg>=C.minTx).sort((a,b)=>b.tx-a.tx||b.dis-a.dis):L.filter(s=>s.dis>0).sort((a,b)=>b.dis-a.dis||b.tx-a.tx);
+  R=R.slice(0,10);const val=s=>tx?s.tx:s.dis,a=tx?C.altaTx:C.altaN,c=tx?C.critTx:C.critN,mx=Math.max(c,...R.map(val))*1.08||1;
+  const rows=R.map((s,i)=>{const on=F.ie===id(s),dim=F.ie&&!on;
+   return `<button type="button" class="r${on?' on':''}${dim?' dim':''}" data-a="ie" data-v="${esc(id(s))}" aria-pressed="${on}" title="${esc(s.nm)} · ${N(s.dis)} em distorção de ${N(s.reg)} · taxa ${PV(s.tx)} · ${s.cr}"><span class="l"><i>${i+1}</i>${esc(s.nm)}</span><span class="tr ref" style="--a:${a/mx*100}%;--c:${c/mx*100}%"><span class="f" style="width:${val(s)/mx*100}%;background:${COR[s.cr]}"></span></span><span class="v">${tx?PV(s.tx):N(s.dis)}</span></button>`}).join('');
+  const seg=`<span class="bi-seg"><button type="button" class="bi-chip" data-a="m" data-v="tx" aria-pressed="${tx}">Taxa D.2</button><button type="button" class="bi-chip" data-a="m" data-v="n" aria-pressed="${!tx}">Nº de estudantes</button></span>`;
+  return `<div class="bi-t w8"><h3>10 escolas com maior ${tx?'taxa D.2':'número de estudantes em distorção'} ${seg}</h3><div class="bl">${rows||'<p class="note">Nenhuma escola com dados para este indicador na seleção.</p>'}</div><p class="note">Linhas tracejadas: limite de <b>Alta</b> (${a}${tx?'%':''}) e de <b>Crítica</b> (${c}${tx?'%':''}). Cor da barra = criticidade da escola.${tx?' Só entram escolas com ao menos '+C.minTx+' matrículas no Fundamental regular.':''}</p></div>`}
+
+ function anos(g,esc1){
+  const rows=[];for(let n=1;n<=9;n++){const b=g.by[n];rows.push({n,m:b.n,d:b.d,t:b.n?b.d/b.n*100:0})}
+  const avg=g.reg?g.dis/g.reg*100:0,mx=Math.max(...rows.map(r=>r.t),avg,1),top=rows.reduce((p,r)=>r.t>p.t?r:p,rows[0]);
+  const lab=r=>!r.m?'–':r.t<10?PV(r.t):Math.round(r.t)+'%';
+  const cols=rows.map(r=>`<div class="c" title="${r.n}º ano: ${N(r.d)} em distorção de ${N(r.m)} matrículas (${r.m?PV(r.t):'–'})"><span>${lab(r)}</span><i class="${r===top&&r.t>0?'mx':''}" style="--h:${r.t/mx}"></i></div>`).join('');
+  return `<div class="bi-t w7"><h3>Taxa D.2 por ano do Fundamental <small>onde a distorção se concentra</small></h3><div class="yc">${cols}<div class="avg" style="--g:${avg/mx}"><em>${esc1}: ${PV(avg)}</em></div></div><div class="yl">${rows.map(r=>`<span>${r.n}º</span>`).join('')}</div><p class="note">Barra vermelha = ano com maior taxa. Linha tracejada = taxa média da seleção. Passe o mouse (ou toque) na barra para ver os números.</p></div>`}
+
+ function barras(tit,list,note,w){
+  const mx=Math.max(1,...list.map(x=>x[1])),rows=list.map(x=>`<div class="r"><span class="l">${x[0]}</span><span class="tr"><span class="f" style="width:${x[1]/mx*100}%;background:${x[2]}"></span></span><span class="v">${N(x[1])}</span></div>`).join('');
+  return `<div class="bi-t ${w}"><h3>${tit}</h3><div class="bl">${rows||'<p class="note">Nenhuma pendência na seleção.</p>'}</div>${note?`<p class="note">${note}</p>`:''}</div>`}
+
+ function pend(g){
+  const C=CONFIG,l=[['Distorção idade-série ('+C.distAnos+'+ anos)',g.dis,'#B91C1C'],['Atraso de 1 ano (alerta)',g.at1,'#B45309'],['1º ano abaixo do corte',g.ing,'#0369A1'],['Pré-escola fora do corte',g.pre,'#0369A1'],['Creche fora do corte',g.cre,'#0369A1'],['EJA abaixo da idade mínima',g.ejm,'#7C3AED'],[C.adulto+'+ anos no regular',g.ad,'#7C3AED'],['Duplicidade de matrícula',g.dp,'#475569'],['Distorção sem matrícula ativa',g.nd,'#475569']].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  return barras('Tipos de pendência encontrados <small>nº de estudantes</small>',l,'Um mesmo estudante pode aparecer em mais de um tipo. Detalhes por escola no anexo.','w6')}
+
+ function comp(sel){
+  const ids=new Set(sel.map(id)),a=raw.filter(r=>r.at&&!r.conc&&ids.has(String(r.ie))),c={};
+  a.forEach(r=>{const k=r.g=='EI'?(r.cr?'Creche / Maternal':'Pré-escola'):r.reg?'Fundamental regular (1º–9º)':r.g=='EJA'?'EJA':'Outras etapas';c[k]=(c[k]||0)+1});
+  const l=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(x=>[esc(x[0])+' · '+P(x[1],a.length),x[1],'var(--ac)']);
+  return barras('Composição das matrículas ativas <small>por etapa</small>',l,'Total: '+N(a.length)+' matrículas ativas.','w6')}
+
+ function leitura(g,sel,S,esc1){
+  const C=CONFIG,L=[];
+  if(!g.reg)L.push('Não há matrículas ativas do Fundamental regular nesta seleção.');
+  else{L.push(`${F.ie?'Na escola selecionada':F.cr?'Nas escolas selecionadas':'Na rede'}, <b>${N(g.dis)}</b> de ${N(g.reg)} estudantes do 1º ao 9º ano regular estão em distorção idade-série: taxa D.2 de <b>${PV(g.tx)}</b>.`);
+   L.push(!ok(g)?`Há menos de ${C.minTx} matrículas no Fundamental regular, então a taxa não entra na classificação de criticidade.`:g.tx>=C.critTx?`Nível <b>crítico</b>: a partir de ${C.critTx}%, limite usado para classificar escolas como Críticas.`:g.tx>=C.altaTx?`Nível de <b>alerta</b>: a partir de ${C.altaTx}%, limite usado para classificar escolas como Altas.`:`Abaixo do limite de alerta (${C.altaTx}%) usado para classificar escolas.`)}
+  if(!F.ie){const n=x=>S.filter(s=>s.cr===x).length;L.push(`Entre as ${S.length} escolas da rede: <b>${n('Crítica')}</b> ${pl(n('Crítica'),'Crítica','Críticas')}, <b>${n('Alta')}</b> ${pl(n('Alta'),'Alta','Altas')}, ${n('Moderada')} Moderadas e ${n('Baixa')} Baixas. Comece pelas Críticas e Altas.`)}
+  const ini={n:0,d:0},fin={n:0,d:0};for(let i=1;i<=9;i++){const t=i<=5?ini:fin;t.n+=g.by[i].n;t.d+=g.by[i].d}
+  if(ini.n&&fin.n){let m=1;for(let i=2;i<=9;i++)if(g.by[i].n&&g.by[i].d/g.by[i].n>(g.by[m].n?g.by[m].d/g.by[m].n:0))m=i;
+   L.push(`O ano com maior taxa é o <b>${m}º</b> (${P(g.by[m].d,g.by[m].n)}). Anos finais (6º–9º): ${P(fin.d,fin.n)}; anos iniciais (1º–5º): ${P(ini.d,ini.n)}.`)}
+  if(g.fora)L.push(`<b>${N(g.fora)}</b> ${pl(g.fora,'matrícula está','matrículas estão')} fora do corte etário de ${p2(C.corteDia)}/${p2(C.corteMes)}: conferir data de nascimento e etapa no Educacenso.`);
+  if(g.ad)L.push(`<b>${N(g.ad)}</b> ${pl(g.ad,'estudante tem','estudantes têm')} ${C.adulto} anos ou mais no ensino regular: avaliar migração voluntária para a EJA.`);
+  if(g.dp)L.push(`<b>${N(g.dp)}</b> ${pl(g.dp,'estudante com','estudantes com')} duplicidade de matrícula: corrigir no Educacenso.`);
+  L.push('Para ver os estudantes e as ações recomendadas, clique em uma escola e use <i>Abrir anexo</i> na tabela abaixo.');
+  return `<div class="bi-t w5"><h3>Leitura do painel <small>em linguagem simples</small></h3><ul class="ins">${L.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`}
+
+ function ranking(L){
+  const C=CONFIG,tv=s=>s.reg>=C.minTx?s.tx:-1;
+  let R=L.slice();if(F.srt==='tx')R.sort((a,b)=>tv(b)-tv(a)||b.dis-a.dis);else if(F.srt==='dis')R.sort((a,b)=>b.dis-a.dis||b.tx-a.tx);
+  if(F.ie){const i=R.findIndex(s=>id(s)===F.ie);if(i>0)R.unshift(R.splice(i,1)[0])}
+  const sh=R.slice(0,F.lim),mxv=C.critTx*1.5;
+  const seg=['sc|Prioridade','tx|Taxa D.2','dis|Nº em distorção'].map(x=>{const[k,t]=x.split('|');return `<button type="button" class="bi-chip" data-a="srt" data-v="${k}" aria-pressed="${F.srt===k}">${t}</button>`}).join('');
+  const tr=sh.map((s,i)=>{const o=ok({reg:s.reg}),on=F.ie===id(s);
+   return `<tr class="${on?'on':''}"><td data-label="#">${i+1}</td><td data-label="Escola"><button type="button" class="lk" data-a="ie" data-v="${esc(id(s))}">${esc(s.nm)}</button><small>INEP ${esc(id(s))}</small></td><td data-label="Matrículas ativas">${N(s.n)}</td><td data-label="Fund. regular">${N(s.reg)}</td><td data-label="Em distorção">${N(s.dis)}</td><td data-label="Taxa D.2">${PV(s.tx)}${o?'':'*'}<span class="mb"><i style="width:${Math.min(100,s.tx/mxv*100)}%;background:${COR[s.cr]}"></i></span></td><td data-label="Criticidade"><b class="${s.cr}">${s.cr}</b></td><td data-label="Principal motivo">${esc(mot(s))}</td><td data-label="">${window.SNAPABAS&&window.SNAPABAS.indexOf('anexos')<0?'':`<button type="button" class="bi-chip" data-a="open" data-v="${esc(id(s))}">Abrir anexo</button>`}</td></tr>`}).join('');
+  return `<div class="bi-t w12"><h3>Escolas prioritárias <small>${N(R.length)} ${pl(R.length,'escola','escolas')} na seleção</small><span class="bi-seg"><span class="bi-lbl" style="align-self:center">Ordenar por</span>${seg}</span></h3>
+  <div class="tw"><table class="bi-tb"><thead><tr><th>#</th><th>Escola</th><th>Matrículas ativas</th><th>Fund. regular</th><th>Em distorção</th><th>Taxa D.2</th><th>Criticidade</th><th>Principal motivo</th><th>Ação</th></tr></thead><tbody>${tr}</tbody></table></div>
+  ${R.length>F.lim?`<div class="bi-more"><button type="button" class="bi-chip" data-a="more">Mostrar mais ${Math.min(10,R.length-F.lim)}</button></div>`:''}
+  <p class="note">* Menos de ${C.minTx} matrículas no Fundamental regular: a taxa é mostrada, mas não entra na classificação de criticidade.</p></div>`}
+
+ function draw(){
+  if(!D){bi.innerHTML=`<div class="bi-t bi-vazio"><b>Nenhum dado carregado ainda.</b><p>Importe a planilha .xlsx de matrículas no topo da página para gerar o painel.</p></div>`;return}
+  const S=D.S,L=F.cr?S.filter(s=>s.cr===F.cr):S;
+  if(F.ie&&!L.some(s=>id(s)===F.ie))F.ie='';
+  const sel=F.ie?L.filter(s=>id(s)===F.ie):L,g=agg(sel),e1=F.ie?'Escola':'Média da seleção';
+  const banner=(typeof bn==='function')?bn():'';
+  bi.innerHTML=topo()+banner+guia()+slicers(S,L)+kpis(g,sel,S)+
+   `<div class="bi-g">${donut(S)}${top10(L)}${leitura(g,sel,S,F.ie?'Escola':'Seleção')}${anos(g,e1)}${pend(g)}${comp(sel)}</div>`+ranking(L)}
+
+ function mostrar(){H.classList.add('bi');bi.hidden=false;Array.from(tabs.children).forEach(b=>b.classList.remove('on'));btn.classList.add('on');draw()}
+ function ocultar(){H.classList.remove('bi');bi.hidden=true;btn.classList.remove('on')}
+ btn.addEventListener('click',()=>{mostrar();window.scrollTo(0,0)});
+ tabs.addEventListener('click',e=>{if(e.target!==btn&&e.target.dataset&&e.target.dataset.t)ocultar()});
+
+ function agir(a,v){
+  if(a==='cr')F.cr=F.cr===v?'':v;
+  else if(a==='ie')F.ie=F.ie===v?'':v;
+  else if(a==='ie-sel')F.ie=v;
+  else if(a==='m')F.m=v;
+  else if(a==='srt')F.srt=v;
+  else if(a==='more')F.lim+=10;
+  else if(a==='clear'){F.cr='';F.ie=''}
+  else if(a==='open'){if(window.SNAPABAS&&window.SNAPABAS.indexOf('anexos')<0)return;ocultar();tab='anexos';$('#bq').value='';$('#sel').value=v;render();window.scrollTo(0,0);return}
+  if(a==='cr'||a==='clear')F.lim=10;
+  draw()}
+ bi.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(!t||t.tagName==='SELECT')return;
+  const a=t.dataset.a,v=t.dataset.v;agir(a,v);
+  const n=bi.querySelector(`[data-a="${a}"][data-v="${v}"]`);if(n)n.focus({preventScroll:true})});
+ bi.addEventListener('change',ev=>{if(ev.target.id==='bi-sel'){agir('ie-sel',ev.target.value);const n=document.getElementById('bi-sel');if(n)n.focus({preventScroll:true})}});
+ bi.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.a&&ev.target.tagName!=='BUTTON'&&ev.target.tagName!=='SELECT'){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ bi.addEventListener('toggle',ev=>{if(ev.target.matches&&ev.target.matches('details.g'))F.guia=ev.target.open},true);
+
+ /* abre o painel automaticamente na primeira importação e o mantém atualizado quando os dados mudam */
+ let aberto=false;
+ new MutationObserver(()=>{if(H.classList.contains('bi')){Array.from(tabs.children).forEach(b=>{if(b!==btn)b.classList.remove('on')});btn.classList.add('on');draw()}else if(D&&!aberto&&!H.classList.contains('embp')){aberto=true;mostrar()}}).observe(doc,{childList:true});
+ draw();
+})();
+</script>
+<script>
+/* Modo embutido: recebe comandos do Painel de Relatórios (abrir aba, escola, ano, imprimir, zoom) e informa o estado da base. Não altera regras nem cálculos. */
+(function(){
+ const fe=window.frameElement;if(!(fe&&fe.dataset&&fe.dataset.embed))return;
+ const H=document.documentElement,doc=document.getElementById('doc'),g2=document.querySelector('.grid2');
+ H.classList.add('embp');
+ const bar=document.createElement('div');bar.className='embbar np';bar.innerHTML='<span id="embst" role="status"></span><button type="button" id="embtog">Importar ou trocar planilha</button>';
+ g2.parentNode.insertBefore(bar,g2);
+ const st=document.getElementById('embst'),pend={escola:'all'};let ult='';
+ document.getElementById('embtog').onclick=()=>H.classList.toggle('mostra');
+ function aplicaEscola(){const s=document.getElementById('sel');if(!D||!s)return;const v=pend.escola||'all';if(s.value!==v&&Array.from(s.options).some(o=>o.value===v)){s.value=v;render()}}
+ function situacao(){
+  H.classList.toggle('tem',!!D);st.textContent=D?'Base carregada: '+raw.length+' registros.':'Nenhuma planilha importada.';
+  const tm={};if(D)raw.forEach(r=>{if(r.at&&!r.conc&&r.g=='EI'&&r.tu)(tm[r.ie]=tm[r.ie]||new Set()).add(String(r.tu))});
+  const esc2=D?D.S.map(s=>({id:String(s.ie),nome:s.nm,turmas:Array.from(tm[s.ie]||[]).sort()})).sort((a,b)=>a.nome.localeCompare(b.nome)):[];
+  const j=JSON.stringify([!!D,D?raw.length:0,esc2.length,esc2.reduce((a,e)=>a+e.turmas.length,0)]);
+  if(j!==ult){ult=j;parent.postMessage({tipo:'dados',tem:!!D,n:D?raw.length:0,escolas:esc2},'*')}
+  if(D)aplicaEscola()}
+ new MutationObserver(situacao).observe(doc,{childList:true});situacao();
+ window.addEventListener('message',e=>{
+  if(e.source!==parent)return;const m=e.data||{};
+  if(m.ano){const a=document.getElementById('ano');if(String(m.ano)!==a.value){a.value=m.ano;a.dispatchEvent(new Event('change'))}}
+  if('escola' in m)pend.escola=m.escola||'all';
+  if('turma' in m)window.__turma=m.turma||'';
+  if(m.zoom)document.body.style.zoom=m.zoom;
+  if(m.importar)H.classList.add('mostra');
+  if(m.abrir){if(window.SNAPABAS&&window.SNAPABAS.indexOf(m.abrir)<0)return;aplicaEscola();
+   if(m.abrir==='bi'){const b=document.getElementById('tbi');if(b)b.click()}
+   else{const b=document.querySelector('#tabs [data-t="'+m.abrir+'"]');if(b)b.click()}}
+  if(m.print&&!H.classList.contains('noprint')){try{window.print()}catch(x){}}});
+})();
+</script><script>
+/* Modo consulta e publicação: recebe do painel a cópia filtrada (já enviada pelo servidor) e a processa com o MESMO importador e as MESMAS regras do sistema. Não altera cálculos. */
+(function(){
+ const fe=window.frameElement;if(!(fe&&fe.dataset&&fe.dataset.embed))return;
+ const H=document.documentElement,HD=['INEP ESCOLA','ESCOLA','INEP ALUNO','ALUNOS','DATA DE NASCIMENTO','TURMA','ETAPA MATRICULA','SITUACAO DA MATRICULA'];
+ window.SNAPABAS=null;
+ function marca(txt){
+  const t=String(txt).replace(/[<>&"']/g,' ');
+  const svg="<svg xmlns='http://www.w3.org/2000/svg' width='440' height='240'><text x='20' y='150' transform='rotate(-24 220 120)' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='#0F172A' fill-opacity='0.15'>"+t+"</text></svg>";
+  const old=document.getElementById('wm');if(old)old.remove();
+  const d=document.createElement('div');d.id='wm';d.setAttribute('aria-hidden','true');
+  d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
+  document.body.appendChild(d)}
+ function aplicaSnap(sn){
+  window.SNAPABAS=sn.abas||[];H.classList.add('vw');
+  H.classList.toggle('noexp',!(sn.perm&&sn.perm.exportar));H.classList.toggle('noprint',!(sn.perm&&sn.perm.imprimir));
+  const a=sn.app||{};['ano','mun','nof','prz','sig'].forEach(k=>{const e=document.getElementById(k);if(e&&a[k])e.value=a[k]});
+  if(sn.config){try{Object.assign(CONFIG,normCfg(sn.config).r);document.getElementById('cfg').value=JSON.stringify(CONFIG,null,1);prm()}catch(x){}} /* só em memória: não grava no navegador de quem consulta */
+  const rows=(sn.rows||[]).map(r=>r.map(x=>x==null?'':String(x)));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([HD].concat(rows)),'Dados');
+  WB=wb;carregar(wb);
+  if(sn.perm&&sn.perm.marca!==false&&sn.marca)marca(sn.marca)}
+ document.addEventListener('keydown',e=>{if(H.classList.contains('noprint')&&(e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='p'){e.preventDefault();e.stopPropagation()}},true);
+ ['copy','cut','contextmenu','dragstart'].forEach(n=>document.addEventListener(n,e=>{if(H.classList.contains('noexp'))e.preventDefault()}));
+ window.addEventListener('message',e=>{
+  if(e.source!==parent)return;const m=e.data||{};
+  if(m.snap)aplicaSnap(m.snap);
+  if(m.pedirRows){
+   const rows=(typeof raw!=='undefined'&&raw&&raw.length)?raw.map(r=>[r.ie,r.es,r.ia,r.nm,r.nb,r.tu,r.et,r.st]):[],g=id=>(document.getElementById(id)||{}).value||'';
+   parent.postMessage({tipo:'rows',id:m.pedirRows,rows,app:{ano:g('ano'),mun:g('mun'),nof:g('nof'),prz:g('prz'),sig:g('sig')},config:CONFIG},'*')}});
+})();
+</script><script>/* ARQUIVO:app@2026-12-15.3 */window.__ARQUIVO_APP='ARQUIVO:app@2026-12-15.3';</script></body></html>

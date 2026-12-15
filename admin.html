@@ -1,0 +1,279 @@
+<!-- ARQUIVO:admin@2026-12-15.3 -->
+<style>
+.adm-t{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.adm-t button{min-height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--ln);background:#fff;font-weight:700;color:var(--mu)}
+.adm-t button[aria-pressed=true]{background:var(--az);border-color:var(--az);color:#fff}
+.wz{padding:18px;margin:0 0 14px}
+.wz h3{display:flex;align-items:center;gap:12px;font-size:18px;margin:0 0 4px}
+.wz h3 b{width:32px;height:32px;border-radius:50%;background:var(--az);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.wz .hint{color:var(--mu);margin:0 0 12px 44px;font-size:14.5px}
+.wz .in{margin-left:44px}
+.ck{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.35}
+.ck:hover{background:#F1F5F9}.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--az);flex:none}
+.ck small{display:block;color:var(--mu)}
+.gr{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.gr>.ck:first-child{font-weight:700}
+.gr .its{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 12px;margin-left:30px}
+.escl{max-height:300px;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:4px}
+.wz input[type=text],.wz input[type=date],.wz input[type=search],.adm-f input[type=text]{min-height:48px;width:100%;padding:0 12px;border:1px solid #CBD5E1;border-radius:12px;font:inherit}
+.wz .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lock{display:flex;gap:10px;align-items:flex-start;background:#F1F5F9;border-radius:10px;padding:10px 12px;color:var(--mu);font-size:14.5px;margin:6px 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 12px}
+.sum div{background:#F1F5F9;border-radius:12px;padding:12px;text-align:center}.sum b{display:block;font-size:26px}.sum span{color:var(--mu);font-size:13.5px}
+.avs{background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14.5px}
+.erro{background:#FEE2E2;border:1px solid #FCA5A5;border-radius:12px;padding:10px 12px;margin:6px 0;color:#991B1B;font-size:14.5px}
+.sbox{background:#ECFDF5;border:2px solid var(--vd);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.sbox code,.cv code{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;background:#fff;border:1px dashed var(--vd);border-radius:8px;padding:4px 10px;display:inline-block;margin:4px 0}
+.cv{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin:0 0 14px}
+.cv textarea{width:100%;min-height:190px;border:1px solid #CBD5E1;border-radius:10px;padding:10px;font:inherit;font-size:14.5px;margin:8px 0}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#E8EDF4;color:var(--mu)}
+.pill.ok{background:#D1FAE5;color:#065F46}.pill.wa{background:#FEF3C7;color:#92400E}.pill.er{background:#FEE2E2;color:#991B1B}
+.sc{padding:16px 18px;margin:0 0 12px}.sc h3{font-size:18px;margin:6px 0}.sc .tags{display:flex;flex-wrap:wrap;gap:6px}.sc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sc .acts .btn{min-height:44px;padding:0 14px;font-size:14.5px}
+.btn-er{background:#fff;color:#B91C1C;border-color:#B91C1C}.btn-er:hover{background:#B91C1C;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}.tbl th{color:var(--mu);font-size:13px}
+.adm-f{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;padding:16px;margin:0 0 14px}
+.adm-f label{display:block;font-weight:700;font-size:14px;color:var(--mu);margin:0 0 4px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.mtp{max-width:440px;margin:0 auto;padding:22px 18px;text-align:center;background:#fff;border:1px solid var(--ln);border-radius:16px}
+.mtp svg{width:120px;height:90px}.mtp h2{font-size:21px;margin:6px 0}.mtp p{white-space:pre-line;color:var(--ink)}
+.mtp-p{display:inline-block;margin:6px 0;padding:8px 14px;border-radius:12px;background:#EFF4FF;color:#1E3A8A;font-weight:700}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fr label{display:block;font-weight:700;font-size:14px;margin:0 0 4px}
+.fr input,.fr textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:12px;font:inherit}.fr textarea{min-height:110px;resize:vertical}.fr .full{grid-column:1/-1}
+.mbig{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+@media (max-width:900px){
+ .fr{grid-template-columns:1fr}
+ .wz .hint,.wz .in{margin-left:0}.wz .row2,.adm-f{grid-template-columns:1fr}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl thead{display:none}
+ .tbl tr{border:1px solid var(--ln);border-radius:12px;margin:0 0 10px;padding:4px 0;background:#fff}.tbl td{border:0;padding:5px 12px}
+ .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mu)}
+}
+</style>
+<script>
+/* Módulo de administração (entregue só ao MASTER): compartilhar relatórios, usuários e auditoria. O servidor confere o perfil em toda chamada. */
+(function(P){
+ /* ARQUIVO:admin@2026-12-15.3 */
+ window.__ARQUIVO_ADMIN='ARQUIVO:admin@2026-12-15.3';
+ if(!P||!P.AC||!P.rpc){document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;top:0;left:0;right:0;z-index:99;background:#FEE2E2;color:#991B1B;padding:12px 16px;font:15px sans-serif">O módulo de administração foi carregado fora do painel. Confira se cada arquivo do projeto tem o conteúdo certo (painel, admin, app, login).</div>');return}
+ const {AC,rpc,toast,esc,ic,N,go,S,pedirBase,$}=P;
+ const GR=[
+  {t:'Pareceres Pedagógicos',i:[['pei','Parecer Educação Infantil (técnico: idade × etapa)'],['peiind','Pareceres individualizados – Educação Infantil (por criança)'],['peidesc','Parecer descritivo – Educação Infantil (por criança)'],['pareceres','Pareceres (Anos Iniciais, Anos Finais e EJA)'],['pindiv','Pareceres individualizados (técnicos, por escola)'],['pdesc','Parecer descritivo (técnico)']]},
+  {t:'Censo e Matrículas',i:[['validacao','Validação da base'],['geral','Relatório geral'],['anexos','Anexos por escola'],['alunos','Alunos por nível']]},
+  {t:'Gestão, Riscos e Indicadores',i:[['risco','Riscos e impactos'],['resumo','Quadro-resumo executivo'],['testes','Testes e referências'],['saeb','SAEB/IDEB']]},
+  {t:'Documentos e Reuniões',i:[['oficio','Ofício circular'],['roteiro','Roteiro de reunião']]},
+  {t:'Visão executiva',i:[['bi','Painel BI']]}];
+ const NOMES=['anexos','pindiv','pareceres','pdesc','pei','peiind','peidesc','validacao'];
+ const EV={LOGIN_OK:'Entrou no sistema',LOGIN_FALHA:'Tentativa de login errada',LOGIN_BLOQUEADO:'Login bloqueado (muitas tentativas)',TROCA_SENHA:'Trocou a senha',CODIGO_OK:'Entrou com código',CODIGO_FALHA:'Código errado',CODIGO_BLOQUEADO:'Código bloqueado',ABRIR_COMPART:'Abriu um compartilhamento',ABRIR_RELATORIO:'Abriu um relatório',ADM_USUARIO_CRIADO:'Criou usuário',ADM_USUARIO_BLOQUEADO:'Bloqueou usuário',ADM_USUARIO_LIBERADO:'Liberou usuário',ADM_SENHA_REDEFINIDA:'Redefiniu senha',ADM_COMPART_PUBLICADO:'Publicou compartilhamento',ADM_COMPART_ATUALIZADO:'Atualizou compartilhamento',ADM_COMPART_PAUSADO:'Pausou compartilhamento',ADM_COMPART_REATIVADO:'Reativou compartilhamento',ADM_COMPART_EXCLUIDO:'Excluiu compartilhamento',ADM_CODIGO_RENOVADO:'Gerou novo código',INSTALADO:'Sistema instalado',MASTER_REDEFINIDO:'Senha do MASTER redefinida',MASTER_SENHA_DEFINIDA:'Senha do MASTER definida',PRIMEIRO_ACESSO:'Criou a própria senha (primeiro acesso)',PRIMEIRO_ACESSO_NEGADO:'Primeiro acesso negado',ADM_ACESSO_REABERTO:'Reabriu o primeiro acesso',LOGIN_MANUTENCAO:'Tentativa barrada pela manutenção',ADM_MANUTENCAO:'Alterou o modo manutenção'};
+ const A={tab:'comp',lista:null,users:null,aud:null,audF:'',wiz:null,base:null,baseErro:'',aviso:null,senha:null,convite:null,conf:null,url:'',carr:{},man:null,mf:null,mprev:false};
+ const D2=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'';
+ const abaNome={};GR.forEach(g=>g.i.forEach(x=>abaNome[x[0]]=x[1]));
+
+ function novoWiz(c){return{id:c?c.id:'',nome:c?c.nome:'',abas:new Set(c?c.abas:[]),modo:c&&c.escolas!=='todas'?'lista':'todas',esc:new Set(c&&c.escolas!=='todas'?c.escolas:[]),busca:'',
+  perm:{imprimir:c?!!c.perm.imprimir:false,exportar:c?!!c.perm.exportar:false,marca:c?c.perm.marca!==false:true},anon:c?!!c.anonimizar:false,dest:c?c.dest.tipo:'usuarios',ids:new Set(c&&c.dest.ids||[]),validade:c?c.validade:'',novoCodigo:false}}
+
+ /* ---------- carga de dados ---------- */
+ function carregaLista(){A.carr.l=1;return rpc('admListar').then(r=>{A.lista=r.compart;A.users=r.usuarios;A.url=r.url||P.admUrl();A.carr.l=0;redesenha()}).catch(e=>{A.carr.l=0;A.aviso={t:'er',m:e.message};redesenha()})}
+ function carregaAud(){A.carr.a=1;return rpc('admAuditoria',400).then(r=>{A.aud=r.eventos;A.carr.a=0;redesenha()}).catch(e=>{A.carr.a=0;A.aviso={t:'er',m:e.message};redesenha()})}
+ function carregaBase(){
+  A.carr.b=1;A.baseErro='';
+  return pedirBase().then(d=>{A.carr.b=0;
+   if(!d.rows||!d.rows.length){A.base=null;A.baseErro='Ainda não há planilha importada neste navegador.';redesenha();return}
+   const m={};d.rows.forEach(r=>{const e=m[r[0]]=m[r[0]]||{ie:r[0],nm:r[1]||('Escola '+r[0]),al:new Set()};e.al.add(r[2]||(r[3]+'|'+r[4]))});
+   const escolas=Object.values(m).map(e=>({ie:e.ie,nm:e.nm,n:e.al.size})).sort((a,b)=>a.nm.localeCompare(b.nm));
+   A.base={rows:d.rows,app:d.app||{},config:d.config||null,escolas};redesenha()
+  }).catch(e=>{A.carr.b=0;A.baseErro=e.message;redesenha()})}
+ window.admDepois=function(){
+  if(!A.lista&&!A.carr.l)carregaLista();
+  if(A.tab==='aud'&&!A.aud&&!A.carr.a)carregaAud();
+  if(A.tab==='manut'&&!A.man&&!A.carr.m)carregaMan();
+  if(A.tab==='comp'&&A.wiz&&!A.base&&!A.carr.b&&!A.baseErro)carregaBase()}
+
+ /* ---------- visões ---------- */
+ const chk=(w,v,on,txt,extra)=>`<label class="ck"><input type="checkbox" data-w="${w}" value="${esc(v)}"${on?' checked':''}><span>${txt}${extra?`<small>${extra}</small>`:''}</span></label>`;
+ const rad=(w,v,on,txt,extra)=>`<label class="ck"><input type="radio" name="r_${w}" data-w="${w}" value="${esc(v)}"${on?' checked':''}><span>${txt}${extra?`<small>${extra}</small>`:''}</span></label>`;
+ const st=c=>c.expirado?['Vencido','er']:c.status==='PAUSADO'?['Pausado','wa']:['Ativo','ok'];
+
+ window.vAdmin=function(){
+  const tb=[['comp','Compartilhar'],['usu','Usuários'],['manut','Manutenção'],['aud','Auditoria']].map(([k,t])=>`<button type="button" data-act="a_tab" data-v="${k}" aria-pressed="${A.tab===k}">${t}</button>`).join('');
+  const av=A.aviso?`<div class="${A.aviso.t==='er'?'erro':'avs'}" role="alert">${esc(A.aviso.m)}</div>`:'';
+  const sn=A.senha?`<div class="sbox" role="status"><b>${esc(A.senha.titulo)}</b><p style="margin:6px 0">Você <b>não precisa enviar senha</b>. A própria pessoa cria a senha no primeiro acesso, até <b>${D2(A.senha.ate)}</b>. Envie a orientação abaixo:</p><textarea readonly id="sgt" style="width:100%;min-height:150px;border:1px solid #CBD5E1;border-radius:10px;padding:10px;font:inherit;font-size:14.5px">${esc(A.senha.texto)}</textarea><div class="bar2"><button class="btn btn-az" type="button" data-act="a_copia" data-v="${esc(A.senha.texto)}">Copiar orientação</button> <button class="btn btn-gh" type="button" data-act="a_fechasenha">Fechar</button></div></div>`:'';
+  let corpo='';
+  if(A.tab==='comp')corpo=A.wiz?vWiz():vLista();else if(A.tab==='usu')corpo=vUsu();else if(A.tab==='manut')corpo=vManut();else corpo=vAud();
+  return `<div class="hd"><div><h1 tabindex="-1">Compartilhar e administrar</h1><p class="sub">Você decide quem vê o quê. Os dados que não forem liberados nem chegam à outra pessoa.</p></div></div><div class="bar"><button class="btn btn-voltar" type="button" data-act="voltar">${ic('left')}Voltar ao painel</button></div><div class="adm-t" role="tablist">${tb}</div>${av}${sn}${corpo}`}
+
+ function vLista(){
+  const cv=A.convite?`<div class="cv"><b>Convite pronto para copiar</b><textarea readonly id="cvt">${esc(A.convite.texto)}</textarea><button class="btn btn-az" type="button" data-act="a_copia" data-v="${esc(A.convite.texto)}">Copiar convite</button> <button class="btn btn-gh" type="button" data-act="a_fechacv">Fechar</button>${A.convite.codigo?`<p class="note">Código de acesso: <code>${esc(A.convite.codigo)}</code> (aparece só agora; guarde-o).</p>`:''}</div>`:'';
+  if(!A.lista)return cv+`<div class="card wz">Carregando…</div>`;
+  const us={};(A.users||[]).forEach(u=>us[u.id]=u.nome);
+  const cards=A.lista.map(c=>{const[s,k]=st(c),d=c.dest||{};
+   const para=d.tipo==='codigo'?'Quem tiver o código':d.tipo==='todos'?'Todos os usuários cadastrados':(d.ids||[]).map(i=>us[i]||'(removido)').join(', ');
+   const cf=A.conf&&A.conf.id===c.id?`<div class="avs" role="alert">${A.conf.acao==='exc'?'Excluir este compartilhamento e a cópia dos dados? Não dá para desfazer.':'Gerar um novo código? O código atual deixa de valer.'} <button class="btn btn-er" type="button" data-act="a_ok" data-v="${esc(c.id)}">Sim, confirmar</button> <button class="btn btn-gh" type="button" data-act="a_nao">Cancelar</button></div>`:'';
+   return `<article class="card sc"><div class="tags"><span class="pill ${k}">${s}</span><span class="pill">${c.perm.imprimir?'Consulta e impressão':'Somente consulta'}</span>${c.perm.exportar?'<span class="pill">Pode copiar</span>':''}${c.perm.marca!==false?'<span class="pill">Marca d\'água</span>':''}${c.anonimizar?'<span class="pill">Só iniciais</span>':''}</div>
+   <h3>${esc(c.nome)}</h3><p class="sub">Para: ${esc(para||'—')}<br>${c.nEscolas} ${c.nEscolas===1?'escola':'escolas'} · ${N(c.nAlunos)} alunos · ${N(c.nTurmas)} turmas · ${c.abas.length} ${c.abas.length===1?'relatório':'relatórios'}<br>Validade: ${c.validade?D2(c.validade):'sem data limite'} · Dados de ${esc(c.atualizadoEm||'')}</p>${cf}
+   <div class="acts"><button class="btn btn-az" type="button" data-act="a_conv" data-v="${esc(c.id)}">Convite</button><button class="btn btn-vd" type="button" data-act="a_atu" data-v="${esc(c.id)}">${A.carr['u'+c.id]?'Atualizando…':'Atualizar dados'}</button><button class="btn btn-gh" type="button" data-act="a_pausa" data-v="${esc(c.id)}">${c.status==='PAUSADO'?'Reativar':'Pausar'}</button><button class="btn btn-gh" type="button" data-act="a_edit" data-v="${esc(c.id)}">Editar</button>${d.tipo==='codigo'?`<button class="btn btn-gh" type="button" data-act="a_cod" data-v="${esc(c.id)}">Novo código</button>`:''}<button class="btn btn-er" type="button" data-act="a_exc" data-v="${esc(c.id)}">Excluir</button></div></article>`}).join('');
+  return `${cv}<div class="bar"><button class="btn btn-az big" type="button" data-act="a_novo">${ic('file')}Novo compartilhamento</button></div>${cards||'<div class="card wz"><b>Nenhum compartilhamento criado ainda.</b><p class="sub">Clique em “Novo compartilhamento” para liberar relatórios a outras pessoas.</p></div>'}`}
+
+ function selRows(w){const b=A.base;return b?b.rows.filter(r=>w.modo==='todas'||w.esc.has(r[0])):[]}
+ function resumo(w){const rs=selRows(w),e=new Set(),a=new Set(),t=new Set();rs.forEach(r=>{e.add(r[0]);a.add(r[2]||(r[3]+'|'+r[4]));if(r[5])t.add(r[0]+'|'+r[5])});return{escolas:e.size,alunos:a.size,turmas:t.size,linhas:rs.length}}
+ function pend(w){const p=[];if((w.nome||'').trim().length<3)p.push('Dê um nome ao compartilhamento.');if(!w.abas.size)p.push('Escolha ao menos um relatório.');if(w.modo==='lista'&&!w.esc.size)p.push('Escolha ao menos uma escola.');if(w.dest==='usuarios'&&!w.ids.size)p.push('Escolha ao menos um usuário.');if(w.validade&&w.validade<new Date().toISOString().slice(0,10))p.push('A validade precisa ser hoje ou uma data futura.');if(!A.base)p.push('Importe a planilha para publicar.');return p}
+ function listaEsc(w){
+  const q=(w.busca||'').toLowerCase(),L=A.base.escolas.filter(e=>!q||(e.nm+' '+e.ie).toLowerCase().includes(q));
+  return L.length?L.map(e=>chk('esc',e.ie,w.esc.has(e.ie),esc(e.nm),'INEP '+esc(e.ie)+' · '+e.n+' alunos')).join(''):'<p class="note" style="padding:10px">Nenhuma escola encontrada.</p>'}
+function sec6(w){
+  const rs=resumo(w),pe=pend(w),pedeNomes=[...w.abas].some(a=>NOMES.indexOf(a)>=0),av=[];
+  if(pedeNomes)av.push('Estas abas mostram nomes de estudantes (dado pessoal, LGPD): '+[...w.abas].filter(a=>NOMES.indexOf(a)>=0).map(a=>abaNome[a]).join(', ')+'.');
+  if(!pedeNomes&&w.abas.size&&!w.anon)av.push('Nenhuma aba escolhida precisa de nomes. Recomendamos marcar “Enviar só as iniciais dos estudantes” no passo 3.');
+  if(w.anon&&pedeNomes)av.push('Com só iniciais, as fichas individuais ficam menos úteis.');
+  if(w.anon&&w.abas.has('validacao'))av.push('A Validação da base pode mostrar diferenças porque os dados foram minimizados.');
+  if(w.dest==='codigo')av.push('Quem tiver o código acessa sem cadastro: o nome na marca d’água será “Convidado”.');
+  if(w.perm.imprimir||w.perm.exportar)av.push('Impressão e cópia são controles da tela: dificultam o uso comum, mas não impedem uma foto do que está visível.');
+  return `<h3><b>6</b>Conferir antes de publicar</h3><p class="hint">Veja exatamente o que será enviado.</p><div class="in"><div class="sum"><div><b>${rs.escolas}</b><span>escolas</span></div><div><b>${N(rs.alunos)}</b><span>alunos</span></div><div><b>${N(rs.turmas)}</b><span>turmas</span></div><div><b>${w.abas.size}</b><span>relatórios</span></div></div>
+   <p class="sub">Para: ${w.dest==='usuarios'?w.ids.size+' usuário(s)':w.dest==='todos'?'todos os cadastrados':'quem tiver o código'} · ${w.perm.imprimir?'imprime':'só consulta'} · validade ${w.validade?D2(w.validade):'sem data limite'}</p>
+   ${av.map(x=>`<div class="avs">${esc(x)}</div>`).join('')}${pe.map(x=>`<div class="erro">${esc(x)}</div>`).join('')}
+   <div class="bar2"><button class="btn btn-az big" type="button" data-act="a_pub"${pe.length||A.carr.p?' disabled':''}>${A.carr.p?'Publicando…':w.id?'Salvar e republicar':'Publicar compartilhamento'}</button></div></div>`}
+ function vWiz(){
+  const w=A.wiz;
+  if(A.carr.b)return `<div class="card wz">Lendo os dados importados…</div>`;
+  if(!A.base)return `<div class="card wz"><h3><b>!</b>Primeiro, importe a planilha</h3><p class="hint">${esc(A.baseErro||'Para compartilhar, o sistema precisa dos dados importados.')}</p><div class="in bar2"><button class="btn btn-az" type="button" data-act="importar">Importar planilha agora</button><button class="btn btn-gh" type="button" data-act="a_base">Já importei, verificar de novo</button><button class="btn btn-gh" type="button" data-act="a_cancela">Cancelar</button></div></div>`;
+  const grp=GR.map((g,gi)=>{const all=g.i.every(x=>w.abas.has(x[0]));return `<div class="gr"><label class="ck"><input type="checkbox" data-w="grupo" value="${gi}"${all?' checked':''}><span>${esc(g.t)}</span></label><div class="its">${g.i.map(x=>chk('aba',x[0],w.abas.has(x[0]),esc(x[1]))).join('')}</div></div>`}).join('');
+  const us=(A.users||[]).filter(u=>u.perfil==='USUARIO'&&u.ativo);
+  return `<div class="bar"><button class="btn btn-gh" type="button" data-act="a_cancela">${ic('left')}Cancelar e voltar à lista</button></div>
+  <section class="card wz"><h3><b>1</b>O que compartilhar</h3><p class="hint">Marque os relatórios que a pessoa poderá abrir.</p><div class="in">${grp}</div></section>
+  <section class="card wz"><h3><b>2</b>De quais escolas</h3><p class="hint">Só os dados das escolas escolhidas são enviados.</p><div class="in">${rad('modo','todas',w.modo==='todas','Todas as escolas',N(A.base.escolas.length)+' escolas na base')}${rad('modo','lista',w.modo==='lista','Só as escolas que eu escolher')}
+   ${w.modo==='lista'?`<div style="margin:8px 0"><input type="search" data-w="busca" placeholder="Buscar escola por nome ou INEP" aria-label="Buscar escola" value="${esc(w.busca)}"></div><div class="bar2" style="margin:0 0 8px"><button class="btn btn-gh" type="button" data-act="a_escTodas">Marcar as listadas</button><button class="btn btn-gh" type="button" data-act="a_escNada">Limpar</button><span class="pill">${w.esc.size} marcadas</span></div><div class="escl" id="escLista">${listaEsc(w)}</div>`:''}</div></section>
+  <section class="card wz"><h3><b>3</b>O que a pessoa pode fazer</h3><p class="hint">O padrão é só consulta.</p><div class="in">${chk('perm','imprimir',w.perm.imprimir,'Pode imprimir e salvar em PDF')}${chk('perm','exportar',w.perm.exportar,'Pode copiar o texto dos relatórios')}${chk('perm','marca',w.perm.marca,'Marca d’água com o nome de quem acessa','Recomendado: desencoraja fotos e prints.')}${chk('anon','1',w.anon,'Enviar só as iniciais dos estudantes','Reduz dados pessoais (LGPD). O INEP do aluno também é trocado por um código.')}<div class="lock">${ic('shield')}<span>CPF sempre oculto: este sistema não usa CPF, então nenhum CPF é enviado.</span></div></div></section>
+  <section class="card wz"><h3><b>4</b>Com quem</h3><p class="hint">Escolha como a pessoa vai entrar.</p><div class="in">${rad('dest','usuarios',w.dest==='usuarios','Usuários que eu escolher','Pessoas cadastradas na aba Usuários')}${w.dest==='usuarios'?`<div style="margin:2px 0 8px 32px">${us.length?us.map(u=>chk('uid',u.id,w.ids.has(u.id),esc(u.nome),esc(u.login))).join(''):'<p class="note">Nenhum usuário ativo. Cadastre na aba Usuários.</p>'}</div>`:''}${rad('dest','todos',w.dest==='todos','Todos os usuários cadastrados')}${rad('dest','codigo',w.dest==='codigo','Código de acesso (sem cadastro)','Gera um código para você enviar; quem o tiver entra sem usuário e senha.')}</div></section>
+  <section class="card wz"><h3><b>5</b>Validade e controle</h3><p class="hint">Dê um nome e, se quiser, uma data limite. Depois você pode pausar, reativar, atualizar os dados ou excluir.</p><div class="in row2"><div><label for="w_nome" style="font-weight:700">Nome do compartilhamento</label><input type="text" id="w_nome" data-w="nome" maxlength="80" value="${esc(w.nome)}" placeholder="ex.: Diretores – Anos Finais"></div><div><label for="w_val" style="font-weight:700">Válido até (opcional)</label><input type="date" id="w_val" data-w="validade" value="${esc(w.validade)}"></div></div></section>
+  <section class="card wz" id="wz6">${sec6(w)}</section>`}
+
+ function vUsu(){
+  const L=A.users;
+  const f=`<section class="card adm-f"><div><label for="u_l">Nome de acesso</label><input type="text" id="u_l" maxlength="30" placeholder="ex.: maria.silva" autocapitalize="off"></div><div><label for="u_n">Nome da pessoa</label><input type="text" id="u_n" maxlength="80" placeholder="ex.: Maria Silva"></div><button class="btn btn-az" type="button" data-act="a_ucria">Cadastrar usuário</button></section><p class="note" style="margin:-4px 0 14px">Você só cadastra o nome. A pessoa cria a própria senha no primeiro acesso: não existe senha temporária.</p>`;
+  if(!L)return f+`<div class="card wz">Carregando…</div>`;
+  const rows=L.map(u=>{const cf=A.conf&&A.conf.id===u.id?`<div class="avs">Apagar a senha atual de ${esc(u.nome)} e liberar para criar uma nova? A pessoa será desconectada. <button class="btn btn-er" type="button" data-act="a_ok" data-v="${esc(u.id)}">Sim, reabrir</button> <button class="btn btn-gh" type="button" data-act="a_nao">Não</button></div>`:'';
+   const sit=!u.ativo?'<span class="pill er">Bloqueado</span>':u.pendente?(u.venceu?'<span class="pill er">Primeiro acesso vencido</span>':'<span class="pill wa">Aguardando primeiro acesso até '+D2(u.liberaAte)+'</span>'):'<span class="pill ok">Ativo</span>';
+   return `<tr><td data-l="Pessoa"><b>${esc(u.nome)}</b><br><small>${esc(u.login)}</small>${cf}</td><td data-l="Perfil">${u.perfil==='MASTER'?'MASTER':'Usuário'}</td><td data-l="Situação">${sit}</td><td data-l="Último acesso">${esc(u.ultimo||'nunca')}</td><td data-l="Ações">${u.perfil==='MASTER'?'—':`<button class="btn btn-gh" type="button" data-act="a_ubloq" data-v="${esc(u.id)}">${u.ativo?'Bloquear':'Liberar'}</button> <button class="btn btn-gh" type="button" data-act="a_usenha" data-v="${esc(u.id)}">${u.pendente&&!u.venceu?'Prorrogar prazo':'Reabrir primeiro acesso'}</button>${u.pendente&&!u.venceu?` <button class="btn btn-gh" type="button" data-act="a_uorient" data-v="${esc(u.id)}">Ver orientação</button>`:''}`}</td></tr>`}).join('');
+  return f+`<section class="card" style="padding:8px 10px"><table class="tbl"><thead><tr><th>Pessoa</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody>${rows}</tbody></table></section>`}
+
+ const fdt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' às '+m[4]+'h'+m[5]:''};
+ const ENG='<svg viewBox="0 0 170 120" aria-hidden="true"><circle cx="62" cy="60" r="38" fill="none" stroke="#1351B4" stroke-width="12" stroke-dasharray="9.9 9.9"/><circle cx="62" cy="60" r="33" fill="#1351B4"/><circle cx="62" cy="60" r="13" fill="#fff"/><circle cx="112" cy="36" r="22" fill="none" stroke="#C2850C" stroke-width="9" stroke-dasharray="7.2 7.2"/><circle cx="112" cy="36" r="18" fill="#C2850C"/><circle cx="112" cy="36" r="7" fill="#fff"/></svg>';
+ function telaManut(c){return `<div class="mtp">${ENG}<h2>${esc(c.titulo||'Sistema em manutenção')}</h2><p>${esc(c.mensagem||'')}</p>${c.previsao?`<div class="mtp-p">Previsão de retorno: ${esc(fdt(c.previsao))}</div>`:''}${c.contato?`<p style="font-size:14px;color:var(--mu)">Dúvidas? ${esc(c.contato)}</p>`:''}<button class="btn btn-az" type="button" disabled>Tentar novamente</button></div>`}
+ const PRE=[['Atualização do sistema','Estamos atualizando o sistema para deixá-lo melhor. Volte em alguns minutos.'],['Atualização dos dados do Censo','Estamos atualizando os dados do Censo Escolar. Os relatórios voltam em breve.'],['Manutenção emergencial','Identificamos um problema e já estamos corrigindo. Pedimos desculpas pelo transtorno. Volte em instantes.']];
+ function vManut(){
+  if(!A.man)return `<div class="card wz">Carregando…</div>`;
+  const m=A.man,c=A.mf,ef=m.efetiva,prog=!ef&&m.cfg.inicio&&m.cfg.inicio>m.agora,porJanela=ef&&!m.cfg.ativo;
+  const cf=A.conf&&A.conf.acao==='mon'?`<div class="avs" role="alert">Todos os usuários e convidados serão desconectados em até 1 minuto e verão a tela de manutenção. Você, como MASTER, continua com acesso. Confirmar? <button class="btn btn-er" type="button" data-act="a_ok" data-v="mon">Sim, colocar em manutenção</button> <button class="btn btn-gh" type="button" data-act="a_nao">Cancelar</button></div>`:'';
+  const btn=m.cfg.ativo?`<button class="btn btn-vd big" type="button" data-act="a_mtog" data-v="off">Liberar o sistema para os usuários</button>`:porJanela?`<button class="btn btn-vd big" type="button" data-act="a_mtog" data-v="fim">Encerrar a manutenção programada agora</button>`:`<button class="btn btn-er big" type="button" data-act="a_mtog" data-v="on">Colocar o sistema em manutenção agora</button>`;
+  return `<section class="card sc"><div class="tags"><span class="pill ${ef?'er':prog?'wa':'ok'}">${ef?'Em manutenção':prog?'Manutenção programada':'Sistema normal'}</span></div>
+   <h3>${ef?'Os usuários estão vendo a tela de manutenção':prog?'Programada para '+esc(fdt(m.cfg.inicio))+' até '+esc(fdt(m.cfg.fim)):'Todos os usuários podem entrar normalmente'}</h3>
+   <p class="sub">${ef?'Você, como MASTER, continua com acesso total. Quem estava usando o sistema é desconectado em até 1 minuto.':'Ao ligar a manutenção, usuários e convidados veem uma tela com a sua mensagem. Os compartilhamentos continuam guardados e voltam a funcionar quando você liberar.'}${m.cfg.em?'<br><small>Última alteração: '+esc(m.cfg.em)+' por '+esc(m.cfg.por)+'</small>':''}</p>${cf}
+   <div class="mbig">${btn}</div></section>
+  <section class="card wz"><h3><b>1</b>Mensagem que os usuários vão ver</h3><p class="hint">Escreva de forma simples. Se quiser, comece por um modelo pronto.</p><div class="in"><div class="bar2" style="margin:0 0 12px">${PRE.map((x,i)=>`<button class="btn btn-gh" type="button" data-act="a_mpre" data-v="${i}">${esc(x[0])}</button>`).join('')}</div>
+   <div class="fr"><div class="full"><label for="m_t">Título</label><input type="text" id="m_t" data-m="titulo" maxlength="80" value="${esc(c.titulo)}"></div><div class="full"><label for="m_m">Mensagem</label><textarea id="m_m" data-m="mensagem" maxlength="600">${esc(c.mensagem)}</textarea></div><div><label for="m_p">Previsão de retorno (opcional)</label><input type="datetime-local" id="m_p" data-m="previsao" value="${esc(c.previsao)}"></div><div><label for="m_c">Contato para dúvidas (opcional)</label><input type="text" id="m_c" data-m="contato" maxlength="120" value="${esc(c.contato)}" placeholder="ex.: censo@prefeitura.gov.br ou (93) 0000-0000"></div></div></div></section>
+  <section class="card wz"><h3><b>2</b>Agendar (opcional)</h3><p class="hint">O sistema entra e sai de manutenção sozinho nesse período. Antes do início, os usuários veem um aviso.</p><div class="in fr"><div><label for="m_i">Começa em</label><input type="datetime-local" id="m_i" data-m="inicio" value="${esc(c.inicio)}"></div><div><label for="m_f">Termina em</label><input type="datetime-local" id="m_f" data-m="fim" value="${esc(c.fim)}"></div></div></section>
+  <div class="bar2" style="margin:0 0 14px"><button class="btn btn-az big" type="button" data-act="a_msalvar">Salvar mensagem e agenda</button><button class="btn btn-gh big" type="button" data-act="a_mprev">${A.mprev?'Esconder a prévia':'Ver como o usuário vê'}</button></div>
+  ${A.mprev?`<div id="mprev" style="background:#E9EEF5;border-radius:16px;padding:16px;margin:0 0 14px">${telaManut(c)}</div>`:''}`}
+ function carregaMan(){A.carr.m=1;return rpc('admManutencao').then(r=>{A.man=r.estado;A.mf=Object.assign({},r.estado.cfg);A.carr.m=0;P.setManut(r.estado);redesenha()}).catch(e=>{A.carr.m=0;A.aviso={t:'er',m:e.message};redesenha()})}
+ function salvaMan(extra,msg){const p=Object.assign({},A.mf,extra);A.aviso=null;
+  return rpc('admManutSalvar',p).then(r=>{A.man=r.estado;A.mf=Object.assign({},r.estado.cfg);P.setManut(r.estado);A.aviso={t:'ok',m:msg};redesenha()}).catch(e=>{A.aviso={t:'er',m:e.message};redesenha()})}
+
+ function vAud(){
+  if(!A.aud)return `<div class="card wz">Carregando…</div>`;
+  const tipos=[...new Set(A.aud.map(e=>e.evento))],L=A.aud.filter(e=>!A.audF||e.evento===A.audF);
+  const sel=`<div class="bar"><label for="a_f" style="font-weight:700">Mostrar</label><select id="a_f" data-w="audf" style="min-height:46px;border:1px solid #CBD5E1;border-radius:12px;padding:0 10px"><option value="">Todos os eventos</option>${tipos.map(t=>`<option value="${esc(t)}"${A.audF===t?' selected':''}>${esc(EV[t]||t)}</option>`).join('')}</select><button class="btn btn-gh" type="button" data-act="a_aud">Atualizar</button></div>`;
+  return sel+`<section class="card" style="padding:8px 10px"><table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Detalhe</th></tr></thead><tbody>${L.map(e=>`<tr><td data-l="Quando">${esc(e.dataHora)}</td><td data-l="Quem">${esc(e.login)}</td><td data-l="O que">${esc(EV[e.evento]||e.evento)}</td><td data-l="Detalhe">${esc(e.detalhe)}</td></tr>`).join('')||'<tr><td colspan="4">Nenhum evento.</td></tr>'}</tbody></table></section>`}
+
+ /* ---------- utilidades ---------- */
+ function redesenha(){
+  if(S.v!=='admin')return;const y=window.scrollY,a=document.activeElement,k=a&&a.dataset&&a.dataset.w?{w:a.dataset.w,v:a.value,id:a.id}:null;
+  const t=$('#view');t.innerHTML=window.vAdmin();
+  const menu=document.querySelector('#menu [data-act="adm"]');if(menu)menu.setAttribute('aria-current','true');
+  window.scrollTo(0,y);
+  if(k){const n=(k.id&&document.getElementById(k.id))||document.querySelector('[data-w="'+k.w+'"][value="'+String(k.v).replace(/"/g,'')+'"]');if(n){n.focus({preventScroll:true});if(n.setSelectionRange&&/text|search/.test(n.type)){try{n.setSelectionRange(n.value.length,n.value.length)}catch(e){}}}}}
+ function copia(txt){
+  const ok=()=>toast('Copiado.');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>fb());else fb();
+  function fb(){const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Não foi possível copiar. Selecione o texto e copie manualmente.',6000)}t.remove()}}
+ function textoConvite(c,codigo){
+  const d=c.dest||{},impr=c.perm&&c.perm.imprimir;
+  return `Olá!\nVocê recebeu acesso ao Painel de Relatórios do Censo Escolar (“${c.nome}”).\n\nLink: ${A.url||'(link do sistema)'}\n`+
+   (d.tipo==='codigo'?`Como entrar: toque em “Tenho um código de acesso” e digite o código${codigo?': '+codigo:' que você recebeu'}.\n`:`Como entrar: use seu usuário e sua senha. Se for o primeiro acesso, o sistema pedirá que você crie uma senha nova.\n`)+
+   `Validade: ${c.validade?D2(c.validade):'sem data limite'}.\nAcesso ${impr?'para consulta e impressão':'somente para consulta'}.\n\nOs dados contêm informações pessoais de estudantes e são protegidos pela LGPD (Lei nº 13.709/2018). Não compartilhe senha, código, fotos ou arquivos.`}
+ const achaC=id=>(A.lista||[]).find(c=>c.id===id);
+ function orient(nome,login,ate,titulo){const pri=(nome||'').split(' ')[0];return{titulo,login,ate,texto:`Olá${pri?', '+pri:''}! Seu acesso ao Painel de Relatórios do Censo Escolar foi liberado.\n\n1) Abra o link: ${A.url||'(link do sistema)'}\n2) Toque em “Primeiro acesso? Criar minha senha”.\n3) Digite o seu usuário: ${login}\n4) Crie uma senha de 6 números que você lembre fácil (evite 123456 ou 000000).\n\nEsse primeiro acesso vale até ${D2(ate)}. Depois disso, é só entrar com o seu usuário e a sua senha. Se esquecer a senha, peça à Secretaria para reabrir o seu acesso.`}}
+ const falha=e=>{A.aviso={t:'er',m:e.message};redesenha()};
+
+ /* ---------- ações ---------- */
+ Object.assign(AC,{
+  a_tab:t=>{A.tab=t.dataset.v;A.aviso=null;A.wiz=null;if(A.tab==='aud')A.aud=null;redesenha();window.admDepois()},
+  a_novo:()=>{A.wiz=novoWiz(null);A.base=null;A.baseErro='';A.aviso=null;A.convite=null;redesenha();window.admDepois()},
+  a_edit:t=>{const c=achaC(t.dataset.v);if(!c)return;A.wiz=novoWiz(c);A.base=null;A.baseErro='';A.aviso=null;A.convite=null;redesenha();window.admDepois()},
+  a_cancela:()=>{A.wiz=null;A.aviso=null;redesenha()},
+  a_base:()=>{A.base=null;A.baseErro='';redesenha();carregaBase()},
+  a_escTodas:()=>{const q=(A.wiz.busca||'').toLowerCase();A.base.escolas.filter(e=>!q||(e.nm+' '+e.ie).toLowerCase().includes(q)).forEach(e=>A.wiz.esc.add(e.ie));redesenha()},
+  a_escNada:()=>{A.wiz.esc.clear();redesenha()},
+  a_pub:()=>{
+   const w=A.wiz;if(pend(w).length)return;A.carr.p=1;A.aviso=null;redesenha();
+   const cfg={nome:w.nome.trim(),abas:[...w.abas],escolas:w.modo==='todas'?'todas':[...w.esc],perm:w.perm,dest:{tipo:w.dest,ids:w.dest==='usuarios'?[...w.ids]:[]},validade:w.validade||'',anonimizar:w.anon,app:A.base.app,config:A.base.config};
+   rpc('admPublicar',{id:w.id,cfg,rows:A.base.rows}).then(r=>{
+    A.carr.p=0;A.wiz=null;A.lista=null;A.base=null;
+    const nova=Object.assign({},cfg,{dest:cfg.dest});
+    A.convite={codigo:r.codigo||'',texto:textoConvite(nova,r.codigo)};
+    A.aviso={t:'ok',m:'Publicado: '+r.resumo.escolas+' escolas, '+N(r.resumo.alunos)+' alunos e '+N(r.resumo.turmas)+' turmas enviados.'};
+    redesenha();carregaLista()}).catch(e=>{A.carr.p=0;falha(e)})},
+  a_conv:t=>{const c=achaC(t.dataset.v);if(!c)return;A.convite={codigo:'',texto:textoConvite(c,'')};redesenha();window.scrollTo(0,0)},
+  a_fechacv:()=>{A.convite=null;redesenha()},
+  a_copia:t=>copia(t.dataset.v),
+  a_fechasenha:()=>{A.senha=null;redesenha()},
+  a_atu:t=>{const id=t.dataset.v;if(A.carr['u'+id])return;A.carr['u'+id]=1;A.aviso=null;redesenha();
+   pedirBase().then(d=>{if(!d.rows||!d.rows.length)throw new Error('Importe a planilha antes de atualizar os dados.');return rpc('admAtualizarDados',id,d.rows,d.app,d.config)})
+    .then(r=>{A.carr['u'+id]=0;A.aviso={t:'ok',m:'Dados atualizados: '+r.resumo.escolas+' escolas, '+N(r.resumo.alunos)+' alunos.'};A.lista=null;redesenha();carregaLista()}).catch(e=>{A.carr['u'+id]=0;falha(e)})},
+  a_pausa:t=>{const c=achaC(t.dataset.v);if(!c)return;rpc('admPausar',c.id,c.status!=='PAUSADO').then(()=>{A.lista=null;redesenha();carregaLista()}).catch(falha)},
+  a_exc:t=>{A.conf={id:t.dataset.v,acao:'exc'};redesenha()},
+  a_cod:t=>{A.conf={id:t.dataset.v,acao:'cod'};redesenha()},
+  a_nao:()=>{A.conf=null;redesenha()},
+  a_ok:t=>{const c=A.conf;if(!c)return;A.conf=null;const id=t.dataset.v;
+   if(c.acao==='mon'){salvaMan({ativo:true},'Sistema em manutenção. Os usuários verão a tela de manutenção em até 1 minuto.');return}
+   if(c.acao==='exc')rpc('admExcluirCompart',id).then(()=>{A.lista=null;redesenha();carregaLista()}).catch(falha);
+   else if(c.acao==='cod')rpc('admNovoCodigo',id).then(r=>{const x=achaC(id);A.convite={codigo:r.codigo,texto:textoConvite(x,r.codigo)};redesenha()}).catch(falha);
+   else if(c.acao==='senha')rpc('admRedefinirSenha',id).then(r=>{const u=(A.users||[]).find(x=>x.id===id);A.senha=orient(u?u.nome:'',r.login,r.liberaAte,'Primeiro acesso reaberto para '+(u?u.nome:''));A.lista=null;redesenha();carregaLista()}).catch(falha)},
+  a_ucria:()=>{const l=$('#u_l').value.trim().toLowerCase(),n=$('#u_n').value.trim();A.aviso=null;
+   rpc('admSalvarUsuario',{login:l,nome:n}).then(r=>{A.senha=orient(n,r.login,r.liberaAte,'Usuário cadastrado');A.lista=null;redesenha();carregaLista()}).catch(falha)},
+  a_ubloq:t=>{const u=(A.users||[]).find(x=>x.id===t.dataset.v);if(!u)return;rpc('admBloquearUsuario',u.id,u.ativo).then(()=>{A.lista=null;redesenha();carregaLista()}).catch(falha)},
+  a_usenha:t=>{A.conf={id:t.dataset.v,acao:'senha'};redesenha()},
+  a_aud:()=>{A.aud=null;redesenha();carregaAud()},
+  a_manut:()=>{A.tab='manut';A.aviso=null;go({v:'admin',m:null,c:'',k:''})},
+  a_mtog:t=>{const v=t.dataset.v;if(!A.mf)return;
+   if(v==='on'){A.conf={id:'mon',acao:'mon'};redesenha();return}
+   if(v==='off')salvaMan({ativo:false},'Sistema liberado: os usuários já podem entrar.');
+   else salvaMan({ativo:false,inicio:'',fim:''},'Manutenção programada encerrada. Os usuários já podem entrar.')},
+  a_msalvar:()=>salvaMan({ativo:A.man.cfg.ativo},'Mensagem e agenda salvas.'),
+  a_mprev:()=>{A.mprev=!A.mprev;redesenha()},
+  a_mpre:t=>{const x=PRE[+t.dataset.v];if(!x||!A.mf)return;A.mf.titulo=x[0];A.mf.mensagem=x[1];redesenha()},
+  a_uorient:t=>{const u=(A.users||[]).find(x=>x.id===t.dataset.v);if(!u)return;A.senha=orient(u.nome,u.login,u.liberaAte,'Orientação de primeiro acesso');redesenha();window.scrollTo(0,0)}
+ });
+
+ /* ---------- campos do formulário ---------- */
+ document.addEventListener('change',e=>{
+  const w=e.target.dataset&&e.target.dataset.w;if(!w)return;
+  if(w==='audf'){A.audF=e.target.value;redesenha();return}
+  const f=A.wiz;if(!f)return;const v=e.target.value,on=e.target.checked;
+  if(w==='aba'){on?f.abas.add(v):f.abas.delete(v)}
+  else if(w==='grupo'){GR[+v].i.forEach(x=>on?f.abas.add(x[0]):f.abas.delete(x[0]))}
+  else if(w==='modo')f.modo=v;
+  else if(w==='esc'){on?f.esc.add(v):f.esc.delete(v)}
+  else if(w==='perm')f.perm[v]=on;
+  else if(w==='anon')f.anon=on;
+  else if(w==='dest')f.dest=v;
+  else if(w==='uid'){on?f.ids.add(v):f.ids.delete(v)}
+  else if(w==='validade')f.validade=v;
+  else if(w==='nome')f.nome=v;
+  else return;
+  redesenha()});
+ document.addEventListener('input',e=>{
+  const mk=e.target.dataset&&e.target.dataset.m;if(mk&&A.mf){A.mf[mk]=e.target.value;const pv=document.getElementById('mprev');if(pv)pv.innerHTML=telaManut(A.mf);return}
+  const w=e.target.dataset&&e.target.dataset.w,f=A.wiz;if(!w||!f)return;
+  if(w==='nome'){f.nome=e.target.value;const s=document.getElementById('wz6');if(s)s.innerHTML=sec6(f)}
+  else if(w==='busca'){f.busca=e.target.value;const l=document.getElementById('escLista');if(l)l.innerHTML=listaEsc(f)}});
+})(window.PAINEL);
+</script>

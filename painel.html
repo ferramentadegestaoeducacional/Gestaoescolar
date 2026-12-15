@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<!-- ARQUIVO:painel@2026-12-15.3 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="arquivo" content="ARQUIVO:painel@2026-12-15.3">
+<title>Painel de Relatórios – Gestão Educacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F4F6F9;--card:#FFFFFF;--ink:#12243A;--mu:#4A5B70;--ln:#E3E8EF;--az:#1D4ED8;--az-d:#1E3A8A;--vd:#047857;--r:16px;--sh:0 1px 2px rgba(18,36,58,.06),0 8px 24px rgba(18,36,58,.06);--foco:#F59E0B;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 "Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.ic{width:22px;height:22px;flex:none}
+.h-violet{--c:#6D28D9;--t:#EDE9FE}.h-blue{--c:#1D4ED8;--t:#DBEAFE}.h-orange{--c:#C2410C;--t:#FFEDD5}.h-green{--c:#047857;--t:#D1FAE5}.h-rose{--c:#BE185D;--t:#FCE7F3}.h-teal{--c:#0F766E;--t:#CCFBF1}.h-amber{--c:#B45309;--t:#FEF3C7}
+.tile{width:56px;height:56px;border-radius:16px;background:var(--t);color:var(--c);display:grid;place-items:center;flex:none}.tile .ic{width:28px;height:28px}
+.tile.sm{width:44px;height:44px;border-radius:12px}.tile.sm .ic{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.chip{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;background:var(--t,#E8EDF4);color:var(--c,var(--mu));font-size:13px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid transparent;background:#fff;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn .ic{width:20px;height:20px}
+.btn-az{background:var(--az);color:#fff}.btn-az:hover{background:var(--az-d)}
+.btn-vd{background:#fff;color:var(--vd);border-color:var(--vd)}.btn-vd:hover{background:var(--vd);color:#fff}
+.btn-voltar{background:#fff;color:var(--az);border-color:var(--az)}.btn-voltar:hover{background:#EFF4FF}
+.btn-gh{background:transparent;color:var(--mu);border-color:var(--ln)}.btn-gh:hover{border-color:var(--mu)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{min-height:54px;padding:0 26px;font-size:16.5px}
+/* estrutura */
+.app{display:grid;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100dvh}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand b{display:block;font-size:17px;line-height:1.2}.brand span{display:block;font-size:13px;color:var(--mu)}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--az);color:#fff;display:grid;place-items:center;flex:none}
+.sp{flex:1}
+.srch{display:flex;align-items:center;gap:10px;min-height:44px;width:min(360px,34vw);padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--mu);text-align:left}
+.ib{position:relative;width:46px;height:46px;border-radius:12px;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;color:var(--ink)}
+.ib:hover{border-color:var(--az);color:var(--az)}
+.dot{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#DC2626;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.av{width:46px;height:46px;border-radius:50%;border:0;background:var(--az);color:#fff;font-weight:700}
+.side{padding:20px 14px;position:sticky;top:67px;align-self:start;height:calc(100dvh - 67px);overflow:auto}
+.side h2{font-size:15px;font-weight:700;color:var(--mu);padding:0 10px 10px}
+.sm{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 10px;margin-bottom:6px;border:1px solid transparent;border-radius:14px;background:transparent;text-align:left}
+.sm:hover{background:#fff;border-color:var(--ln)}
+.sm[aria-current=true]{background:#fff;border-color:var(--c);box-shadow:var(--sh)}
+.sm .nm{font-weight:700;line-height:1.25}.sm small{display:block;color:var(--mu);font-size:13px}
+.sm .num{width:26px;height:26px;border-radius:50%;background:var(--t);color:var(--c);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.main{padding:22px 26px 48px;max-width:1160px;width:100%}
+.main h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mu);margin-top:4px;max-width:62ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.steps li{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 6px;border-radius:999px;background:#fff;border:1px solid var(--ln);color:var(--mu);font-size:14px;font-weight:700}
+.steps b{width:24px;height:24px;border-radius:50%;background:#E8EDF4;display:grid;place-items:center;font-size:13px}
+.steps li.on{background:var(--az);border-color:var(--az);color:#fff}.steps li.on b{background:#fff;color:var(--az)}
+.steps li.ok b{background:#D1FAE5;color:var(--vd)}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 18px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.mc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:22px;min-height:240px;grid-column:span 6;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.mc:hover{box-shadow:0 2px 4px rgba(18,36,58,.08),0 14px 32px rgba(18,36,58,.12)}
+.mc::before{content:"";position:absolute;right:-56px;top:-56px;width:200px;height:200px;border-radius:50%;background:var(--t);opacity:.75}
+.mc>*{position:relative}
+.mc:nth-child(1){grid-column:span 7}.mc:nth-child(2){grid-column:span 5}.mc:nth-child(3){grid-column:span 5}.mc:nth-child(4){grid-column:span 7}
+.mc .top2{display:flex;justify-content:space-between;align-items:flex-start}
+.mc .big-n{font-size:56px;line-height:1;font-weight:700;color:var(--c);opacity:.4}
+.mc h3{font-size:21px;line-height:1.25}.mc p{color:var(--mu);max-width:46ch}
+.mc .tags{display:flex;flex-wrap:wrap;gap:6px}
+.mc .btn{margin-top:auto;align-self:flex-start}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cc{display:flex;flex-direction:column;gap:12px;padding:22px;min-height:250px;cursor:pointer}
+.cc:hover{box-shadow:0 2px 4px rgba(18,36,58,.08),0 14px 32px rgba(18,36,58,.12)}
+.cc h3{font-size:19px;line-height:1.25}.cc p{color:var(--mu)}.cc .tags{display:flex;flex-wrap:wrap;gap:6px}.cc .btn{margin-top:auto;align-self:flex-start}
+/* lista */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:14.5px;color:var(--mu)}
+.crumb button{border:0;background:none;padding:6px 4px;color:var(--az);font-weight:700;text-decoration:underline;min-height:36px}
+.crumb span[aria-current]{font-weight:700;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 16px}
+.fil{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:16px;margin:0 0 16px}
+.fg{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+.fg label{font-size:14px;font-weight:700;color:var(--mu)}
+.fg select{min-height:48px;width:100%;padding:0 12px;border:1px solid #CBD5E1;border-radius:12px;background:#fff}
+.rl{display:flex;flex-direction:column;gap:12px}
+.rc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px}
+.rc.hl{outline:3px solid var(--foco);outline-offset:2px}
+.rc h3{font-size:18px;line-height:1.3}.rc p{color:var(--mu);margin-top:2px}
+.rc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.rc .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+/* leitor */
+.rdh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:16px 18px;margin:0 0 12px}
+.rdt{display:flex;align-items:center;gap:14px;flex:1 1 300px;min-width:0}.rdt h1{font-size:23px}.rdt p{color:var(--mu);font-size:14px}
+.rda{display:flex;flex-wrap:wrap;gap:10px}
+.tool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:10px 14px;margin:0 0 12px}
+.grp{display:flex;align-items:center;gap:8px}.grp .btn{min-height:44px;padding:0 14px}.grp output{min-width:68px;text-align:center;font-weight:700}
+.stage{background:#DDE3EC;border-radius:var(--r);padding:22px 12px;overflow:auto;min-height:60vh}
+.sheet{position:relative;width:794px;height:1123px;margin:0 auto;background:#fff;color:#111827;box-shadow:0 2px 6px rgba(18,36,58,.18),0 18px 40px rgba(18,36,58,.18);padding:52px 58px 64px;overflow:hidden;zoom:var(--z,1);font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.5}
+.sheet footer{position:absolute;left:58px;right:58px;bottom:26px;display:flex;justify-content:space-between;font-size:11.5px;color:#4B5563;border-top:1px solid #D1D5DB;padding-top:6px}
+.sheet h1{font-size:19px;text-align:center;margin:14px 0 4px;font-weight:700}
+.sheet h2{font-size:14.5px;margin:14px 0 6px;font-weight:700;border-bottom:1px solid #9CA3AF;padding-bottom:2px}
+.sheet .meta{text-align:center;color:#4B5563;font-size:12.5px;margin-bottom:12px}
+.lh{display:flex;gap:14px;align-items:center;border-bottom:2px solid #111827;padding-bottom:10px}
+.lh .br{width:54px;height:54px;border:1.5px solid #111827;border-radius:8px;display:grid;place-items:center}.lh .br .ic{width:30px;height:30px}
+.lh b{font-size:14px}.lh span{font-size:12.5px;color:#374151}
+.idg{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:8px 0}
+.idg label{font-size:11.5px;color:#4B5563;display:block}.idg .fv{min-height:22px;border-bottom:1px solid #6B7280;padding-top:2px}
+.ln{height:27px;border-bottom:1px solid #9CA3AF}
+.cp{margin:6px 0 10px}.cp b{font-size:13px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:40px}.sg div{border-top:1px solid #111827;padding-top:4px;text-align:center;font-size:12px}
+.tb{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}.tb th,.tb td{border:1px solid #9CA3AF;padding:4px 7px;text-align:left;vertical-align:top}.tb th{background:#EEF1F5}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.kp div{border:1px solid #9CA3AF;border-radius:6px;padding:8px;text-align:center}.kp b{display:block;font-size:20px}.kp span{font-size:11.5px;color:#4B5563}
+.demo{background:#FEF3C7;border:1px solid #F59E0B;border-radius:6px;padding:4px 9px;font-size:12px;margin:8px 0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.sheet ul,.sheet ol{margin:4px 0 8px;padding-left:20px}.sheet p{margin:6px 0}
+#printArea{display:none}
+/* painéis */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(18,36,58,.5);display:none;align-items:flex-start;justify-content:center;padding:70px 16px 16px}
+.ov.on{display:flex}
+.pn{width:min(520px,100%);max-height:calc(100dvh - 90px);overflow:auto;background:#fff;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.3);padding:18px}
+.pn header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.pn h2{font-size:20px}
+.pn input[type=search]{width:100%;min-height:50px;padding:0 14px;border:2px solid #CBD5E1;border-radius:12px;font:inherit;margin-bottom:10px}
+.res{display:flex;flex-direction:column;gap:8px}
+.res button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:left}
+.res button:hover{border-color:var(--az)}.res b{display:block}.res small{color:var(--mu)}
+.nt{padding:12px;border:1px solid var(--ln);border-radius:12px;margin-bottom:8px}.nt small{color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(560px,92vw);background:#12243A;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}
+.toast.on{display:block}
+.bn{display:none}
+.avisoM{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin:0 0 14px;border-radius:var(--r);background:#FEF3C7;border:1px solid #F59E0B;color:#78350F}.avisoM span{display:flex;align-items:center;gap:10px}.avisoM .btn{min-height:42px}
+.base,.bit{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0 0 16px}
+.base>div:nth-child(2),.bit>div:nth-child(2){flex:1;min-width:0}.base p,.bit p{color:var(--mu)}.bit{margin:16px 0 0;cursor:pointer}.bit h3{font-size:19px}
+#appHost[hidden]{display:none}
+#appHost iframe{display:block;width:100%;height:max(560px,calc(100dvh - 330px));border:0;border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+/* celular */
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side,.srch,.top .ib,.top .av{display:none}
+ .top{padding:10px 14px}
+ .main{padding:16px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+ .main h1{font-size:23px}
+ .bento,.cg{grid-template-columns:1fr}
+ .mc,.mc:nth-child(n){grid-column:auto;min-height:0}
+ .mc .btn,.cc .btn{align-self:stretch}
+ .rc{grid-template-columns:auto minmax(0,1fr)}.rc .acts{grid-column:1/-1;justify-content:stretch}.rc .acts .btn{flex:1 1 150px}
+ .base,.bit{flex-wrap:wrap}.base .btn,.bit .btn{width:100%}
+ #appHost iframe{height:calc(100dvh - 250px);min-height:480px}
+ .rdh .rda{width:100%}.rdh .rda .btn{flex:1 1 150px}
+ .tool{justify-content:center}
+ .bn{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(18,36,58,.08)}
+ .bn button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;border-radius:12px;background:transparent;color:var(--mu);font-size:12.5px;font-weight:700}
+ .bn button[aria-current=true]{color:var(--az);background:#EFF4FF}
+ .bn .dot{top:4px;right:calc(50% - 22px)}
+ .ov{padding:0;align-items:flex-end}.pn{border-radius:20px 20px 0 0;max-height:86dvh;width:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:100px}
+}
+@media (max-width:560px){.steps li span{display:none}.steps li.on span{display:inline}.fil{padding:12px}.stage{padding:12px 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff}
+ .app,.bn,.toast,.ov{display:none!important}
+ #printArea{display:block}
+ #printArea .sheet{zoom:1;margin:0;box-shadow:none;width:210mm;height:297mm;padding:16mm 15mm 18mm;page-break-after:always;break-after:page}
+ #printArea .sheet footer{left:15mm;right:15mm}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="top">
+  <div class="brand"><div class="logo" id="logo"></div><div><b>Gestão Educacional</b><span>Secretaria Municipal de Educação</span></div></div>
+  <div class="sp"></div>
+  <button class="srch" type="button" data-act="painel" data-v="busca" aria-label="Buscar relatório"><span id="ic-s"></span>Buscar relatório…</button>
+  <button class="ib" type="button" data-act="painel" data-v="notif" aria-label="Notificações"><span id="ic-b"></span><span class="dot">3</span></button>
+  <button class="av" type="button" data-act="painel" data-v="conta" aria-label="Minha conta" id="avatar"></button>
+ </header>
+ <aside class="side" aria-label="Menu de módulos"><h2>1. Módulos de Relatórios</h2><nav id="menu"></nav></aside>
+ <main class="main"><div id="view"></div><div id="appHost" hidden></div></main>
+</div>
+<nav class="bn" aria-label="Navegação principal" id="bn"></nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Painel"><div class="pn" id="pn"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+/* ARQUIVO:painel@2026-12-15.3 */
+window.__ARQUIVO='ARQUIVO:painel@2026-12-15.3';
+/* mostra na tela qualquer erro do painel (ajuda a achar a causa de verdade) */
+window.addEventListener('error',e=>{try{const t=document.getElementById('toast');t.textContent='Ocorreu um erro: '+(e.message||'desconhecido')+(e.lineno?' (linha '+e.lineno+')':'');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),15000)}catch(x){}});
+window.addEventListener('unhandledrejection',e=>{try{const t=document.getElementById('toast');t.textContent='Ocorreu um erro: '+String((e.reason&&e.reason.message)||e.reason||'desconhecido');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),15000)}catch(x){}});
+/* ============ DADOS (troque pelos dados reais do sistema) ============ */
+const DADOS={
+ demo:true,
+ org:{prefeitura:'Prefeitura Municipal',secretaria:'Secretaria Municipal de Educação'},
+ usuario:{nome:'Usuário(a) da Secretaria',perfil:'Coordenação'},
+ anos:['2026','2025','2024'],
+ escolas:[
+  {id:'e1',nome:'EMEF Alfa',turmas:['1º Ano A','3º Ano B','5º Ano A','8º Ano A']},
+  {id:'e2',nome:'EMEF Beta',turmas:['2º Ano A','4º Ano A','6º Ano B','9º Ano A']},
+  {id:'e3',nome:'EMEI Gama',turmas:['Maternal II','Pré I A','Pré II A']},
+  {id:'e4',nome:'EMEF Delta',turmas:['1º Ano B','5º Ano B','7º Ano A','EJA – Setor 1']},
+  {id:'e5',nome:'Escola Municipal Épsilon',turmas:['Creche – Berçário','Maternal I','Pré II B','EJA – Setor 2']}
+ ]
+};
+/* ============ ícones ============ */
+const ICONS={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+ left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',right:'<path d="M5 12h14M12 5l7 7-7 7"/>',cl:'<path d="M15 18l-6-6 6-6"/>',cr:'<path d="M9 18l6-6-6-6"/>',
+ print:'<path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+ zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+ cap:'<path d="M22 9L12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>',
+ school:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ chart:'<path d="M4 21V10M10 21V4M16 21v-8M22 21H2"/>',alert:'<path d="M12 3L2 20h20z"/><path d="M12 10v5M12 18h.01"/>',dash:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',
+ flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-11V3"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+ doc2:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 15h6M9 18h3"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+/* ============ estrutura: 4 módulos ============ */
+const TABMAP={peiind:'peiind',peidesc:'peidesc',validacao:'validacao',geral:'geral',anexos:'anexos',niveis:'alunos',riscos:'risco',resumo:'resumo',testes:'testes',saeb:'saeb',oficio:'oficio',roteiro:'roteiro'};
+const TABPAR={ei:['pei','peiind','peidesc'],ef:['pareceres','pindiv','pdesc'],eja:['pareceres','pindiv','pdesc']};
+const R=(id,nome,resumo,i,tipo,tags,x)=>Object.assign({id,nome,resumo,ic:i,tipo,tags,tab:TABMAP[tipo]},x||{});
+const trio=(k,pnome,pres,tg)=>k==='ei'?[
+ R('parecer',pnome,pres,'file','parecer',tg,{campos:k,tab:TABPAR[k][0]}),
+ R('indiv','Pareceres individualizados','Um relatório por criança, com registros por campos de experiência, interesses, cuidados e diálogo com a família. Sem nota, conceito ou classificação.','pencil','peiind',tg.concat('Por criança'),{campos:k,tab:TABPAR[k][1]}),
+ R('descr','Parecer descritivo','Texto corrido sobre o percurso de cada criança no período, em linguagem simples para a família e sem comparações.','doc2','peidesc',tg.concat('Por criança'),{campos:k,tab:TABPAR[k][2]})]:[
+ R('parecer',pnome,pres,'file','parecer',tg,{campos:k,tab:TABPAR[k][0]}),
+ R('indiv','Pareceres individualizados','Parecer técnico individualizado de cada escola: estudantes em distorção, casos de maior atraso e ações recomendadas.','pencil','indiv',tg.concat('Por escola'),{campos:k,tab:TABPAR[k][1]}),
+ R('descr','Parecer descritivo','Parecer técnico geral sobre a distorção idade-série e a adequação de modalidade, com orientação de migração voluntária para a EJA.','doc2','descr',tg.concat('Rede'),{campos:k,tab:TABPAR[k][2]})];
+const MODS=[
+ {id:'m1',nome:'Pareceres Pedagógicos',desc:'Pareceres por coordenação: Educação Infantil, Ensino Fundamental e EJA.',ic:'book',h:'violet',tags:['3 coordenações'],coords:[
+  {id:'ei',nome:'Coordenação da Educação Infantil',etapas:['Creche','Pré-escola'],desc:'Parecer por campos de experiência, pareceres individualizados e parecer descritivo.',ic:'smile',h:'rose',
+   rel:trio('ei','Parecer Educação Infantil','Parecer técnico sobre a idade das crianças em relação à Creche e à Pré-escola (corte de 31/03) e o que cada escola deve conferir.',['Creche','Pré-escola'])},
+  {id:'ef',nome:'Coordenação do Ensino Fundamental',etapas:['Anos Iniciais','Anos Finais'],desc:'Pareceres dos Anos Iniciais e Finais, pareceres individualizados e parecer descritivo.',ic:'book',h:'teal',
+   rel:trio('ef','Pareceres (Anos Iniciais e Anos Finais)','Parecer técnico de cada escola: situação das matrículas, distorção idade-série e recomendações.',['Anos Iniciais','Anos Finais'])},
+  {id:'eja',nome:'Coordenação da EJA',etapas:['Jovens e Adultos'],desc:'Pareceres da EJA, pareceres individualizados e parecer descritivo.',ic:'users',h:'amber',
+   rel:trio('eja','Pareceres da EJA','Parecer técnico de cada escola, com os estudantes de 18 anos ou mais no ensino regular e a orientação de migração voluntária para a EJA.',['EJA'])}]},
+ {id:'m2',nome:'Censo e Matrículas',desc:'Conferência da base do Censo, relatório geral, anexos por escola e alunos por nível.',ic:'school',h:'blue',tags:['4 relatórios'],rel:[
+  R('validacao','Validação da base','Confere a planilha importada e aponta datas, etapas e situações com problema.','shield','validacao',['Censo','Rede']),
+  R('geral','Relatório geral','Panorama da rede: matrículas, distorção idade-série e escolas que pedem atenção.','chart','geral',['Censo','Rede']),
+  R('anexos','Anexos por escola','Lista de estudantes e ações recomendadas, escola por escola.','school','anexos',['Censo','Por escola']),
+  R('niveis','Alunos por nível','Matrículas e distorção por etapa e ano de ensino.','layers','niveis',['Censo','Por etapa'])]},
+ {id:'m3',nome:'Gestão, Riscos e Indicadores',desc:'Riscos e impactos, quadro-resumo executivo, testes e referências e SAEB/IDEB.',ic:'dash',h:'orange',tags:['4 relatórios'],rel:[
+  R('riscos','Riscos e impactos','Principais riscos identificados e o impacto esperado se nada for feito.','alert','riscos',['Gestão']),
+  R('resumo','Quadro-resumo executivo','Uma página com os números-chave para decisão da gestão.','dash','resumo',['Gestão']),
+  R('testes','Testes e referências','Verificações do cálculo e normas usadas como base das regras.','flask','testes',['Gestão']),
+  R('saeb','SAEB/IDEB','Indicadores de aprendizagem e fluxo por escola, com metas.','target','saeb',['Indicadores'])]},
+ {id:'m4',nome:'Documentos e Reuniões',desc:'Ofício circular e roteiro de reunião prontos para usar.',ic:'mail',h:'green',tags:['2 relatórios'],rel:[
+  R('oficio','Ofício circular','Modelo de ofício às escolas com as pendências a regularizar.','mail','oficio',['Documento']),
+  R('roteiro','Roteiro de reunião','Pauta pronta para reunião com diretores e coordenadores.','cal','roteiro',['Reunião'])]}
+];
+const mod=id=>MODS.find(m=>m.id===id),coordOf=(m,c)=>m&&m.coords&&m.coords.find(x=>x.id===c);
+const relsOf=(m,c)=>m?(m.coords?(coordOf(m,c)||{rel:[]}).rel:m.rel):[];
+const ctxOf=(m,c)=>{const cc=coordOf(m,c);return cc||m};
+const keyOf=(m,c,r)=>[m.id,c||'',r.id].join('|');
+const MODBI={id:'bi',nome:'Visão executiva',h:'blue',ic:'chart'},RBI={id:'bi',nome:'Painel BI',resumo:'',ic:'chart',tab:'bi',tipo:'bi',tags:[]};
+function achar(key){if(key==='bi')return{m:MODBI,cc:null,r:RBI};const[a,b,c]=key.split('|'),m=mod(a),cc=coordOf(m,b),r=relsOf(m,b).find(x=>x.id===c);return{m,cc,r}}
+
+/* ============ estado e navegação ============ */
+const S={v:'home',m:null,c:'',k:'',pg:0,z:1,fit:true,hl:'',imp:false};
+let APP_HTML='',BASE={tem:false,n:0},appFrame=null,appReady=false;const appQ=[];
+let ME={perfil:'',nome:'',login:''},COMP=[],ATUAL=null,ADMURL='',MANUT=null,AVISO=null;
+const REAL=()=>!!APP_HTML,N=x=>Number(x||0).toLocaleString('pt-BR');
+const VIEW=()=>REAL()&&ME.perfil&&ME.perfil!=='MASTER';
+const okTab=t=>!VIEW()||!!(ATUAL&&ATUAL.abas.indexOf(t)>=0);
+const podeImp=()=>!VIEW()||!!(ATUAL&&ATUAL.perm&&ATUAL.perm.imprimir);
+const fdtP=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]+' às '+m[4]+'h'+m[5]:''};
+const bannerTop=()=>{
+ if(ME.perfil==='MASTER'&&MANUT&&MANUT.efetiva)return `<div class="avisoM" role="status"><span>${ic('alert')}<b>Modo manutenção ativo.</b> Os usuários estão vendo a tela de manutenção. Você, como MASTER, continua com acesso total.</span><button class="btn btn-gh" type="button" data-act="a_manut">Gerenciar</button></div>`;
+ if(ME.perfil==='MASTER'&&MANUT&&!MANUT.efetiva&&MANUT.cfg&&MANUT.cfg.inicio&&MANUT.cfg.inicio>(MANUT.agora||''))return `<div class="avisoM" role="status"><span>${ic('cal')}<b>Manutenção programada</b> para ${esc(fdtP(MANUT.cfg.inicio))} até ${esc(fdtP(MANUT.cfg.fim))}.</span><button class="btn btn-gh" type="button" data-act="a_manut">Gerenciar</button></div>`;
+ if(VIEW()&&AVISO)return `<div class="avisoM" role="status"><span>${ic('alert')}<b>Manutenção programada:</b> o sistema ficará indisponível em ${esc(fdtP(AVISO.inicio))}${AVISO.fim?' e deve voltar em '+esc(fdtP(AVISO.fim)):''}. Conclua o que estiver fazendo antes disso.</span></div>`;
+ return''};
+const modVis=m=>(m.coords?m.coords.some(c=>c.rel.some(r=>okTab(r.tab))):m.rel.some(r=>okTab(r.tab)));
+/* ponte com o servidor (via tela de login; o token nunca chega aqui) */
+const RPC={};let rpcN=0;
+function rpc(fn){const args=[].slice.call(arguments,1);return new Promise((ok,er)=>{const id=++rpcN;RPC[id]={ok,er};parent.postMessage({rpc:id,fn,args},'*');setTimeout(()=>{if(RPC[id]){delete RPC[id];er(new Error('O servidor demorou para responder. Tente de novo.'))}},120000)})}
+const F={escola:'',turma:'',ano:DADOS.anos[0]};
+let pagesCache=[];
+const $=s=>document.querySelector(s);
+function go(p){Object.assign(S,p);render();window.scrollTo(0,0);try{history.pushState({},'')}catch(e){}}
+function voltar(){
+ if(S.v==='admin')Object.assign(S,{v:'home'});
+ else if(S.v==='reader')Object.assign(S,S.m?{v:'list',k:''}:{v:'home',k:''});
+ else if(S.v==='list')Object.assign(S,S.c?{v:'home',c:''}:{v:'home',m:null});
+ else if(S.v==='home'&&S.m)Object.assign(S,{m:null});
+ render();window.scrollTo(0,0)}
+window.addEventListener('popstate',()=>{voltar()});
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||4200)}
+
+/* ============ telas ============ */
+function steps(){
+ const at=S.v==='reader'?3:(S.v==='list'||(S.v==='home'&&S.m))?2:1;
+ const L=['Escolha o módulo','Escolha o relatório','Leia ou baixe'];
+ return `<ol class="steps" aria-label="Passo a passo">${L.map((t,i)=>`<li class="${i+1===at?'on':i+1<at?'ok':''}"${i+1===at?' aria-current="step"':''}><b>${i+1<at?ic('check').replace('class="ic"','class="ic" style="width:14px;height:14px"'):i+1}</b><span>${t}</span></li>`).join('')}</ol>`}
+
+const baseTxt=()=>REAL()?(BASE.tem?`Planilha carregada: ${N(BASE.n)} registros. Os relatórios usam esta base.`:'Nenhuma planilha importada ainda. Importe a planilha de matrículas para gerar os relatórios.'):'Modo de demonstração: os relatórios mostram dados de exemplo.';
+const baseStrip=()=>VIEW()&&ATUAL?`<section class="card base"><div class="tile sm h-blue">${ic('file')}</div><div><b>${esc(ATUAL.nome)}</b><p>${N(ATUAL.nEscolas)} ${ATUAL.nEscolas===1?'escola':'escolas'} · ${ATUAL.perm&&ATUAL.perm.imprimir?'consulta e impressão':'somente consulta'}${ATUAL.validade?' · válido até '+ATUAL.validade.split('-').reverse().join('/'):''}</p></div>${COMP.length>1?`<button class="btn btn-gh" type="button" data-act="trocarc">Trocar compartilhamento</button>`:''}</section>`:`<section class="card base"><div class="tile sm h-blue">${ic('file')}</div><div><b>Base de dados</b><p>${esc(baseTxt())}</p></div>${REAL()?`<button class="btn ${BASE.tem?'btn-gh':'btn-az'}" type="button" data-act="importar">${BASE.tem?'Trocar planilha':'Importar planilha'}</button>`:''}</section>`;
+const biTile=()=>REAL()&&okTab('bi')?`<article class="card bit h-blue" data-act="bi"><div class="tile">${ic('chart')}</div><div><h3>Painel BI</h3><p>Visão executiva da rede: indicadores, gráficos e escolas prioritárias.</p></div><button class="btn btn-az" type="button" data-act="bi">Abrir Painel BI${ic('right')}</button></article>`:'';
+function vEscolhe(){
+ const L=COMP.map(c=>`<article class="card rc h-blue"><div class="tile">${ic('file')}</div><div><div class="tags"><span class="chip">${N(c.nEscolas)} ${c.nEscolas===1?'escola':'escolas'}</span><span class="chip">${c.abas.length} ${c.abas.length===1?'relatório':'relatórios'}</span>${c.validade?`<span class="chip">Válido até ${esc(c.validade.split('-').reverse().join('/'))}</span>`:''}</div><h3>${esc(c.nome)}</h3><p>${c.perm&&c.perm.imprimir?'Consulta e impressão':'Somente consulta'}</p></div><div class="acts"><button class="btn btn-az" type="button" data-act="compart" data-v="${esc(c.id)}">Abrir${ic('right')}</button></div></article>`).join('');
+ return `<div class="hd"><div><h1 tabindex="-1">Relatórios compartilhados com você</h1><p class="sub">Escolha um compartilhamento para ver os relatórios liberados pela Secretaria.</p></div></div>${L?`<div class="rl">${L}</div>`:`<div class="card" style="padding:26px;text-align:center"><b>Nenhum relatório foi compartilhado com você ainda.</b><p class="sub" style="margin:6px auto 0">Quando a Secretaria liberar um relatório, ele aparecerá aqui.</p></div>`}`}
+const admStrip=()=>ME.perfil==='MASTER'&&window.vAdmin?`<section class="card base"><div class="tile sm h-violet">${ic('users')}</div><div><b>Compartilhar e administrar</b><p>Escolha quem vê quais relatórios, de quais escolas, cadastre usuários e consulte a auditoria.</p></div><button class="btn btn-az" type="button" data-act="adm">Compartilhar relatórios</button></section>`:'';
+const admMenu=()=>ME.perfil==='MASTER'&&window.vAdmin?`<button class="sm h-violet" type="button" data-act="adm"${S.v==='admin'?' aria-current="true"':''}><span class="num">${ic('users').replace('class="ic"','class="ic" style="width:15px;height:15px"')}</span><span><span class="nm">Compartilhar / Administração</span><small>Usuários e auditoria</small></span></button>`:'';
+function vHome(){
+ if(VIEW()&&!ATUAL)return vEscolhe();
+ if(S.m){const m=mod(S.m);
+  return `${steps()}<div class="crumb"><button type="button" data-act="home">Início</button><span>›</span><span aria-current="page">${esc(m.nome)}</span></div>
+  <div class="bar"><button class="btn btn-voltar" type="button" data-act="voltar">${ic('left')}Voltar</button></div>
+  <div class="hd"><div><h1 tabindex="-1">2. Selecione a Coordenação</h1><p class="sub">Cada coordenação tem os pareceres da sua etapa de ensino. Escolha a sua.</p></div></div>
+  <div class="cg">${m.coords.filter(c=>c.rel.some(r=>okTab(r.tab))).map(c=>`<article class="card cc h-${c.h}" data-act="coord" data-v="${c.id}"><div class="tile">${ic(c.ic)}</div><div class="tags">${c.etapas.map(e=>`<span class="chip">${esc(e)}</span>`).join('')}</div><h3>${esc(c.nome)}</h3><p>${esc(c.desc)}</p><button class="btn btn-az" type="button" data-act="coord" data-v="${c.id}">Acessar Relatórios${ic('right')}</button></article>`).join('')}</div>`}
+ return `${steps()}<div class="hd"><div><h1 tabindex="-1">2. Selecione a Coordenação ou Relatório</h1><p class="sub">Escolha um módulo abaixo (ou no menu ao lado). Em seguida você verá os relatórios disponíveis.</p></div></div>
+ ${baseStrip()}${admStrip()}<div class="bento">${MODS.filter(modVis).map((m,i)=>`<article class="card mc h-${m.h}" data-act="mod" data-v="${m.id}"><div class="top2"><div class="tile">${ic(m.ic)}</div><span class="big-n" aria-hidden="true">${i+1}</span></div><h3>${esc(m.nome)}</h3><p>${esc(m.desc)}</p><div class="tags">${m.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><button class="btn btn-az" type="button" data-act="mod" data-v="${m.id}" aria-label="Acessar relatórios do módulo ${i+1}: ${esc(m.nome)}">Acessar Relatórios${ic('right')}</button></article>`).join('')}</div>${biTile()}`}
+
+function turmasOpc(){
+ const es=F.escola?DADOS.escolas.filter(e=>e.id===F.escola):DADOS.escolas,set=[...new Set(es.flatMap(e=>e.turmas))];
+ return `<option value="">Todas as turmas e setores</option>`+set.map(t=>`<option${F.turma===t?' selected':''}>${esc(t)}</option>`).join('')}
+function vList(){
+ const m=mod(S.m),cc=coordOf(m,S.c),c=cc||m,rels=relsOf(m,S.c).filter(r=>okTab(r.tab));
+ return `${steps()}<nav class="crumb" aria-label="Você está em"><button type="button" data-act="home">Início</button><span>›</span>${cc?`<button type="button" data-act="mod" data-v="${m.id}">${esc(m.nome)}</button><span>›</span><span aria-current="page">${esc(cc.nome)}</span>`:`<span aria-current="page">${esc(m.nome)}</span>`}</nav>
+ <div class="bar"><button class="btn btn-voltar" type="button" data-act="voltar">${ic('left')}Voltar</button></div>
+ <div class="hd"><div style="display:flex;gap:14px;align-items:center"><div class="tile h-${c.h}">${ic(c.ic)}</div><div><h1 tabindex="-1">${esc(c.nome)}</h1><p class="sub">${esc(c.desc)}</p></div></div></div>
+ <section class="card fil" aria-label="Filtros rápidos">
+  <div class="fg"><label for="f-esc">Escola</label><select id="f-esc" data-f="escola"><option value="">Todas as escolas</option>${DADOS.escolas.map(e=>`<option value="${e.id}"${F.escola===e.id?' selected':''}>${esc(e.nome)}</option>`).join('')}</select></div>
+  ${REAL()&&S.c!=='ei'?'':`<div class="fg"><label for="f-tur">Turma / Setor</label><select id="f-tur" data-f="turma">${turmasOpc()}</select></div>`}
+  <div class="fg"><label for="f-ano">Ano letivo</label><select id="f-ano" data-f="ano">${DADOS.anos.map(a=>`<option${F.ano===a?' selected':''}>${a}</option>`).join('')}</select></div>
+  <button class="btn btn-gh" type="button" data-act="limpar">Limpar filtros</button></section>
+ <div class="rl">${rels.map(r=>{const k=keyOf(m,S.c,r);return `<article class="card rc h-${c.h}${S.hl===k?' hl':''}" id="r-${k.replace(/\|/g,'-')}"><div class="tile">${ic(r.ic)}</div><div><div class="tags">${r.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><h3>${esc(r.nome)}</h3><p>${esc(r.resumo)}</p></div><div class="acts"><button class="btn btn-az" type="button" data-act="ver" data-v="${k}">${ic('file')}Visualizar na Tela</button>${podeImp()?`<button class="btn btn-vd" type="button" data-act="pdf" data-v="${k}">${ic('download')}Baixar PDF</button>`:''}</div></article>`}).join('')}</div>`}
+
+function filtroTxt(){const e=DADOS.escolas.find(x=>x.id===F.escola);return `Escola: ${e?e.nome:'todas as escolas'}${REAL()&&S.c!=='ei'?'':' · Turma/Setor: '+(F.turma||'todos')} · Ano letivo: ${F.ano}`}
+function vReader(){
+ const{m,cc,r}=achar(S.k),c=cc||m;
+ return `${steps()}<nav class="crumb" aria-label="Você está em"><button type="button" data-act="home">Início</button>${m.id==='bi'?'':`<span>›</span><button type="button" data-act="mod" data-v="${m.id}">${esc(m.nome)}</button>`}${cc?`<span>›</span><button type="button" data-act="coord" data-v="${cc.id}">${esc(cc.nome)}</button>`:''}<span>›</span><span aria-current="page">${esc(r.nome)}</span></nav>
+ <section class="card rdh"><button class="btn btn-voltar" type="button" data-act="voltar">${ic('left')}Voltar</button><div class="rdt h-${c.h}"><div class="tile sm">${ic(r.ic)}</div><div><h1 tabindex="-1">${esc(r.nome)}</h1><p>${esc(filtroTxt())}</p></div></div><div class="rda">${podeImp()?`<button class="btn btn-az big" type="button" data-act="print">${ic('print')}Imprimir Documento</button><button class="btn btn-vd big" type="button" data-act="pdfdoc">${ic('download')}Baixar PDF</button>`:'<span class="chip">Somente consulta</span>'}</div></section>
+ <section class="card tool" aria-label="Controles do documento"><div class="grp"><button class="btn btn-gh" type="button" data-act="zout" aria-label="Diminuir zoom">${ic('zout')}</button><output id="zv" aria-live="polite"></output><button class="btn btn-gh" type="button" data-act="zin" aria-label="Aumentar zoom">${ic('zin')}</button><button class="btn btn-gh" type="button" data-act="fit">${ic('fit')}Ajustar à tela</button></div>
+ ${REAL()?'':`<div class="grp"><button class="btn btn-gh" type="button" data-act="prev" id="bp" aria-label="Página anterior">${ic('cl')}</button><output id="pv" aria-live="polite"></output><button class="btn btn-gh" type="button" data-act="next" id="bx" aria-label="Próxima página">${ic('cr')}</button></div>`}</section>
+ ${REAL()?'':`<div class="stage" id="stage"><div id="host"></div></div>`}`}
+
+function render(){
+ $('#view').innerHTML=(S.v!=='admin'?bannerTop():'')+(S.v==='home'?vHome():S.v==='list'?vList():S.v==='admin'?(window.vAdmin?window.vAdmin():''):vReader());
+ $('#menu').innerHTML=MODS.filter(modVis).map((m,i)=>`<button class="sm h-${m.h}" type="button" data-act="mod" data-v="${m.id}"${S.m===m.id?' aria-current="true"':''}><span class="num">${i+1}</span><span><span class="nm">${esc(m.nome)}</span><small>${m.tags[0]}</small></span></button>`).join('')+admMenu();
+ pintaNav();
+ if(S.v==='admin'&&window.admDepois)window.admDepois();
+ $('#appHost').hidden=!(S.v==='reader'&&REAL());
+ if(S.v==='reader'&&REAL())montaApp();
+ else if(S.v==='reader'){pagesCache=DOCS(S.k);S.pg=Math.min(S.pg,pagesCache.length-1);if(S.fit)ajusta(true);pintaFolha()}
+ if(S.v==='list'&&S.hl){const e=document.getElementById('r-'+S.hl.replace(/\|/g,'-'));if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'});setTimeout(()=>{S.hl=''},0)}
+ else{const h=$('#view h1');if(h&&!matchMedia('(pointer:coarse)').matches)h.focus({preventScroll:true})}}
+function pintaNav(painel){
+ const it=[['home','Início','home'],['busca','Buscar','search'],['notif','Notificações','bell'],['conta','Minha Conta','user']];
+ $('#bn').innerHTML=it.map(([a,t,i])=>`<button type="button" data-act="${a==='home'?'home':'painel'}" data-v="${a}"${(painel||'home')===a?' aria-current="true"':''}>${ic(i)}<span>${t}</span>${a==='notif'?'<span class="dot">3</span>':''}</button>`).join('')}
+
+/* ============ sistema de conferência embutido (modo real, dentro do login) ============ */
+function appSend(m){if(appFrame&&appReady)appFrame.contentWindow.postMessage(m,'*');else appQ.push(m)}
+function garantirApp(){
+ if(appFrame)return;const h=$('#appHost');
+ appFrame=document.createElement('iframe');appFrame.title='Relatório do sistema';appFrame.dataset.embed='1';appFrame.setAttribute('allow','clipboard-write');
+ appFrame.onload=()=>{appReady=true;appQ.splice(0).forEach(m=>appFrame.contentWindow.postMessage(m,'*'))};appFrame.srcdoc=APP_HTML;h.appendChild(appFrame)}
+const ROWS={};let rowsN=0;
+function pedirBase(){return new Promise((ok,er)=>{garantirApp();const id=++rowsN;ROWS[id]=ok;appSend({pedirRows:id});setTimeout(()=>{if(ROWS[id]){delete ROWS[id];er(new Error('O sistema não respondeu. Tente de novo.'))}},20000)})}
+function montaApp(){
+ garantirApp();
+ const{r}=achar(S.k);if(VIEW()&&ATUAL)rpc('registrarUso',ATUAL.id,r.tab).catch(()=>0);appSend({abrir:r.tab,escola:F.escola||'all',turma:(S.c==='ei'?F.turma:''),ano:F.ano,importar:S.imp?1:0,zoom:S.z});S.imp=false;
+ const z=$('#zv');if(z)z.textContent=Math.round(S.z*100)+'%'}
+const pinta=()=>{if(REAL()){const z=$('#zv');if(z)z.textContent=Math.round(S.z*100)+'%';appSend({zoom:S.z})}else pintaFolha()};
+/* usuários: confere a cada minuto se entrou manutenção (ou aviso prévio); ao entrar, o painel fecha e aparece a tela de manutenção */
+function atualizaBanner(){const v=$('#view');if(!v)return;const f=v.firstElementChild;if(f&&f.classList.contains('avisoM'))f.remove();const h=S.v==='admin'?'':bannerTop();if(h)v.insertAdjacentHTML('afterbegin',h)}
+let vigiaT=null;
+function vigia(){
+ if(!VIEW()||vigiaT)return;
+ const f=()=>rpc('statusSistema').then(r=>{
+  if(r.manut){clearInterval(vigiaT);parent.postMessage({manut:1},'*');return}
+  const n=r.aviso?JSON.stringify(r.aviso):'',o=AVISO?JSON.stringify(AVISO):'';
+  if(n!==o){AVISO=r.aviso||null;atualizaBanner()}}).catch(e=>{if(/^MANUTENCAO/i.test(e.message)){clearInterval(vigiaT)}});
+ vigiaT=setInterval(f,window.VIGIA_MS||60000);f()}
+function injetaAdm(code){
+ try{
+  if(!window.PAINEL)throw new Error('o painel não terminou de carregar');
+  const dp=new DOMParser().parseFromString(code,'text/html');
+  dp.querySelectorAll('style').forEach(s=>{const n=document.createElement('style');n.textContent=s.textContent;document.head.appendChild(n)});
+  dp.querySelectorAll('script').forEach(s=>{const n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n)});
+  if(!window.vAdmin)throw new Error('o módulo de administração não iniciou (confira se o arquivo "admin" é o desta versão)')
+ }catch(x){console.error(x);const t=$('#toast');t.textContent='Não foi possível carregar a administração: '+x.message;t.classList.add('on')}}
+function abrirComp(id){
+ toast('Carregando os dados do compartilhamento…',9000);
+ rpc('abrirCompartilhamento',id).then(r=>{
+  const m=r.meta;ATUAL={id:m.id,nome:m.nome,abas:m.abas,perm:m.perm||{},validade:m.validade,nEscolas:m.nEscolas};
+  BASE={tem:false,n:0};garantirApp();
+  appSend({snap:{rows:r.rows,app:r.app,config:r.config,marca:r.marca,perm:m.perm||{},abas:m.abas}});
+  S.m=null;S.c='';S.v='home';render();toast('Dados carregados.')
+ }).catch(e=>toast(e.message,7000))}
+window.addEventListener('message',e=>{
+ const d=e.data||{};
+ if(e.source===window.parent){
+  if((d.tipo==='init'||d.tipo==='app')&&(d.app||d.html)&&!APP_HTML){
+   APP_HTML=d.app||d.html;DADOS.demo=false;DADOS.escolas=[];F.escola='';F.turma='';
+   ME={perfil:d.perfil||'MASTER',nome:d.nome||'',login:d.login||'',versao:d.versao||''};COMP=d.compart||[];ADMURL=d.url||'';MANUT=d.manut||null;vigia();
+   if(d.nome){DADOS.usuario={nome:d.nome,perfil:d.perfil==='MASTER'?'Administrador (MASTER)':d.perfil==='CONVIDADO'?'Convidado':'Usuário'};$('#avatar').textContent=d.nome.split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+   if(d.adm)injetaAdm(d.adm);
+   render();if(VIEW()&&COMP.length===1)abrirComp(COMP[0].id);return}
+  if(d.rpcRes&&RPC[d.rpcRes]){const q=RPC[d.rpcRes];delete RPC[d.rpcRes];d.ok?(d.data==null?q.er(new Error('O servidor não devolveu dados. Atualize a página (Ctrl+F5) e entre de novo. Se continuar, a implantação pode estar desatualizada.')):q.ok(d.data)):q.er(new Error(d.erro||'Falha no servidor.'));return}}
+ if(appFrame&&e.source===appFrame.contentWindow){
+  if(d.tipo==='dados'){
+   BASE={tem:!!d.tem,n:d.n||0};if(d.escolas&&d.escolas.length)DADOS.escolas=d.escolas.map(x=>({id:String(x.id),nome:x.nome,turmas:x.turmas||[]}));
+   if(S.v==='home'||S.v==='list')render()}
+  else if(d.tipo==='rows'&&ROWS[d.id]){const f=ROWS[d.id];delete ROWS[d.id];f(d)}}});
+
+/* ============ leitor: zoom, páginas, impressão ============ */
+function ajusta(){const st=$('#stage');const w=st?st.clientWidth:innerWidth;S.z=Math.max(.3,Math.min(1.25,Math.floor((w-26)/794*20)/20))}
+function pintaFolha(){
+ $('#host').innerHTML=pagesCache[S.pg];$('#host .sheet').style.setProperty('--z',S.z);
+ $('#zv').textContent=Math.round(S.z*100)+'%';$('#pv').textContent='Página '+(S.pg+1)+' de '+pagesCache.length;
+ $('#bp').disabled=S.pg<=0;$('#bx').disabled=S.pg>=pagesCache.length-1}
+function imprimir(){
+ if(REAL()){if(!BASE.tem){toast('Importe a planilha primeiro, no cartão de importação acima do documento.',6000);return}appSend({print:1});return}
+ $('#printArea').innerHTML=pagesCache.join('');
+ try{window.print()}catch(e){toast('Não foi possível abrir a impressão aqui. Use o menu do navegador e escolha Imprimir.')}}
+
+/* ============ documentos (modelos com dados de exemplo) ============ */
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const escNome=id=>(DADOS.escolas.find(e=>e.id===id)||{}).nome||'';
+const seed=(a,m)=>(a*37+11)%m;
+const LN=n=>'<div class="ln"></div>'.repeat(n);
+const demo=()=>DADOS.demo?'<p class="demo">Prévia com dados de exemplo. Os nomes e números reais virão do sistema.</p>':'';
+const cab=sub=>`<div class="lh"><div class="br">${ic('school')}</div><div><b>${esc(DADOS.org.prefeitura)}</b><br>${esc(DADOS.org.secretaria)}<br><span>${esc(sub)}</span></div></div>`;
+const meta=()=>`<p class="meta">${esc(filtroTxt())}</p>`;
+const ident=()=>`<div class="idg">${[['Estudante',''],['Data de nascimento',''],['Escola',escNome(F.escola)],['Turma / Setor',F.turma],['Professor(a)',''],['Período / Bimestre','']].map(([l,v])=>`<div><label>${l}</label><div class="fv">${esc(v)}</div></div>`).join('')}</div>`;
+const assin=l=>`<div class="sg">${l.map(x=>`<div>${x}</div>`).join('')}</div>`;
+const TB=(h,rows)=>`<table class="tb"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const KP=l=>`<div class="kp">${l.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+const CAMPOS={ei:['O eu, o outro e o nós','Corpo, gestos e movimentos','Traços, sons, cores e formas','Escuta, fala, pensamento e imaginação','Espaços, tempos, quantidades, relações e transformações'],ef:['Língua Portuguesa','Matemática','Ciências','História','Geografia','Arte','Educação Física'],eja:['Linguagens','Matemática','Ciências da Natureza','Ciências Humanas']};
+const ROT={ei:'Campos de experiência',ef:'Componentes curriculares',eja:'Áreas de conhecimento'};
+const escolasAmostra=()=>(F.escola?DADOS.escolas.filter(e=>e.id===F.escola):DADOS.escolas);
+const D={
+ parecer:(r,sub)=>[
+  cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${ident()}<h2>${ROT[r.campos]}</h2>${CAMPOS[r.campos].map(c=>`<div class="cp"><b>${c}</b>${LN(2)}</div>`).join('')}`,
+  cab(sub)+`<h2>Avaliação do período</h2>${LN(5)}<h2>Observações e encaminhamentos</h2>${LN(6)}${assin(['Professor(a)','Coordenação pedagógica','Direção','Responsável legal'])}`],
+ indiv:(r,sub)=>[
+  cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${ident()}<h2>Potencialidades</h2>${LN(4)}<h2>Aprendizagens consolidadas</h2>${LN(4)}<h2>Aprendizagens em desenvolvimento</h2>${LN(4)}<h2>Apoios necessários</h2>${LN(4)}`,
+  cab(sub)+`<h2>Combinados com a família</h2>${LN(6)}<h2>Encaminhamentos</h2>${LN(5)}${assin(['Professor(a)','Coordenação pedagógica','Direção','Responsável legal'])}`],
+ descr:(r,sub)=>[
+  cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${ident()}<h2>Parecer descritivo</h2>${LN(17)}`,
+  cab(sub)+`<h2>Continuação do parecer descritivo</h2>${LN(16)}${assin(['Professor(a)','Coordenação pedagógica','Direção','Responsável legal'])}`],
+ validacao:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}<h2>Resultado das verificações</h2>`+TB(['Verificação','Situação','Ocorrências'],[['Colunas obrigatórias presentes','Concluída','0'],['Datas de nascimento válidas','Atenção','7'],['Etapa de matrícula reconhecida','Atenção','12'],['Situação da matrícula informada','Concluída','0'],['Estudantes repetidos na base','Atenção','4'],['Escolas sem matrículas ativas','Concluída','0']])+`<h2>Como ler</h2><p>“Concluída” indica que não há nada a corrigir. “Atenção” indica registros que devem ser conferidos antes de usar os demais relatórios.</p>`],
+ geral:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}`+KP([['2.140','Matrículas ativas'],['1.620','Fund. regular'],['312','Em distorção'],['19,3%','Taxa D.2']])+`<h2>Situação por escola</h2>`+TB(['Escola','Ativas','Em distorção','Taxa D.2'],escolasAmostra().map((e,i)=>{const a=300+seed(i+2,260),d=20+seed(i+5,90);return [esc(e.nome),a,d,(d/a*100).toFixed(1).replace('.',',')+'%']}))],
+ anexos:(r,sub)=>{const e=escolasAmostra()[0];return[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}<h2>${esc(e.nome)}</h2>`+TB(['Estudante','Nascimento','Turma','Situação'],Array.from({length:12},(_,i)=>['Estudante '+(i+1),`${String(1+seed(i+1,27)).padStart(2,'0')}/0${1+seed(i,9)}/20${10+seed(i+3,5)}`,e.turmas[i%e.turmas.length],i%4?'Em atenção':'Distorção']))+`<p>Ações recomendadas aparecem na página seguinte.</p>`,
+  cab(sub)+`<h2>Ações recomendadas</h2><ol><li>Elaborar plano individual de aprendizagem para os estudantes em distorção.</li><li>Conferir data de nascimento e etapa no Educacenso nos casos em atenção.</li><li>Fazer busca ativa de quem não tem matrícula ativa na base.</li></ol>`]},
+ niveis:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}<h2>Matrículas por etapa</h2>`+TB(['Etapa','Matrículas ativas','Em distorção','Taxa'],['Creche','Pré-escola','1º ao 5º ano','6º ao 9º ano','EJA'].map((t,i)=>{const a=150+seed(i+3,300),d=t.startsWith('Cr')||t.startsWith('Pré')?'–':10+seed(i,70);return[t,a,d,d==='–'?'–':(d/a*100).toFixed(1).replace('.',',')+'%']}))],
+ riscos:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}`+TB(['Risco','Probabilidade','Impacto','Ação sugerida'],[['Distorção idade-série elevada em escolas da rede','Alta','Alto','Plano individual e turmas de correção de fluxo'],['Dados de nascimento incorretos no Educacenso','Média','Médio','Conferir e corrigir antes do fechamento'],['Duplicidade de matrícula','Média','Médio','Regularizar com as escolas envolvidas'],['Estudantes sem matrícula ativa','Baixa','Alto','Busca ativa']])],
+ resumo:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}`+KP([['5','Escolas'],['2.140','Matrículas ativas'],['19,3%','Taxa D.2'],['3','Escolas em alerta']])+`<h2>Pontos de atenção</h2><ul><li>A maior taxa de distorção está nos anos finais do Fundamental.</li><li>Há registros com data de nascimento a conferir antes do fechamento.</li></ul><h2>Decisões sugeridas</h2><ol><li>Priorizar as escolas em alerta.</li><li>Agendar reunião com diretores e coordenadores.</li></ol>`],
+ testes:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}<h2>Verificações do cálculo</h2>`+TB(['Teste','Resultado'],[['Idade calculada em 31/03','Aprovado'],['Idade ideal por ano do Fundamental','Aprovado'],['Taxa D.2 = distorção ÷ matrículas do Fundamental regular','Aprovado']])+`<h2>Referências</h2><ul><li>Lei nº 9.394/1996 (LDB).</li><li>Resolução CNE/CEB nº 2/2018 (corte etário de 31/03).</li><li>Resolução CNE/CEB nº 3/2025 (Diretrizes da EJA).</li></ul>`],
+ saeb:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}`+TB(['Escola','Resultado','Meta','Situação'],escolasAmostra().map((e,i)=>[esc(e.nome),(4.5+seed(i,20)/10).toFixed(1).replace('.',','),'6,0',i%2?'Abaixo da meta':'Próximo da meta']))],
+ peiind:(r,sub)=>[cab(sub)+`<h1>Relatório individual de acompanhamento do desenvolvimento da criança</h1>${meta()}${demo()}<div class="idg">${[['Criança','Criança de exemplo'],['Nascimento','12/05/2022'],['Escola',escNome(F.escola)],['Turma','Maternal II'],['Grupo etário (BNCC)','Crianças bem pequenas'],['Período','☐ 1º sem. ☐ 2º sem.']].map(([l,v])=>`<div><label>${l}</label><div class="fv">${esc(v)}</div></div>`).join('')}</div>`+['O eu, o outro e o nós','Corpo, gestos e movimentos','Traços, sons, cores e formas','Escuta, fala, pensamento e imaginação','Espaços, tempos, quantidades, relações e transformações'].map(c=>`<div class="cp"><b>${c}</b>${LN(2)}</div>`).join('')+`<h2>Interesses e brincadeiras preferidas</h2>${LN(2)}`,cab(sub)+`<h2>Cuidados e rotina</h2>${LN(2)}<h2>O que planejei a partir das observações</h2>${LN(3)}<h2>Diálogo com a família</h2>${LN(3)}${assin(['Professor(a)','Coordenação pedagógica','Responsável (ciente)'])}`],
+ peidesc:(r,sub)=>[cab(sub)+`<h1>Parecer descritivo da criança</h1>${meta()}${demo()}${ident()}<h2>Percurso da criança no período</h2>${LN(16)}`,cab(sub)+`<h2>Continuação</h2>${LN(10)}<h2>Registro para a transição ao Ensino Fundamental</h2>${LN(4)}${assin(['Professor(a)','Coordenação pedagógica','Ciente da família (data)'])}`],
+ oficio:(r,sub)=>[cab(sub)+`<h1>Ofício Circular nº ____/${F.ano}</h1><p style="text-align:right">Local, ${hoje()}</p><p><b>Às Direções das Unidades Escolares</b></p><p><b>Assunto:</b> Regularização de pendências do Censo Escolar.</p><p>Prezados(as) Diretores(as),</p><p>Encaminhamos a relação de pendências identificadas na conferência da base de matrículas, para conferência e correção no prazo de ____ dias.</p><p>Solicitamos que cada unidade confira a data de nascimento e a etapa dos estudantes indicados, bem como situações de duplicidade de matrícula, registrando as providências adotadas.</p><p>Colocamo-nos à disposição para esclarecimentos.</p><p>Atenciosamente,</p>${assin(['Secretário(a) Municipal de Educação','Coordenação do Censo Escolar'])}${demo()}`],
+ roteiro:(r,sub)=>[cab(sub)+`<h1>${esc(r.nome)}</h1>${meta()}${demo()}`+TB(['Horário','Tópico','Responsável'],[['08h30','Abertura e objetivos da reunião','Secretaria'],['08h45','Panorama da rede: matrículas e distorção idade-série','Coordenação'],['09h15','Escolas em alerta e plano de ação','Direções'],['09h45','Pendências do Censo e prazos','Coordenação do Censo'],['10h15','Encaminhamentos e próximos passos','Todos']])+`<h2>Anotações</h2>${LN(8)}`]
+};
+function DOCS(key){
+ const{m,cc,r}=achar(key),sub=(cc?cc.nome:m.nome),raw=D[r.tipo](r,sub);
+ return raw.map((inner,i)=>`<article class="sheet">${inner}<footer><span>${esc(DADOS.org.secretaria)} · ${esc(r.nome)}</span><span>Página ${i+1} de ${raw.length}</span></footer></article>`)}
+
+/* ============ painéis: busca, notificações, conta ============ */
+function indice(){const L=[];MODS.forEach(m=>{if(m.coords)m.coords.forEach(c=>c.rel.forEach(r=>okTab(r.tab)&&L.push({k:keyOf(m,c.id,r),nome:r.nome,ctx:m.nome+' · '+c.nome,ic:r.ic,h:c.h,m:m.id,c:c.id})));else m.rel.forEach(r=>okTab(r.tab)&&L.push({k:keyOf(m,'',r),nome:r.nome,ctx:m.nome,ic:r.ic,h:m.h,m:m.id,c:''}))});return L}
+function resultados(q){const n=norm(q.trim()),L=indice().filter(x=>!n||norm(x.nome+' '+x.ctx).includes(n)).sort((x,y)=>(n&&norm(y.nome).includes(n))-(n&&norm(x.nome).includes(n)));
+ return L.length?L.map(x=>`<button type="button" class="h-${x.h}" data-act="achado" data-v="${x.k}"><span class="tile sm">${ic(x.ic)}</span><span><b>${esc(x.nome)}</b><small>${esc(x.ctx)}</small></span></button>`).join(''):'<p class="sub">Nenhum relatório encontrado. Tente outra palavra, como “parecer” ou “escola”.</p>'}
+function painel(t){
+ const ov=$('#ov'),pn=$('#pn');let h='';
+ const topo=(tt)=>`<header><h2>${tt}</h2><button class="btn btn-gh" type="button" data-act="fechar" aria-label="Fechar">${ic('x')}</button></header>`;
+ if(t==='busca')h=topo('Buscar relatório')+`<input type="search" id="q" placeholder="Digite o nome do relatório" aria-label="Buscar relatório" autocomplete="off"><div class="res" id="res">${resultados('')}</div>`;
+ else if(t==='senha'){const f='min-height:48px;width:100%;padding:0 12px;border:1px solid #CBD5E1;border-radius:12px;font:inherit';h=topo('Trocar minha senha')+`<div class="fg" style="margin-bottom:10px"><label for="sp_a">Senha atual</label><input id="sp_a" type="password" autocomplete="current-password" style="${f}"></div><div class="fg" style="margin-bottom:10px"><label for="sp_n">Nova senha (6 números)</label><input id="sp_n" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" style="${f}"></div><div class="fg" style="margin-bottom:10px"><label for="sp_n2">Repita a nova senha</label><input id="sp_n2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" style="${f}"></div><p id="sp_e" role="alert" style="color:#991B1B;min-height:1.4em"></p><button class="btn btn-az" type="button" data-act="senhaok" style="width:100%">Salvar nova senha</button>`}
+ else if(t==='notif'&&REAL())h=topo('Notificações')+'<p class="sub">Nenhuma notificação no momento.</p>';
+ else if(t==='notif')h=topo('Notificações')+`<div class="nt"><b>Parecer descritivo: 12 pendências</b><br><small>Coordenação da EJA · exemplo</small></div><div class="nt"><b>Base importada com 3 alertas de validação</b><br><small>Censo e Matrículas · exemplo</small></div><div class="nt"><b>Reunião com diretores na sexta-feira</b><br><small>Documentos e Reuniões · exemplo</small></div>`;
+ else h=topo('Minha conta')+(ME.versao?`<p class="sub" style="margin:0 0 10px">Versão do sistema: ${esc(ME.versao)}</p>`:'')+(ME.perfil==='MASTER'&&window.vAdmin?`<button class="btn btn-az" type="button" data-act="adm" style="width:100%;margin-bottom:10px">${ic('users')}Compartilhar / Administração</button>`:'')+(ME.login&&ME.login!=='convidado'?`<button class="btn btn-gh" type="button" data-act="trocasenha" style="width:100%;margin-bottom:10px">Trocar minha senha</button>`:'')+`<div class="nt"><b>${esc(DADOS.usuario.nome)}</b><br><small>Perfil: ${esc(DADOS.usuario.perfil)}</small></div><button class="btn btn-az" type="button" data-act="sair" style="width:100%">${ic('out')}Sair do sistema</button>`;
+ pn.innerHTML=h;ov.classList.add('on');ov.dataset.t=t;pintaNav(t);
+ const q=$('#q');if(q){q.focus();q.oninput=()=>{$('#res').innerHTML=resultados(q.value)}}}
+function fechar(){$('#ov').classList.remove('on');pintaNav()}
+
+/* ============ eventos ============ */
+const AC={
+ home:()=>{fechar();go({v:'home',m:null,c:'',k:''})},
+ voltar:()=>voltar(),
+ mod:t=>{fechar();const m=mod(t.dataset.v);go(m.coords?{v:'home',m:m.id,c:'',k:''}:{v:'list',m:m.id,c:'',k:''})},
+ coord:t=>go({v:'list',m:S.m||'m1',c:t.dataset.v,k:''}),
+ ver:t=>go({v:'reader',k:t.dataset.v,pg:0,fit:true,z:1}),
+ adm:()=>{fechar();go({v:'admin',m:null,c:'',k:''})},
+ compart:t=>abrirComp(t.dataset.v),
+ trocarc:()=>{ATUAL=null;BASE={tem:false,n:0};render()},
+ trocasenha:()=>painel('senha'),
+ senhaok:()=>{const a=$('#sp_a').value,n=$('#sp_n').value,n2=$('#sp_n2').value,e=$('#sp_e');e.textContent='';if(n!==n2){e.textContent='As senhas novas não são iguais.';return}rpc('trocarSenha',a,n).then(()=>{fechar();toast('Senha alterada.',5000)}).catch(x=>{e.textContent=x.message})},
+ pdf:t=>{go({v:'reader',k:t.dataset.v,pg:0,fit:true,z:1});AC.pdfdoc()},
+ print:()=>imprimir(),
+ pdfdoc:()=>{if(REAL()&&!BASE.tem){imprimir();return}toast('Na janela que abrir, escolha “Salvar como PDF” como destino da impressão.',6000);setTimeout(imprimir,700)},
+ zin:()=>{S.fit=false;S.z=Math.min(2,Math.round((S.z+.1)*10)/10);pinta()},
+ zout:()=>{S.fit=false;S.z=Math.max(.3,Math.round((S.z-.1)*10)/10);pinta()},
+ fit:()=>{S.fit=true;if(REAL())S.z=1;else ajusta();pinta()},
+ importar:()=>go({v:'reader',k:'m2||validacao',m:null,c:'',imp:true,z:1}),
+ bi:()=>go({v:'reader',k:'bi',m:null,c:'',z:1}),
+ prev:()=>{if(S.pg>0){S.pg--;pintaFolha()}},
+ next:()=>{if(S.pg<pagesCache.length-1){S.pg++;pintaFolha()}},
+ limpar:()=>{F.escola='';F.turma='';F.ano=DADOS.anos[0];render()},
+ painel:t=>painel(t.dataset.v),
+ fechar:()=>fechar(),
+ achado:t=>{fechar();const{m,cc}=achar(t.dataset.v);go({v:'list',m:m.id,c:cc?cc.id:'',k:'',hl:t.dataset.v})},
+ sair:()=>{fechar();if(window.parent!==window){try{window.parent.postMessage({sair:1},'*')}catch(e){}}else toast('Sessão encerrada (demonstração).')}
+};
+document.addEventListener('click',e=>{
+ if(e.target.id==='ov'){fechar();return}
+ const t=e.target.closest('[data-act]');if(!t||t.disabled)return;
+ const a=AC[t.dataset.act];if(a)a(t)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k)return;F[k]=e.target.value;if(k==='escola')F.turma='';const id=e.target.id;render();const n=document.getElementById(id);if(n)n.focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#ov').classList.contains('on'))fechar();else if(S.v!=='home'||S.m)voltar();return}
+ if(S.v==='reader'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+  if(e.key==='ArrowRight')AC.next();else if(e.key==='ArrowLeft')AC.prev();else if(e.key==='+'||e.key==='=')AC.zin();else if(e.key==='-')AC.zout()}});
+window.addEventListener('resize',()=>{if(S.v==='reader'&&S.fit){ajusta();pintaFolha()}});
+
+window.PAINEL={AC,rpc,toast,esc,ic,N,go,S,pedirBase,$,admUrl:()=>ADMURL,setManut:m=>{MANUT=m}};
+$('#logo').innerHTML=ic('cap');$('#ic-s').innerHTML=ic('search');$('#ic-b').innerHTML=ic('bell');
+$('#avatar').textContent=DADOS.usuario.nome.split(' ').filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase();
+render();
+</script>
+</body>
+</html>
