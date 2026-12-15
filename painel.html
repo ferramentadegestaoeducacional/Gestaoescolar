@@ -523,7 +523,9 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(S.v==='reader'&&S.fit){ajusta();pintaFolha()}});
 
 window.PAINEL={AC,rpc,toast,esc,ic,N,go,S,pedirBase,$,admUrl:()=>ADMURL,setManut:m=>{MANUT=m}};
-$('#logo').innerHTML=ic('cap');$('#ic-s').innerHTML=ic('search');$('#ic-b').innerHTML=ic('bell');
+if($('#logo'))$('#logo').innerHTML=ic('cap');
+if($('#ic-s'))$('#ic-s').innerHTML=ic('search');
+if($('#ic-b'))$('#ic-b').innerHTML=ic('bell');
 $('#avatar').textContent=DADOS.usuario.nome.split(' ').filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase();
 render();
 </script>
