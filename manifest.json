@@ -1,6 +1,6 @@
 {
   "name": "Painel de Relatórios – Gestão Educacional",
-  "short_name": "Painel Censo",
+  "short_name": "Gestão Escolar",
   "description": "Painel de Relatórios e Conferência do Censo Escolar",
   "start_url": "./",
   "display": "standalone",
