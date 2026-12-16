@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1D4ED8">
+  <meta name="theme-color" content="#071D41">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,21 +18,242 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body, iframe {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #071D41;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Tela Inicial (Splash Screen) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(29, 78, 216, 0.42) 0%, rgba(2, 132, 199, 0.14) 38%, rgba(7, 29, 65, 0.96) 76%),
+        #071D41;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash-screen.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Gráficos decorativos no topo e na base */
+    .bg-chart {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: 210px;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+
+    .bg-chart.top {
+      top: 0;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%);
+    }
+
+    .bg-chart.bottom {
+      bottom: 0;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Conteúdo central */
+    .splash-conteudo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Moldura estilo vidro ao redor do ícone */
+    .splash-icone-box {
+      width: 112px;
+      height: 112px;
+      padding: 10px;
+      margin-bottom: 22px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      box-shadow:
+        0 14px 34px rgba(2, 12, 32, 0.55),
+        0 0 36px rgba(56, 189, 248, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulsar 2.4s infinite ease-in-out;
+    }
+
+    .splash-icone {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .splash-titulo {
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+      margin-bottom: 10px;
+      max-width: 240px;
+    }
+
+    .splash-status {
+      color: #93C5FD;
+      font-size: 0.85rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bolinha girando */
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(147, 197, 253, 0.28);
+      border-top-color: #38BDF8;
+      border-radius: 50%;
+      animation: girar 0.8s linear infinite;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    iframe {
       width: 100%;
       height: 100%;
       border: none;
-      overflow: hidden;
-      background-color: #071D41;
       display: block;
+      background-color: #071D41;
     }
   </style>
 </head>
 <body>
+
+  <!-- Tela de Carregamento -->
+  <div id="splash-screen">
+
+    <!-- Gráfico de indicadores educacionais (Topo) -->
+    <svg class="bg-chart top" viewBox="0 0 400 180" fill="none" xmlns="http://w3.org" aria-hidden="true">
+      <defs>
+        <linearGradient id="barGradTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <rect x="28" y="88" width="22" height="92" rx="4" fill="url(#barGradTop)"/>
+      <rect x="66" y="64" width="22" height="116" rx="4" fill="url(#barGradTop)"/>
+      <rect x="104" y="76" width="22" height="104" rx="4" fill="url(#barGradTop)"/>
+      <rect x="142" y="48" width="22" height="132" rx="4" fill="url(#barGradTop)"/>
+      <rect x="180" y="60" width="22" height="120" rx="4" fill="url(#barGradTop)"/>
+      <rect x="218" y="34" width="22" height="146" rx="4" fill="url(#barGradTop)"/>
+      <rect x="256" y="46" width="22" height="134" rx="4" fill="url(#barGradTop)"/>
+      <rect x="294" y="24" width="22" height="156" rx="4" fill="url(#barGradTop)"/>
+      <rect x="332" y="14" width="22" height="166" rx="4" fill="url(#barGradTop)"/>
+      <path d="M20 112 Q 75 72, 115 86 T 195 54 T 275 58 T 365 18" stroke="#38BDF8" stroke-width="2" fill="none"/>
+      <path d="M20 132 Q 80 105, 130 110 T 220 75 T 310 78 T 375 42" stroke="#60A5FA" stroke-width="1.5" stroke-opacity="0.6" fill="none"/>
+      <circle cx="77" cy="79" r="3" fill="#7DD3FC"/>
+      <circle cx="153" cy="61" r="3" fill="#7DD3FC"/>
+      <circle cx="229" cy="48" r="3" fill="#7DD3FC"/>
+      <circle cx="305" cy="39" r="3" fill="#7DD3FC"/>
+      <circle cx="343" cy="24" r="3.5" fill="#7DD3FC"/>
+    </svg>
+
+    <!-- Ícone e Textos Centrais -->
+    <div class="splash-conteudo">
+      <div class="splash-icone-box">
+        <img src="icone-512x512.png" alt="Ícone Gestão Educacional" class="splash-icone">
+      </div>
+      <h1 class="splash-titulo">Painel de Gestão<br>Educacional</h1>
+      <div class="splash-status">
+        <div class="spinner"></div>
+        <span>Carregando...</span>
+      </div>
+    </div>
+
+    <!-- Gráfico de indicadores educacionais (Base) -->
+    <svg class="bg-chart bottom" viewBox="0 0 400 180" fill="none" xmlns="http://w3.org" aria-hidden="true">
+      <defs>
+        <linearGradient id="barGradBottom" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <rect x="34" y="102" width="22" height="78" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="72" y="78" width="22" height="102" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="110" y="90" width="22" height="90" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="148" y="62" width="22" height="118" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="186" y="70" width="22" height="110" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="224" y="42" width="22" height="138" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="262" y="54" width="22" height="126" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="300" y="32" width="22" height="148" rx="4" fill="url(#barGradBottom)"/>
+      <rect x="338" y="18" width="22" height="162" rx="4" fill="url(#barGradBottom)"/>
+      <path d="M22 126 Q 78 86, 120 100 T 200 66 T 280 68 T 370 24" stroke="#38BDF8" stroke-width="2" fill="none"/>
+      <path d="M22 146 Q 85 118, 136 122 T 226 88 T 315 90 T 378 52" stroke="#60A5FA" stroke-width="1.5" stroke-opacity="0.6" fill="none"/>
+      <circle cx="83" cy="93" r="3" fill="#7DD3FC"/>
+      <circle cx="159" cy="74" r="3" fill="#7DD3FC"/>
+      <circle cx="235" cy="56" r="3" fill="#7DD3FC"/>
+      <circle cx="311" cy="46" r="3" fill="#7DD3FC"/>
+      <circle cx="349" cy="30" r="3.5" fill="#7DD3FC"/>
+    </svg>
+
+  </div>
+
+  <!-- Sistema (Tela de Login) -->
   <iframe
+    id="app-frame"
     src="https://script.google.com/macros/s/AKfycbwe3CafV4WzSHoto_wczKJnuApJiYAgUBFphO3wyVLQhFGqwYuej9XfEWCQFNdE1Igm/exec"
     allow="fullscreen; clipboard-read; clipboard-write"
     title="Painel de Relatórios – Gestão Educacional">
   </iframe>
+
+  <script>
+    const splash = document.getElementById('splash-screen');
+    const iframe = document.getElementById('app-frame');
+    let carregado = false;
+
+    function esconderSplash() {
+      if (carregado) return;
+      carregado = true;
+      splash.classList.add('oculto');
+    }
+
+    iframe.addEventListener('load', () => {
+      setTimeout(esconderSplash, 900);
+    });
+
+    setTimeout(esconderSplash, 8000);
+  </script>
+
 </body>
 </html>
